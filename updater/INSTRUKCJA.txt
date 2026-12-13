@@ -2,8 +2,8 @@ POPIELNA MSZA - instalacja raz, potem aktualizacje same
 Pierwsze uruchomienie wymaga internetu: UZDoom i Freedoom pobiora sie same.
 
 ROG ALLY / BAZZITE (tryb pulpitu)
- 1. Rozpakuj folder, otworz w nim terminal:  chmod +x graj.sh && ./graj.sh
- 2. Steam > Dodaj gre spoza Steam > graj.sh
+ 1. Rozpakuj folder, otworz w nim terminal:  chmod +x PopielnaMsza.sh && ./PopielnaMsza.sh
+ 2. Steam > Dodaj gre spoza Steam > PopielnaMsza.sh
 
 WINDOWS
- Rozpakuj folder i uruchom GRAJ_WINDOWS.bat
+ Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
