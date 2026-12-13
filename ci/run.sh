@@ -13,6 +13,6 @@ for s in "$ROOT"/ci/scen/*.cfg; do
     HOME="$PWD/home_$n" timeout 120 xvfb-run -a -s "-screen 0 1280x720x24" "$APP" \
         -iwad "$WAD" -file "$ROOT/out/popielna_msza.pk3" -nosound -nomusic \
         +set vid_preferbackend 0 +set vid_fullscreen 0 +set win_w 1280 +set win_h 720 \
-        +set screenshot_dir "$ROOT/shots/$n" +set queryiwad 0 $EXTRA +exec "$s" > "$ROOT/shots/$n/log.txt" 2>&1
+        +set screenshot_dir "$ROOT/shots/$n" +set queryiwad 0 +set wipetype 0 +set i_pauseinbackground 0 +set cl_capfps 0 $EXTRA +exec "$s" > "$ROOT/shots/$n/log.txt" 2>&1
     echo "exit $?" >> "$ROOT/shots/$n/log.txt"
 done
