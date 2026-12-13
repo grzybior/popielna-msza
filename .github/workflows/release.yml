@@ -1,0 +1,20 @@
+# Zmiana pliku VERSION na main publikuje nowe wydanie
+name: release
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: sh release.sh "$(cat VERSION)"
+      - run: cd updater && zip -r ../out/Popielna_Msza_instalator.zip .
+      - run: gh release create "v$(cat VERSION)" out/popielna_msza.pk3 out/version.txt out/Popielna_Msza_instalator.zip --title "v$(cat VERSION)" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
