@@ -21,6 +21,7 @@ DoomEdNums
     15005 = PMConductor
     15006 = PMRevolver
     15007 = PMKey
+    15008 = PMBell
 }
 clearepisodes
 episode MAP01 { name = "Rozdział I: Stacja bez nazwy" }
@@ -50,9 +51,16 @@ map MAP01 "Nocny pociąg"
     sky1 = "PMSKY"
     NoIntermission
 }
-map MAP02 "Stacja bez nazwy"
+map MAP04 "Cmentarz"
 {
     next = "MAP03"
+    sky1 = "PMSKY"
+    Fade = "24 24 34"
+    NoIntermission
+}
+map MAP02 "Stacja bez nazwy"
+{
+    next = "MAP04"
     sky1 = "PMSKY"
     NoIntermission
 }

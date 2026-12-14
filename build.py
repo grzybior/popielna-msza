@@ -136,9 +136,11 @@ if wood_art and not art('tex_okno'):
     for x in range(116, 396, 20):
         hh = random.randint(24, 70); d.polygon([(x-16, 214), (x, 214-hh), (x+16, 214)], fill=(5, 7, 10, 255))
     bevel(d, (104, 40, 408, 224), (214, 172, 90), (58, 38, 12), 16); d.line((256, 48, 256, 216), fill=(146, 108, 46), width=10)
-    hires('texture', 'PMWIND', win, 4)
+    hires('texture', 'PMWIND', win.crop((96, 0, 416, 352)), 4)
 else:
-    texture('PMWIND', win, 128, 88, 'tex_okno')
+    own = art('tex_okno')
+    if own: hires('texture', 'PMWIND', own.resize((512, 352), Image.LANCZOS).crop((96, 0, 416, 352)), 4)
+    else: png('pk3/textures/PMWIND.png', win.crop((24, 0, 104, 88)))
 door = surf(64, 80, (66, 72, 72), 7, 12); d = ImageDraw.Draw(door)
 bevel(d, (0, 0, 63, 79), (130, 136, 132), (16, 18, 18), 3)
 bevel(d, (10, 8, 53, 36), (20, 22, 22), (120, 126, 122)); d.rectangle((14, 12, 49, 32), fill=(18, 24, 36))
@@ -179,6 +181,31 @@ for r in range(4):
     for c in range(-1, 5):
         x = c*16 + (r % 2)*8; bevel(d, (x+1, r*16+1, x+14, r*16+14), (104, 108, 118), (20, 20, 24))
 flat('PMCOBBLE', cob, 'tex_bruk')
+SKIN=(176,128,98,255); DARK=(34,30,34,255); ROBE=(96,22,30,255); STEEL=(140,142,152,255); IRON=(78,76,82,255)
+WOOD=(112,72,40,255); CLOTH=(74,66,50,255); BRASS=(176,138,60,255); FIRE=(255,196,60,255); PALE=(190,170,160,255)
+dirt = surf(64, 64, (54, 46, 36), 11, 8); d = ImageDraw.Draw(dirt)
+for i in range(90):
+    x, y = random.randint(0, 63), random.randint(0, 63); d.line((x, y, x+random.randint(-2, 2), y-3), fill=(70, 74, 44))
+flat('PMDIRT', dirt, 'tex_ziemia')
+stone = surf(64, 64, (98, 98, 104), 12, 10); d = ImageDraw.Draw(stone)
+bevel(d, (0, 0, 63, 63), (150, 150, 156), (40, 40, 46), 3); d.rectangle((29, 8, 34, 40), fill=(46, 46, 52)); d.rectangle((18, 17, 45, 22), fill=(46, 46, 52))
+texture('PMSTONE', stone, 64, 64, 'tex_nagrobek')
+# dzwon na drewnianej ramie
+def bell(broken):
+    im, d = canvas(128, 144)
+    for x in (10, 108): d.rectangle((x, 12, x+10, 143), fill=WOOD)
+    d.rectangle((4, 8, 124, 22), fill=WOOD)
+    if not broken:
+        d.rectangle((58, 22, 70, 36), fill=IRON); d.pieslice((36, 28, 92, 92), 180, 360, fill=BRASS)
+        d.polygon([(36, 60), (92, 60), (104, 112), (24, 112)], fill=BRASS); d.rectangle((22, 108, 106, 118), fill=BRASS); d.ellipse((56, 114, 72, 130), fill=IRON)
+    else:
+        d.polygon([(30, 143), (38, 108), (88, 100), (104, 143)], fill=BRASS); d.line((60, 104, 70, 143), fill=(10, 8, 6, 255), width=6)
+    return shade(im)
+own = art('dzwon')
+for i, (nm, br) in enumerate((('BELLA0', False), ('BELLB0', True))):
+    if own:
+        f = fit(cells(own, 2, 1)[0][i], 288 if i == 0 else 180); hires('sprite', nm, f, 4, (f.width//2, f.height-2))
+    else: png(f'pk3/sprites/{nm}.png', bell(br).resize((64, 72), Image.LANCZOS), (32, 71))
 # niebo
 sky = np.zeros((128, 1024, 3))
 for y in range(128): sky[y] = np.array((14, 8, 22))*(1-y/128) + np.array((86, 30, 32))*(y/128)
@@ -194,9 +221,6 @@ for tx in (600, 660):
 png('pk3/textures/PMSKY.png', sky)
 
 # ---------- broń ----------
-SKIN=(176,128,98,255); DARK=(34,30,34,255); ROBE=(96,22,30,255); STEEL=(140,142,152,255); IRON=(78,76,82,255)
-WOOD=(112,72,40,255); CLOTH=(74,66,50,255); BRASS=(176,138,60,255); FIRE=(255,196,60,255); PALE=(190,170,160,255)
-
 def weapon_sprite(name, im):
     box = im.getbbox(); c = im.crop(box); png(f'pk3/sprites/{name}.png', c, (-box[0]//1, 32-box[1]))
 
@@ -209,6 +233,11 @@ def weapon(prefix, artname, draw):
             mid = f.width/2; f = extrude(f); bb = f.getbbox(); f = f.crop(bb)
             f = f.resize((max(1, round(f.width*k*3)), max(1, round(f.height*k*3))), Image.LANCZOS)
             left, top = 188 + (bb[0]-mid)*k, 204 - (bottom-bb[1])*k
+            if prefix == 'PFRK' and letter == 'A': rest = (f.copy(), left)
+            if prefix == 'PFRK' and letter == 'D':
+                f = rest[0].rotate(-13, expand=True, resample=Image.BICUBIC); f = f.crop(f.getbbox())
+                f = f.resize((round(f.width*1.2), round(f.height*1.2)), Image.LANCZOS)
+                left, top = rest[1] + 6, 232 - f.height/3
             hires('sprite', f'{prefix}{letter}0', f, 3, (round(-left*3), round((32-top)*3)))
         return
     for letter in 'ABCD':
@@ -549,8 +578,8 @@ def snd(name, dur, freq, noisy, decay):
         out += struct.pack('<h', int(24000*v*math.exp(-decay*t)))
     f = wave.open(f'pk3/sounds/{name}.wav', 'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(r); f.writeframes(bytes(out)); f.close()
 snd('pmshot', .45, 90, .8, 11); snd('pmstab', .2, 200, .7, 18); snd('pmcast', .35, 900, .15, 9)
-snd('pmsee', .5, 140, .25, 5); snd('pmpain', .25, 220, .3, 10); snd('pmdie', .7, 110, .35, 4); snd('pmgib', .5, 60, .85, 8)
-open('pk3/sndinfo.txt', 'w').write(''.join(f'pm/{n} sounds/pm{n}.wav\n' for n in 'shot stab cast see pain die gib'.split()))
+snd('pmbell', 2.2, 196, .02, 1.6); snd('pmsee', .5, 140, .25, 5); snd('pmpain', .25, 220, .3, 10); snd('pmdie', .7, 110, .35, 4); snd('pmgib', .5, 60, .85, 8)
+open('pk3/sndinfo.txt', 'w').write(''.join(f'pm/{n} sounds/pm{n}.wav\n' for n in 'shot stab cast see pain die gib bell'.split()))
 open('pk3/textures.txt', 'w').write(''.join(textures_lump))
 
 # ---------- mapy ----------

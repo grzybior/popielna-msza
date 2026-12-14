@@ -279,6 +279,12 @@ class PMFlame : Actor
     States { Spawn: HFIR A 20; Stop; }
 }
 
+class PMBell : Actor
+{
+    Default { +SHOOTABLE; +SOLID; +NOBLOOD; +DONTTHRUST; Health 40; Radius 24; Height 64; Tag "Dzwon"; }
+    States { Spawn: BELL A -1; Stop; Death: BELL B -1 A_NoBlocking; Stop; }
+}
+
 // ---------- premie zdolności ----------
 class PMRage : PowerDoubleFiringSpeed { Default { Powerup.Duration -8; } }
 class PMGuard : PowerProtection { Default { Powerup.Duration -8; DamageFactor "Normal", 0.5; } }
@@ -387,6 +393,7 @@ class PMHandler : EventHandler
     Actor charmed;
     int charmEnd;
     int lockMsg;
+    int bells;
 
     // Komunikat o zamkniętych drzwiach nie częściej niż co dwie sekundy.
     override void WorldLinePreActivated(WorldEvent e)
@@ -399,6 +406,7 @@ class PMHandler : EventHandler
     override void WorldLoaded(WorldEvent e)
     {
         if (e.IsSaveGame || e.IsReopen) return;
+        bells = 0;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
@@ -538,12 +546,30 @@ class PMHandler : EventHandler
     // Zabójstwa oddają manę, wręcz najwięcej.
     override void WorldThingDied(WorldEvent e)
     {
+        if (e.Thing is "PMBell") { RingBell(e.Thing); return; }
         if (!e.Thing || !e.Thing.bIsMonster) return;
         let pl = PlayerPawn(e.Thing.target);
         if (!pl) return;
         bool melee = e.Inflictor && (e.Inflictor is "PMThrownFork"
             || (e.Inflictor == pl && pl.player.ReadyWeapon && pl.player.ReadyWeapon.bMeleeWeapon));
         pl.GiveInventory("PMMana", melee ? 20 : 5);
+    }
+
+    void RingBell(Actor bell)
+    {
+        bells++;
+        bell.A_StartSound("pm/bell", CHAN_BODY, 0, 1.0, ATTN_NONE);
+        for (int i = 0; i < 2; i++)     // dzwon budzi kolejnych
+        {
+            let m = Actor.Spawn(i == 0 ? "PMCultist" : "PMPassenger", bell.Vec3Offset(i == 0 ? -110 : 110, -60, 0));
+            if (m && !m.TestMobjLocation()) { m.ClearCounters(); m.Destroy(); }
+        }
+        if (bells >= 3)
+        {
+            level.ExecuteSpecial(11, null, null, false, 7, 16);
+            Console.MidPrint(newsmallfont, "Krypta stoi otworem.");
+        }
+        else Console.MidPrint(newsmallfont, String.Format("Dzwon %d z 3", bells));
     }
 
     ui void Text(Font f, int color, double y, String s)
@@ -560,8 +586,8 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Nastawnia"; body = "Zwrotnica w nastawni wreszcie ustępuje. Tor prowadzi jednak tylko w jedną stronę: w głąb miasta, pod szubienice. Ktoś tam już na was czeka."; }
-            else { title = "Koniec prototypu"; body = "Ciąg dalszy: Miasto wisielców. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
+            if (page == 1) { title = "Pieczęć grabarza"; body = "W krypcie leży pierwsza z trzech pieczęci zamykających tory. Drugą ma właściciel domu pogrzebowego, trzecia zatonęła na mokradłach."; }
+            else { title = "Koniec prototypu"; body = "Ciąg dalszy: Dom pogrzebowy. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
         }
         else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
         else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Pociąg stoi w miasteczku, którego nie ma na żadnej mapie. Pozostali pasażerowie idą w procesji z pochodniami w stronę katedry. Niektórzy wrócili. Inni."; }
@@ -607,6 +633,12 @@ class PMHandler : EventHandler
         if (!p.mo) return;
         if (page > 0) { Story(); return; }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
+        if (level.mapname ~== "MAP04")
+        {
+            String goal = bells >= 3 ? "Wejdź do krypty" : String.Format("Uderz w dzwony w kaplicach: %d / 3", bells);
+            Screen.DrawText(newsmallfont, Font.CR_WHITE, (640 - newsmallfont.StringWidth(goal)) / 2, 24, goal,
+                DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+        }
         String s = wait > 0 ? String.Format("Zdolność za %d s", wait) : "G: zdolność gotowa";
         Screen.DrawText(newsmallfont, wait > 0 ? Font.CR_DARKGRAY : Font.CR_GOLD, 8, 8, s,
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);

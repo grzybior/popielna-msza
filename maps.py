@@ -6,6 +6,8 @@ KINDS = {  # podłoga, sufit, ściana, flat podłogi, flat sufitu
     'link':  (0, 80, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
     'door':  (0, 0, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
     'lock':  (0, 0, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
+    'gate':  (0, 0, 'PMBRICK', 'PMCOBBLE', 'PMCEIL'),
+    'grave': (0, 240, 'PMBRICK', 'PMDIRT', 'F_SKY1'),
 }
 def thing_block(name, d):
     f = lambda v: ('true' if v else 'false') if isinstance(v, bool) else (f'"{v}"' if isinstance(v, str) else str(v))
@@ -40,15 +42,26 @@ class Map:
         def v(p):
             if p not in vid: vid[p] = len(verts); verts.append(p)
             return vid[p]
-        def isdoor(s): return S[s]['kind'] in ('door', 'lock') and S[s]['side'] is None
+        def isdoor(s): return S[s]['kind'] in ('door', 'lock', 'gate') and S[s]['side'] is None
+        edges = []
         def line(p1, p2, right, left):
             if right is None or (left is not None and isdoor(right)): p1, p2, right, left = p2, p1, left, right
+            edges.append((p1, p2, right, left))
+        def build(p1, p2, right, left, special_tex=None):
             L = dict(v1=v(p1), v2=v(p2))
+            # przesunięcie liczone ze współrzędnych świata, żeby wzór szedł ciągiem
+            along = p1[0] if p1[1] == p2[1] else p1[1]
+            off = int(along if (p2[0] > p1[0] or p2[1] > p1[1]) else -along) % 128
             if left is None:
-                sec = S[right]; tex = sec['side'] or sec['wall']; vertical = p1[0] == p2[0]
-                if sec['kind'] == 'car' and not vertical and not sec['side']: tex = 'PMWIND'
-                if vertical and p1[0] == self.exit_x: tex = 'PMEXIT'; L.update(special=243, playeruse=True, playerpush=True)
-                sides.append(dict(sector=right, texturemiddle=tex)); L.update(sidefront=len(sides)-1, blocking=True)
+                sec = S[right]
+                # ściana za niską ławką czy skrzynią to nadal ściana pomieszczenia
+                tex = sec['side'] if sec['side'] and sec['floor'] >= sec['ceil'] else sec['wall']
+                side = dict(sector=right, texturemiddle=tex, offsetx=off)
+                if special_tex:
+                    side.update(texturemiddle=special_tex, offsetx=0)
+                    if special_tex == 'PMEXIT': L.update(special=243, playeruse=True, playerpush=True)
+                if isdoor(right): L['dontpegbottom'] = True
+                sides.append(side); L.update(sidefront=len(sides)-1, blocking=True)
             else:
                 a, b = S[right], S[left]
                 low = a if a['floor'] > b['floor'] else b
@@ -57,9 +70,11 @@ class Map:
                 other = b if top is a else a
                 upper = other['wall']
                 if isdoor(left): upper = 'PMLOCK' if S[left]['kind'] == 'lock' else 'PMDOOR'
-                for s in (right, left): sides.append(dict(sector=s, texturetop=upper, texturebottom=lower))
+                if isdoor(left): upper = {'gate': 'PMLOCK', 'lock': 'PMLOCK'}.get(S[left]['kind'], 'PMDOOR')
+                for s in (right, left):
+                    sides.append(dict(sector=s, texturetop=upper, texturebottom=lower, offsetx=0 if isdoor(left) else off))
                 L.update(sidefront=len(sides)-2, sideback=len(sides)-1, twosided=True)
-                if isdoor(left):
+                if isdoor(left) and S[left]['kind'] != 'gate':
                     locked = S[left]['kind'] == 'lock'
                     L.update(special=13 if locked else 12, arg0=0, arg1=24, arg2=200, arg3=1 if locked else 0,
                              playeruse=True, playerpush=True, repeatspecial=True)
@@ -73,15 +88,47 @@ class Map:
             for j in range(len(ys)-1):
                 e, w = cell(i, j), cell(i-1, j)
                 if e != w: line((xs[i], ys[j]), (xs[i], ys[j+1]), e, w)
+
+        # scalanie odcinków leżących na jednej prostej między tymi samymi sektorami
+        groups = {}
+        for p1, p2, r_, l_ in edges:
+            horiz = p1[1] == p2[1]; axis = 0 if horiz else 1
+            key = (horiz, p1[1-axis], r_, l_, p2[axis] > p1[axis])
+            groups.setdefault(key, []).append(sorted((p1[axis], p2[axis])))
+        for (horiz, fixed, r_, l_, forward), spans in groups.items():
+            spans.sort(); merged = [spans[0]]
+            for a0, a1 in spans[1:]:
+                if a0 == merged[-1][1]: merged[-1][1] = a1
+                else: merged.append([a0, a1])
+            for a0, a1 in merged:
+                # fragmenty specjalne (okna, przełącznik) wstawiane w całości, nigdy przycięte
+                cuts = []
+                if l_ is None and horiz and S[r_]['kind'] == 'car' and not S[r_]['side'] and a1-a0 >= 88:
+                    n = max(1, (a1-a0)//176); slot = (a1-a0)/n
+                    cuts = [(int(a0+slot*i+slot/2-40), 80, 'PMWIND') for i in range(n)]
+                if l_ is None and not horiz and fixed == self.exit_x and a1-a0 >= 64:
+                    cuts = [((a0+a1)//2-32, 64, 'PMEXIT')]
+                pieces = []; pos = a0
+                for c, width, tex in cuts:
+                    if c > pos: pieces.append((pos, c, None))
+                    pieces.append((c, c+width, tex)); pos = c+width
+                if pos < a1: pieces.append((pos, a1, None))
+                for b0, b1, tex in pieces:
+                    s0, s1 = (b0, b1) if forward else (b1, b0)
+                    p = (s0, fixed) if horiz else (fixed, s0); q = (s1, fixed) if horiz else (fixed, s1)
+                    build(p, q, r_, l_, tex)
         used = {s['sector'] for s in sides}
         remap = {old: n for n, old in enumerate(sorted(used))}
+        tags = {remap[old]: 7 for old in used if S[old]['kind'] == 'gate' and isdoor(old)}
         for s in sides: s['sector'] = remap[s['sector']]
         t = 'namespace="zdoom";\n'
         for p in verts: t += thing_block('vertex', dict(x=float(p[0]), y=float(p[1])))
         for old in sorted(used):
             s = S[old]
-            t += thing_block('sector', dict(heightfloor=s['floor'], heightceiling=s['ceil'],
-                 texturefloor=(s['side'] if s['side'] else s['ff']), textureceiling=s['cf'], lightlevel=s['light']))
+            d = dict(heightfloor=s['floor'], heightceiling=s['ceil'],
+                     texturefloor=(s['side'] if s['side'] else s['ff']), textureceiling=s['cf'], lightlevel=s['light'])
+            if remap[old] in tags: d['id'] = tags[remap[old]]
+            t += thing_block('sector', d)
         for s in sides: t += thing_block('sidedef', s)
         for L in lines: t += thing_block('linedef', L)
         for x, y, typ, ang, skills in self.things:
@@ -184,5 +231,34 @@ for typ, px, py in ((MED, 120, 560), (ROUNDS, 120, 80), (SHELLS, 500, 40), (MED,
                     (SHELLS, 1100, 60), (ROUNDS, 1300, 400), (MED, 1600, 600), (SHELLS, 1600, 40)):
     m.add(typ, px, py)
 m.write('MAP02')
+
+# ----- MAP04: cmentarz -----
+BELL = 15008
+m = Map()
+m.area(0, 0, 2048, 1536, 'grave', 128)
+for gx in range(256, 1900, 208):                 # rzędy nagrobków, środkowa aleja wolna
+    for gy in (176, 336, 496, 1008, 1168, 1328):
+        m.block(gx, gy, gx+56, gy+20, 36 + (gx*7+gy) % 3*10, 'PMSTONE', on='grave', light=128)
+for gx, gy in ((448, 640), (448, 848), (1056, 640), (1056, 848), (1664, 640), (1664, 848)):   # filary alei
+    m.block(gx, gy, gx+48, gy+48, 120, 'PMSTONE', on='grave', light=128)
+for x1, y1, x2, y2 in ((880, 1056, 1040, 1232), (1500, 180, 1660, 320)):                      # grobowce
+    m.block(x1, y1, x2, y2, 240, 'PMBRICK', on='grave', light=128)
+m.door_y(1536, 544, 608); m.area(384, 1616, 768, 1936, 'room', 144)
+m.door_y(-80, 1056, 1120); m.area(896, -400, 1280, -80, 'room', 144)
+m.door_y(1536, 1568, 1632); m.area(1408, 1616, 1792, 1936, 'room', 144)
+m.door_x(2048, 736, 800, kind='gate'); m.area(2128, 560, 2576, 976, 'room', 96); m.exit_x = 2576
+m.add(1, 96, 768, 0)
+for x, y in ((576, 1824), (1088, -288), (1600, 1824)): m.add(BELL, x, y)
+for typ, x, y, sk in ((PASS, 700, 768, None), (CULT, 920, 420, None), (PASS, 720, 1100, None), (CULT, 560, 260, NORMAL),
+                      (CULT, 1300, 700, None), (PASS, 1300, 900, None), (CULT, 1400, 260, None), (PASS, 1180, 1420, None),
+                      (CULT, 1800, 420, None), (CULT, 1800, 1100, None), (PASS, 1900, 700, NORMAL), (PASS, 1900, 860, None),
+                      (CULT, 440, 1430, HARD), (CULT, 1000, 100, None), (BOSS, 2350, 768, None),
+                      (CULT, 460, 1700, None), (PASS, 1200, -200, None), (CULT, 1700, 1700, None)):
+    m.add(typ, x, y, 180, sk or (1, 2, 3, 4, 5))
+for typ, x, y in ((MED, 96, 96), (SHELLS, 96, 1440), (ROUNDS, 800, 768), (MED, 1000, 1470), (SHELLS, 1360, 80),
+                  (ROUNDS, 1960, 96), (MED, 1960, 1440), (SHELLS, 1500, 768), (ROUNDS, 420, 1900), (MED, 730, 1900),
+                  (SHELLS, 930, -360), (MED, 1240, -360), (ROUNDS, 1450, 1900), (MED, 1750, 1900), (MED, 2180, 610), (SHELLS, 2180, 920)):
+    m.add(typ, x, y)
+m.write('MAP04')
 
 m = Map(); m.area(0, 0, 256, 256, 'room', 64); m.add(1, 128, 128, 0); m.write('MAP03')
