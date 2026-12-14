@@ -1,4 +1,4 @@
-# Prompty do grafik: 57 plików
+# Prompty do grafik: 62 plików
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
 
@@ -355,4 +355,34 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: the Stationmaster, a boss enemy: a towering corpse-pale man in a long black 1920s railway greatcoat with brass buttons and gold braid, a tall red peaked cap, a brass whistle on a chain, a signal lantern glowing red in his left hand and a long rifle in his right hand, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Background: fully transparent, or else one flat solid #FF00FF magenta, with no shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 58. cmentarz_dekoracje.png
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate graveyard objects standing on the ground, front view, bottoms on the same baseline. Columns from left to right: 1 a leafless twisted dead tree, 2 a tall weathered stone cross, 3 a weeping stone angel statue, 4 an iron lantern on a post with a sickly yellow flame, 5 a cluster of melted funeral candles on a skull. Background: fully transparent, or else one flat solid #FF00FF magenta, with no shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 59. tex_krata.png
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. A heavy rusty wrought iron crypt gate with vertical bars, spikes and a skull emblem in the middle, closed, very dark behind the bars. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
+```
+
+## 60. tex_krypta.png
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Ancient crypt wall of dark stone blocks with carved niches holding skulls and bones. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
+```
+
+## 61. tex_pekniecie.png
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. An old mossy dark brick wall with a large obvious crack spreading from the middle, loose bricks. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
+```
+
+## 62. bron_dynamit.png
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a weathered right hand holding a bundle of three dynamite sticks with a fuse, entering from the bottom right. The whole object and hand must be fully visible inside its own cell. Columns from left to right: 1 holding it, 2 fuse lit with sparks, 3 arm pulled back to throw, 4 hand open just after the throw. Background: fully transparent, or else one flat solid #FF00FF magenta, with no shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
