@@ -234,6 +234,8 @@ def weapon(prefix, artname, draw):
             f = f.resize((max(1, round(f.width*k*3)), max(1, round(f.height*k*3))), Image.LANCZOS)
             left, top = 188 + (bb[0]-mid)*k, 204 - (bottom-bb[1])*k
             if prefix == 'PFRK' and letter == 'A': rest = (f.copy(), left, top)
+            if prefix == 'PFRK' and letter == 'B':      # zamach: widły cofnięte w dół i w prawo
+                f, left, top = rest[0], rest[1] + 24, rest[2] + 20
             if prefix == 'PFRK' and letter == 'D':
                 f = rest[0].rotate(-13, expand=True, resample=Image.BICUBIC); f = f.crop(f.getbbox())
                 f = f.resize((round(f.width*1.2), round(f.height*1.2)), Image.LANCZOS)
