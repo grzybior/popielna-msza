@@ -588,11 +588,10 @@ class PMHandler : EventHandler
             Text(newsmallfont, Font.CR_DARKGRAY, 376, "Dowolny przycisk: dalej");
     }
 
-    override void RenderOverlay(RenderEvent e)
+    // Dłoń rysowana pod paskiem stanu, żeby nie zasłaniała liczb.
+    override void RenderUnderlay(RenderEvent e)
     {
-        let p = players[consoleplayer];
-        if (!p.mo) return;
-        if (page > 0) { Story(); return; }
+        if (!players[consoleplayer].mo || page > 0) return;
         if (level.time < handUntil[consoleplayer])
         {
             let hand = TexMan.CheckForTexture("graphics/PMHAND.png");
@@ -600,6 +599,13 @@ class PMHandler : EventHandler
             Screen.DrawTexture(hand, false, 8, 90, DTA_VirtualWidth, 320, DTA_VirtualHeight, 200,
                 DTA_DestWidthF, 110.0 * size.X / size.Y, DTA_DestHeight, 110, DTA_TopOffset, 0, DTA_LeftOffset, 0);
         }
+    }
+
+    override void RenderOverlay(RenderEvent e)
+    {
+        let p = players[consoleplayer];
+        if (!p.mo) return;
+        if (page > 0) { Story(); return; }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         String s = wait > 0 ? String.Format("Zdolność za %d s", wait) : "G: zdolność gotowa";
         Screen.DrawText(newsmallfont, wait > 0 ? Font.CR_DARKGRAY : Font.CR_GOLD, 8, 8, s,
