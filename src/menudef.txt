@@ -13,10 +13,10 @@ ListMenu "MainMenu"
 
 ListMenu "PlayerclassMenu"
 {
-    StaticTextCentered 160, 62, "Wybierz postać"
     Position 50, 84
     Linespacing 18
     Font "NewSmallFont"
     Selector "M_SKULL1", -32, -5
+    StaticTextCentered 100, 64, "Wybierz postać"
     PlayerDisplay 210, 64, "20 00 00", "80 30 30", 1, "PlayerDisplay"
 }

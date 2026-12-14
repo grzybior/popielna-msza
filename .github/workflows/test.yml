@@ -12,7 +12,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri libopenal1 libsdl2-2.0-0 libvpx-dev
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xdotool imagemagick libgl1-mesa-dri libopenal1 libsdl2-2.0-0 libvpx-dev
       - run: pip install pillow numpy scipy && sh release.sh test
       - run: bash ci/run.sh
       - run: |

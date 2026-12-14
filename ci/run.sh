@@ -12,8 +12,6 @@ for s in "$ROOT"/ci/scen/*.cfg; do
     n="$(basename "$s" .cfg)"; mkdir -p "$ROOT/shots/$n" "home_$n"
     EXTRA=()
     case "$n" in
-        gra_Wiedzma) EXTRA=() ;;
-        gra_Ksiadz) EXTRA=(+set playerclass Ksiądz +map MAP01) ;;
         gra_*) EXTRA=(+set playerclass "${n#gra_}" +map MAP01) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
     esac
@@ -23,4 +21,25 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         +set screenshot_dir "$ROOT/shots/$n" +set queryiwad 0 +set wipetype 0 +set i_pauseinbackground 0 \
         "${EXTRA[@]}" +exec "$s" > "$ROOT/shots/$n/log.txt" 2>&1
     echo "exit $?" >> "$ROOT/shots/$n/log.txt"
+done
+
+# przejście całą drogą gracza: tytuł -> menu -> wybór postaci -> poziom trudności -> wstęp
+i=0
+for cls in Weteran Wiedzma Ksiadz Pustelnik; do
+    out="$ROOT/shots/menu_$cls"; mkdir -p "$out" "home_menu_$cls"
+    Xvfb :9 -screen 0 1280x720x24 >/dev/null 2>&1 & X=$!; sleep 1
+    DISPLAY=:9 HOME="$PWD/home_menu_$cls" timeout 120 "$APP" -iwad "$WAD" -file "$ROOT/out/popielna_msza.pk3" -nosound -nomusic \
+        +set vid_preferbackend 0 +set vid_fullscreen 0 +set win_w 1280 +set win_h 720 +set queryiwad 0 +set wipetype 0 \
+        +set i_pauseinbackground 0 > "$out/log.txt" 2>&1 & G=$!
+    sleep 25
+    W="$(DISPLAY=:9 xdotool search --onlyvisible --name . | tail -1)"; DISPLAY=:9 xdotool windowfocus "$W"
+    key(){ DISPLAY=:9 xdotool keydown "$1"; sleep .2; DISPLAY=:9 xdotool keyup "$1"; sleep "${2:-1.5}"; }
+    shot(){ DISPLAY=:9 import -window root -resize 640x360 "$out/$1.png"; }
+    key Escape; key Return 2
+    for ((k=0; k<i; k++)); do key Down; done
+    shot a_klasa; key Return 2; shot b_trudnosc; key Return 5
+    shot c_wstep; key space; key space; key space; shot d_karta; key space 3; shot e_gra
+    key f .3; shot f_magia; sleep 2; key g 1; shot g_zdolnosc
+    kill $G 2>/dev/null; wait $G; kill $X; wait $X 2>/dev/null
+    i=$((i+1))
 done
