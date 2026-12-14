@@ -14,6 +14,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
     case "$n" in
         gra_*) EXTRA=(+set playerclass "${n#gra_}" +map MAP01) ;;
         wyjscie) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
+        cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;
     esac
     HOME="$PWD/home_$n" timeout 150 xvfb-run -a -s "-screen 0 1280x720x24" "$APP" \
         -iwad "$WAD" -file "$ROOT/out/popielna_msza.pk3" -nosound -nomusic \
