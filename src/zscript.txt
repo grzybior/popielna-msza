@@ -386,6 +386,15 @@ class PMHandler : EventHandler
     int abilityReady[MAXPLAYERS];
     Actor charmed;
     int charmEnd;
+    int lockMsg;
+
+    // Komunikat o zamkniętych drzwiach nie częściej niż co dwie sekundy.
+    override void WorldLinePreActivated(WorldEvent e)
+    {
+        if (!e.ActivatedLine || e.ActivatedLine.special != 13 || !e.Thing || e.Thing.CountInv("PMKey")) return;
+        if (level.time < lockMsg) e.ShouldActivate = false;
+        else lockMsg = level.time + 70;
+    }
 
     override void WorldLoaded(WorldEvent e)
     {
@@ -551,7 +560,7 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Nastawnia"; body = "Konduktor leży bez ruchu, a zwrotnica wreszcie ustępuje. Tor prowadzi jednak tylko w jedną stronę: w głąb miasta, pod szubienice. Ktoś tam już na was czeka."; }
+            if (page == 1) { title = "Nastawnia"; body = "Zwrotnica w nastawni wreszcie ustępuje. Tor prowadzi jednak tylko w jedną stronę: w głąb miasta, pod szubienice. Ktoś tam już na was czeka."; }
             else { title = "Koniec prototypu"; body = "Ciąg dalszy: Miasto wisielców. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
         }
         else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
