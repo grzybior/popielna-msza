@@ -52,7 +52,11 @@ def extrude(f):
     """Rękaw ucięty prawą krawędzią pola przedłużamy w dół i w prawo, poza ekran."""
     w, h = f.size
     if (np.array(f)[:, w-4, 3] > 128).sum() < h*0.04: return f
-    n = int(w*1.1); out = Image.new('RGBA', (w+n, h+n)); strip = f.crop((w-8, 0, w-2, h))
+    # tylko największy ucięty fragment (rękaw), nie np. koniec drzewca
+    lab, count = ndimage.label(np.array(f)[:, w-4, 3] > 128)
+    rows = np.where(lab == 1 + np.argmax(np.bincount(lab)[1:]))[0]
+    n = int(w*1.1); out = Image.new('RGBA', (w+n, h+n))
+    strip = Image.new('RGBA', (6, h)); strip.paste(f.crop((w-8, rows[0], w-2, rows[-1]+1)), (0, int(rows[0])))
     for i in range(0, n, 3): out.alpha_composite(strip, (w-8+i, int(i*0.9)))
     out.alpha_composite(f.crop((0, 0, w-2, h)), (0, 0))
     return out
