@@ -413,6 +413,7 @@ class PMHandler : EventHandler
             let m = pl.FindInventory("PMMana");
             if (m) m.MaxAmount = pl.ManaMax();
         }
+        if (pl) Console.PrintfEx(PRINT_LOG, "KLASA %s", pl.GetClassName());
         abilityReady[e.PlayerNumber] = 0;
         nextCast[e.PlayerNumber] = 0;
         if (page > 0) Freeze(true);

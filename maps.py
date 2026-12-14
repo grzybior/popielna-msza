@@ -173,7 +173,7 @@ m.block(112, 848, 176, 912, 56, 'PMCRATE', on='room')
 m.door_x(1664, 288, 352, kind='lock')
 m.area(1744, 176, 2064, 464, 'room', 128); m.exit_x = 2064
 m.add(1, 64, 320, 0)
-for typ, px, py, sk in ((CULT, 500, 240, None), (CULT, 760, 560, None), (PASS, 520, 540, None), (PASS, 840, 200, None),
+for typ, px, py, sk in ((CULT, 820, 180, None), (CULT, 760, 560, None), (PASS, 920, 580, None), (PASS, 1140, 200, None),
                         (CULT, 1160, 120, None), (CULT, 1120, 560, None), (PASS, 1120, 320, NORMAL), (CULT, 860, 420, HARD),
                         (PASS, 700, 800, None), (PASS, 860, 930, None), (CULT, 940, 1060, None), (CULT, 450, 1060, NORMAL),
                         (CULT, 1360, 830, None), (PASS, 1160, 1020, None), (PASS, 100, 1000, None), (CULT, 250, 800, NORMAL),

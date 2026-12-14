@@ -1,6 +1,5 @@
 ListMenu "MainMenu"
 {
-    StaticPatch 40, 8, "M_DOOM"
     Position 100, 80
     Linespacing 16
     Font "NewSmallFont"
@@ -10,4 +9,14 @@ ListMenu "MainMenu"
     TextItem "Zapisz grę", "z", "SaveGameMenu"
     TextItem "Opcje", "o", "OptionsMenu"
     TextItem "Wyjście", "q", "QuitMenu"
+}
+
+ListMenu "PlayerclassMenu"
+{
+    StaticTextCentered 160, 62, "Wybierz postać"
+    Position 50, 84
+    Linespacing 18
+    Font "NewSmallFont"
+    Selector "M_SKULL1", -32, -5
+    PlayerDisplay 210, 64, "20 00 00", "80 30 30", 1, "PlayerDisplay"
 }
