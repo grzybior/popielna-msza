@@ -47,7 +47,7 @@ class Map:
             if left is None:
                 sec = S[right]; tex = sec['side'] or sec['wall']; vertical = p1[0] == p2[0]
                 if sec['kind'] == 'car' and not vertical and not sec['side']: tex = 'PMWIND'
-                if vertical and p1[0] == self.exit_x: tex = 'PMEXIT'; L.update(special=243, playeruse=True)
+                if vertical and p1[0] == self.exit_x: tex = 'PMEXIT'; L.update(special=243, playeruse=True, playerpush=True)
                 sides.append(dict(sector=right, texturemiddle=tex)); L.update(sidefront=len(sides)-1, blocking=True)
             else:
                 a, b = S[right], S[left]
