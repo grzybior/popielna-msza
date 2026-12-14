@@ -40,12 +40,22 @@ def canvas(w, h):
 
 # ---------- grafiki od autora (folder art/) ----------
 def art(name):
-    p = f'art/{name}.png'
-    if not os.path.exists(p): return None
+    p = next((q for q in (f'art/{name}{e}' for e in ('.png', '.jpg', '.jpeg')) if os.path.exists(q)), None)
+    if not p: return None
     im = Image.open(p).convert('RGBA'); a = np.array(im)
     r, g, b = [a[..., i].astype(int) for i in range(3)]
     a[(r > 170) & (b > 170) & (g < 110), 3] = 0      # magenta -> przezroczystość
+    a[a[..., 3] < 24, 3] = 0
     return Image.fromarray(a, 'RGBA')
+
+def extrude(f):
+    """Rękaw ucięty prawą krawędzią pola przedłużamy w dół i w prawo, poza ekran."""
+    w, h = f.size
+    if (np.array(f)[:, w-4, 3] > 128).sum() < h*0.04: return f
+    n = int(w*1.1); out = Image.new('RGBA', (w+n, h+n)); strip = f.crop((w-8, 0, w-2, h))
+    for i in range(0, n, 3): out.alpha_composite(strip, (w-8+i, int(i*0.9)))
+    out.alpha_composite(f.crop((0, 0, w-2, h)), (0, 0))
+    return out
 
 def cells(im, cols, rows):
     w, h = im.width/cols, im.height/rows
@@ -113,7 +123,18 @@ d.ellipse((76, 18, 88, 30), fill=(210, 190, 170))
 for x in range(30, 100, 6):
     hh = random.randint(6, 16); d.polygon([(x-4, 52), (x, 52-hh), (x+4, 52)], fill=(6, 8, 12))
 bevel(d, (26, 10, 102, 56), (200, 160, 80), (60, 40, 14), 4); d.line((64, 12, 64, 54), fill=(150, 112, 50), width=3)
-texture('PMWIND', win, 128, 88, 'tex_okno')
+wood_art = art('tex_drewno')
+if wood_art and not art('tex_okno'):
+    win = wood_art.resize((512, 352), Image.LANCZOS); d = ImageDraw.Draw(win)
+    d.rectangle((112, 48, 400, 216), fill=(14, 20, 36, 255))
+    for i in range(90): d.point((random.randint(120, 392), random.randint(56, 140)), fill=(150, 160, 180))
+    d.ellipse((300, 70, 348, 118), fill=(196, 92, 72, 255))
+    for x in range(116, 396, 20):
+        hh = random.randint(24, 70); d.polygon([(x-16, 214), (x, 214-hh), (x+16, 214)], fill=(5, 7, 10, 255))
+    bevel(d, (104, 40, 408, 224), (214, 172, 90), (58, 38, 12), 16); d.line((256, 48, 256, 216), fill=(146, 108, 46), width=10)
+    hires('texture', 'PMWIND', win, 4)
+else:
+    texture('PMWIND', win, 128, 88, 'tex_okno')
 door = surf(64, 80, (66, 72, 72), 7, 12); d = ImageDraw.Draw(door)
 bevel(d, (0, 0, 63, 79), (130, 136, 132), (16, 18, 18), 3)
 bevel(d, (10, 8, 53, 36), (20, 22, 22), (120, 126, 122)); d.rectangle((14, 12, 49, 32), fill=(18, 24, 36))
@@ -178,12 +199,13 @@ def weapon_sprite(name, im):
 def weapon(prefix, artname, draw):
     a = art(artname)
     if a:
-        fr = cells(a, 4, 1)[0]; top = max(f.getbbox()[3]-f.getbbox()[1] for f in fr)
+        fr = cells(a, 4, 1)[0]; boxes = [f.getbbox() for f in fr]
+        bottom = max(bb[3] for bb in boxes); k = 132/(bottom - min(bb[1] for bb in boxes))
         for letter, f in zip('ABCD', fr):
-            f = f.crop(f.getbbox()); k = 400/top
-            f = f.resize((round(f.width*k), round(f.height*k)), Image.LANCZOS)
-            left, ytop = 195 - f.width/6, 200 - f.height/3
-            hires('sprite', f'{prefix}{letter}0', f, 3, (round(-left*3), round((32-ytop)*3)))
+            mid = f.width/2; f = extrude(f); bb = f.getbbox(); f = f.crop(bb)
+            f = f.resize((max(1, round(f.width*k*3)), max(1, round(f.height*k*3))), Image.LANCZOS)
+            left, top = 188 + (bb[0]-mid)*k, 204 - (bottom-bb[1])*k
+            hires('sprite', f'{prefix}{letter}0', f, 3, (round(-left*3), round((32-top)*3)))
         return
     for letter in 'ABCD':
         im = Image.new('RGBA', (640, 400)); d = ImageDraw.Draw(im); draw(d, letter)
@@ -331,6 +353,8 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64):
         for r, row in enumerate(g):
             for letter, f in zip('ABCD', row):
                 f = f.crop(f.getbbox()); f = f.resize((round(f.width*scale), round(f.height*scale)), Image.LANCZOS)
+                if letter in 'BD':
+                    up = Image.new('RGBA', (f.width, f.height+3)); up.alpha_composite(f, (0, 0)); f = up
                 rot = {0:'1', 1:f'2{letter}8', 2:f'3{letter}7', 3:f'4{letter}6', 4:'5'}[r]
                 out(f'{prefix}{letter}{rot}', f, k)
     else:
@@ -346,7 +370,25 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64):
                 f = fr[i].crop(fr[i].getbbox()); f = f.resize((max(1, round(f.width*scale)), max(1, round(f.height*scale))), Image.LANCZOS)
                 out(f'{prefix}{letter}0', f, k)
             continue
-        if sheet == '_atak':
+        if walk and sheet in ('_atak', '_smierc'):
+            front = [f.crop(f.getbbox()) for f in g[0]]
+            front = [f.resize((round(f.width*scale), round(f.height*scale)), Image.LANCZOS) for f in front]
+            if sheet == '_atak':
+                out(f'{prefix}E0', front[0], k)
+                fire = Image.new('RGBA', (front[0].width+40, front[0].height)); fire.alpha_composite(front[0], (20, 0))
+                cx, cy = 20 + front[0].width*0.3, front[0].height*0.62
+                ImageDraw.Draw(fire).polygon([(cx+r*math.cos(i*math.pi/7), cy+r*math.sin(i*math.pi/7)) for i, r in enumerate([30, 11]*7)], fill=(255, 196, 60, 255))
+                out(f'{prefix}F0', fire, k)
+                hurt = np.array(front[1]).astype(float); hurt[..., 0] = np.minimum(255, hurt[..., 0]*1.5+40); hurt[..., 1:3] *= .6
+                out(f'{prefix}G0', Image.fromarray(hurt.astype(np.uint8), 'RGBA'), k)
+            else:
+                for p, ang in zip('HIJ', (28, 62, 90)):
+                    r = front[0].rotate(ang, expand=True, resample=Image.BICUBIC); r = r.crop(r.getbbox())
+                    if p == 'J':
+                        blood, d = canvas(r.width+40, r.height+16); d.ellipse((0, r.height-48, r.width+39, r.height+15), fill=(92, 0, 0, 255))
+                        blood.alpha_composite(r, (20, 0)); r = blood
+                    out(f'{prefix}{p}0', r, k)
+        elif sheet == '_atak':
             for p in 'EFG':
                 out(f'{prefix}{p}0', shade(person(p, coat, head, hat, item)).resize((48, 64), Image.LANCZOS), 1)
         elif sheet == '_smierc':
@@ -466,8 +508,12 @@ def scene():
     for y in (512, 540): d.line((0, y-14, 420, y), fill=(120, 110, 110, 255), width=3)
     return im
 a = art('tytul')
-title = a.resize((960, 600), Image.LANCZOS) if a else scene()
-t = logo('POPIELNA MSZA', 84); title.alpha_composite(t, ((960-t.width)//2, 36))
+if a:
+    h = round(a.width*9/16); title = a.crop((0, (a.height-h)//2, a.width, (a.height+h)//2)).resize((1280, 720), Image.LANCZOS)
+    t = logo('POPIELNA MSZA', 92); title.alpha_composite(t, ((1280-t.width)//2, 14))
+    title = title.resize((1280, 600), Image.LANCZOS)
+else:
+    title = scene(); t = logo('POPIELNA MSZA', 84); title.alpha_composite(t, ((960-t.width)//2, 36))
 title.convert('RGB').save('pk3/graphics/TITLEPIC.png')
 m = logo('POPIELNA MSZA', 22); m.save('pk3/graphics/M_DOOM.png')
 def intro(n):
