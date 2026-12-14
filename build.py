@@ -233,11 +233,11 @@ def weapon(prefix, artname, draw):
             mid = f.width/2; f = extrude(f); bb = f.getbbox(); f = f.crop(bb)
             f = f.resize((max(1, round(f.width*k*3)), max(1, round(f.height*k*3))), Image.LANCZOS)
             left, top = 188 + (bb[0]-mid)*k, 204 - (bottom-bb[1])*k
-            if prefix == 'PFRK' and letter == 'A': rest = (f.copy(), left)
+            if prefix == 'PFRK' and letter == 'A': rest = (f.copy(), left, top)
             if prefix == 'PFRK' and letter == 'D':
                 f = rest[0].rotate(-13, expand=True, resample=Image.BICUBIC); f = f.crop(f.getbbox())
                 f = f.resize((round(f.width*1.2), round(f.height*1.2)), Image.LANCZOS)
-                left, top = rest[1] + 6, 232 - f.height/3
+                left, top = rest[1] + 2, rest[2] - 24
             hires('sprite', f'{prefix}{letter}0', f, 3, (round(-left*3), round((32-top)*3)))
         return
     for letter in 'ABCD':
