@@ -359,18 +359,18 @@ class PMStatusBar : BaseStatusBar
     {
         Super.Init();
         SetSize(0, 320, 200);
-        big = HUDFont.Create("BigFont");
+        big = HUDFont.Create("NewSmallFont");
     }
     override void Draw(int state, double TicFrac)
     {
         Super.Draw(state, TicFrac);
         if (state == HUD_None || !CPlayer.mo) return;
         BeginHUD();
-        DrawString(big, String.Format("HP %d", CPlayer.health), (10, -22), DI_TEXT_ALIGN_LEFT, Font.CR_RED);
-        DrawString(big, String.Format("MANA %d", CPlayer.mo.CountInv("PMMana")), (90, -22), DI_TEXT_ALIGN_LEFT, Font.CR_CYAN);
+        DrawString(big, String.Format("HP %d", CPlayer.health), (10, -22), DI_TEXT_ALIGN_LEFT, Font.CR_RED, 1.0, -1, 4, (1.5, 1.5));
+        DrawString(big, String.Format("MANA %d", CPlayer.mo.CountInv("PMMana")), (100, -22), DI_TEXT_ALIGN_LEFT, Font.CR_CYAN, 1.0, -1, 4, (1.5, 1.5));
         let w = CPlayer.ReadyWeapon;
         if (w && w.Ammo1)
-            DrawString(big, String.Format("AMUNICJA %d", w.Ammo1.Amount), (-10, -22), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD);
+            DrawString(big, String.Format("AMUNICJA %d", w.Ammo1.Amount), (-10, -22), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD, 1.0, -1, 4, (1.5, 1.5));
         if (CPlayer.mo.FindInventory("PMKey"))
             DrawString(big, "KLUCZ", (-10, 8), DI_TEXT_ALIGN_RIGHT, Font.CR_GREEN);
     }
@@ -432,7 +432,13 @@ class PMHandler : EventHandler
         {
             if (page <= 0) return;
             if (page < pages) page++;
-            else if (!(level.mapname ~== "MAP03")) { page = 0; Freeze(false); }
+            else if (!(level.mapname ~== "MAP03"))
+            {
+                page = 0;
+                Freeze(false);
+                for (int i = 0; i < MAXPLAYERS; i++)
+                    if (playeringame[i] && players[i].mo) players[i].mo.bInvulnerable = false;
+            }
             return;
         }
         if (page > 0) return;
@@ -463,12 +469,12 @@ class PMHandler : EventHandler
         {
             pl.GiveInventory("PMRage", 1);
             pl.GiveInventory("PMGuard", 1);
-            Console.MidPrint(smallfont, "Okopowy szał!");
+            Console.MidPrint(newsmallfont, "Okopowy szał!");
         }
         else if (pl is "PMHermit")
         {
             pl.GiveInventory("PMMadness", 1);
-            Console.MidPrint(smallfont, "Obłęd!");
+            Console.MidPrint(newsmallfont, "Obłęd!");
         }
         else if (pl is "PMPriest")
         {
@@ -482,7 +488,7 @@ class PMHandler : EventHandler
                 m.DamageMobj(pl, pl, 60, "Fire");
                 if (m.health <= 0) pl.GiveBody(10);
             }
-            Console.MidPrint(smallfont, "Krąg ognia!");
+            Console.MidPrint(newsmallfont, "Krąg ognia!");
         }
         else if (pl is "PMWitch")
         {
@@ -491,20 +497,26 @@ class PMHandler : EventHandler
             let m = t.linetarget;
             if (!m || !m.bIsMonster || m.health <= 0 || m.bBoss)
             {
-                Console.MidPrint(smallfont, "Wyceluj w zwykłego wroga");
+                Console.MidPrint(newsmallfont, "Wyceluj w zwykłego wroga");
                 return false;
             }
             m.bFriendly = true;
             m.target = null;
             charmed = m;
             charmEnd = level.time + 35 * 15;
-            Console.MidPrint(smallfont, "Jest mój...");
+            Console.MidPrint(newsmallfont, "Jest mój...");
         }
         return true;
     }
 
     override void WorldTick()
     {
+        if (page > 0)
+        {
+            Freeze(true);
+            for (int i = 0; i < MAXPLAYERS; i++)
+                if (playeringame[i] && players[i].mo) players[i].mo.bInvulnerable = true;
+        }
         if (charmed && level.time >= charmEnd)
         {
             charmed.bFriendly = false;
@@ -556,13 +568,14 @@ class PMHandler : EventHandler
         if (tex.IsValid())
             Screen.DrawTexture(tex, false, 160, 24, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400,
                 DTA_DestWidth, 320, DTA_DestHeight, 180, DTA_TopOffset, 0, DTA_LeftOffset, 0);
-        Text(bigfont, Font.CR_RED, 216, title);
-        BrokenLines lines = smallfont.BreakLines(body, 440);
-        for (int i = 0; i < lines.Count(); i++) Text(smallfont, Font.CR_WHITE, 246 + i * 14, lines.StringAt(i));
+        Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth(title) * 2) / 2, 214, title,
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
+        BrokenLines lines = newsmallfont.BreakLines(body, 440);
+        for (int i = 0; i < lines.Count(); i++) Text(newsmallfont, Font.CR_WHITE, 248 + i * 15, lines.StringAt(i));
         if (page == pages && level.mapname ~== "MAP01")
-            Text(smallfont, Font.CR_GOLD, 340, "F: magia    G: zdolność    PPM: atak alternatywny    Drzwi: podejdź do nich");
+            Text(newsmallfont, Font.CR_GOLD, 340, "F: magia    G: zdolność    PPM: atak alternatywny    Drzwi: podejdź do nich");
         if (!(level.mapname ~== "MAP03" && page == pages))
-            Text(smallfont, Font.CR_DARKGRAY, 376, "Dowolny przycisk: dalej");
+            Text(newsmallfont, Font.CR_DARKGRAY, 376, "Dowolny przycisk: dalej");
     }
 
     override void RenderOverlay(RenderEvent e)
@@ -578,7 +591,7 @@ class PMHandler : EventHandler
         }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         String s = wait > 0 ? String.Format("Zdolność za %d s", wait) : "G: zdolność gotowa";
-        Screen.DrawText(smallfont, wait > 0 ? Font.CR_DARKGRAY : Font.CR_GOLD, 8, 8, s,
+        Screen.DrawText(newsmallfont, wait > 0 ? Font.CR_DARKGRAY : Font.CR_GOLD, 8, 8, s,
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
     }
 }

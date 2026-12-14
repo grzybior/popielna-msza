@@ -131,9 +131,10 @@ for x in (20, 32, 44):
 png('pk3/textures/PMEXIT.png', sw)
 texture('PMBRICK', brick(128, 128), 128, 128, 'tex_cegla')
 seat = surf(64, 64, (100, 24, 24), 8, 6); d = ImageDraw.Draw(seat)
-for y in range(8, 64, 20):
-    for x in range(8, 64, 20):
-        d.ellipse((x-3, y-3, x+3, y+3), fill=(50, 8, 8)); d.point((x-1, y-1), fill=(190, 90, 70))
+for y in range(8, 64, 16):
+    for x in range(8, 64, 16):
+        d.point((x, y), fill=(40, 6, 6)); d.point((x-1, y-1), fill=(170, 70, 56))
+for x in range(0, 64, 16): d.line((x, 0, x, 63), fill=(70, 14, 14))
 texture('PMSEAT', seat, 64, 64, 'tex_siedzenie')
 crate = surf(64, 64, (118, 84, 46), 10, 6); d = ImageDraw.Draw(crate)
 for y in (0, 21, 42): d.line((0, y, 63, y), fill=(46, 28, 14), width=2)

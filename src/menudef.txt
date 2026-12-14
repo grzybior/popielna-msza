@@ -2,8 +2,8 @@ ListMenu "MainMenu"
 {
     StaticPatch 40, 8, "M_DOOM"
     Position 100, 80
-    Linespacing 18
-    Font "BigFont"
+    Linespacing 16
+    Font "NewSmallFont"
     Selector "M_SKULL1", -32, -5
     TextItem "Nowa gra", "n", "PlayerclassMenu"
     TextItem "Wczytaj grę", "w", "LoadGameMenu"

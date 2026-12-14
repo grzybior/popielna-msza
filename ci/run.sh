@@ -12,6 +12,8 @@ for s in "$ROOT"/ci/scen/*.cfg; do
     n="$(basename "$s" .cfg)"; mkdir -p "$ROOT/shots/$n" "home_$n"
     EXTRA=()
     case "$n" in
+        gra_Wiedzma) EXTRA=(+set playerclass Wiedźma +map MAP01) ;;
+        gra_Ksiadz) EXTRA=(+set playerclass Ksiądz +map MAP01) ;;
         gra_*) EXTRA=(+set playerclass "${n#gra_}" +map MAP01) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
     esac
