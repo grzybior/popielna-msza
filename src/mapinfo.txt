@@ -25,9 +25,40 @@ DoomEdNums
 clearepisodes
 episode MAP01 { name = "Rozdział I: Stacja bez nazwy" }
 clearskills
-skill easy   { Name = "Pasażer na gapę"; SpawnFilter = easy;   DamageFactor = 0.5; AmmoFactor = 1.5 }
-skill normal { Name = "Śmiałek";         SpawnFilter = normal; DefaultSkill }
-skill hard   { Name = "Potępiony";       SpawnFilter = hard;   DamageFactor = 1.4 }
-map MAP01 "Nocny pociąg"     { next = "MAP02" sky1 = "PMSKY" nointermission }
-map MAP02 "Stacja bez nazwy" { next = "MAP03" sky1 = "PMSKY" nointermission }
-map MAP03 "Koniec"           { next = "MAP01" sky1 = "PMSKY" nointermission }
+skill easy
+{
+    Name = "Pasażer na gapę"
+    SpawnFilter = easy
+    DamageFactor = 0.5
+    AmmoFactor = 1.5
+}
+skill normal
+{
+    Name = "Śmiałek"
+    SpawnFilter = normal
+    DefaultSkill
+}
+skill hard
+{
+    Name = "Potępiony"
+    SpawnFilter = hard
+    DamageFactor = 1.4
+}
+map MAP01 "Nocny pociąg"
+{
+    next = "MAP02"
+    sky1 = "PMSKY"
+    NoIntermission
+}
+map MAP02 "Stacja bez nazwy"
+{
+    next = "MAP03"
+    sky1 = "PMSKY"
+    NoIntermission
+}
+map MAP03 "Koniec"
+{
+    next = "MAP01"
+    sky1 = "PMSKY"
+    NoIntermission
+}
