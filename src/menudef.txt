@@ -1,0 +1,13 @@
+ListMenu "MainMenu"
+{
+    StaticPatch 40, 8, "M_DOOM"
+    Position 100, 80
+    Linespacing 18
+    Font "BigFont"
+    Selector "M_SKULL1", -32, -5
+    TextItem "Nowa gra", "n", "PlayerclassMenu"
+    TextItem "Wczytaj grę", "w", "LoadGameMenu"
+    TextItem "Zapisz grę", "z", "SaveGameMenu"
+    TextItem "Opcje", "o", "OptionsMenu"
+    TextItem "Wyjście", "q", "QuitMenu"
+}

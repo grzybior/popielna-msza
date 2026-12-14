@@ -1,0 +1,6 @@
+CLEARLOCKS
+LOCK 1
+{
+    PMKey
+    Message "Zamknięte. Potrzebny żelazny klucz."
+}

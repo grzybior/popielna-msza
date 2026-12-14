@@ -1,0 +1,33 @@
+gameinfo
+{
+    PlayerClasses = "PMVeteran", "PMWitch", "PMPriest", "PMHermit"
+    AddEventHandlers = "PMHandler"
+    StatusBarClass = "PMStatusBar"
+    TitlePage = "TITLEPIC"
+    CreditPage = "TITLEPIC"
+    InfoPage = "TITLEPIC"
+    TitleTime = 600
+    PageTime = 600
+    TitleMusic = ""
+    DrawReadThis = false
+}
+DoomEdNums
+{
+    15000 = PMCultist
+    15001 = PMMedkit
+    15002 = PMRounds
+    15003 = PMShells
+    15004 = PMPassenger
+    15005 = PMConductor
+    15006 = PMRevolver
+    15007 = PMKey
+}
+clearepisodes
+episode MAP01 { name = "Rozdział I: Stacja bez nazwy" }
+clearskills
+skill easy   { Name = "Pasażer na gapę"; SpawnFilter = easy;   DamageFactor = 0.5; AmmoFactor = 1.5 }
+skill normal { Name = "Śmiałek";         SpawnFilter = normal; DefaultSkill }
+skill hard   { Name = "Potępiony";       SpawnFilter = hard;   DamageFactor = 1.4 }
+map MAP01 "Nocny pociąg"     { next = "MAP02" sky1 = "PMSKY" nointermission }
+map MAP02 "Stacja bez nazwy" { next = "MAP03" sky1 = "PMSKY" nointermission }
+map MAP03 "Koniec"           { next = "MAP01" sky1 = "PMSKY" nointermission }

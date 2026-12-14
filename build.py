@@ -1,473 +1,512 @@
-import os, io, struct, wave, random, math, zipfile, shutil
-from PIL import Image, ImageDraw, PngImagePlugin
-random.seed(7)
+import os, struct, wave, random, math, zipfile, shutil
+import numpy as np
+from scipy import ndimage
+from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
+random.seed(7); rng = np.random.default_rng(7)
 shutil.rmtree('pk3', ignore_errors=True)
-for d in ['maps','sprites','textures','flats','sounds','graphics']: os.makedirs('pk3/'+d)
-def put(n,s): open('pk3/'+n,'w',encoding='utf-8').write(s)
+for d in ['maps','sprites','textures','flats','sounds','graphics','hires']: os.makedirs('pk3/'+d)
+for f in os.listdir('src'): shutil.copy('src/'+f, 'pk3/'+f)
 
-# ---------- graphics ----------
 def png(path, im, off=None):
-    info=PngImagePlugin.PngInfo()
-    if off: info.add(b'grAb', struct.pack('>ii',*off))
+    info = PngImagePlugin.PngInfo()
+    if off: info.add(b'grAb', struct.pack('>ii', *off))
     im.save(path, pnginfo=info)
-def canvas(w,h):
-    im=Image.new('RGBA',(w,h)); return im, ImageDraw.Draw(im)
-def noise(base,var=12,size=(64,64)):
-    im=Image.new('RGB',size)
-    for x in range(size[0]):
-        for y in range(size[1]):
-            v=random.randint(-var,var); im.putpixel((x,y),tuple(max(0,min(255,c+v)) for c in base))
+
+# ---------- cieniowanie: płaskie kształty dostają objętość, ziarno i obrys ----------
+def shade(im, strength=1.0, outline=True):
+    a = np.array(im.convert('RGBA')).astype(float)
+    solid = a[..., 3] > 0
+    key = (a[..., 0]*65536 + a[..., 1]*256 + a[..., 2]).astype(int); key[~solid] = -1
+    light = np.ones(key.shape)
+    for c in np.unique(key[solid]):
+        m = key == c
+        d = ndimage.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]
+        r = min(9.0, d.max()) or 1
+        h = np.sqrt(np.clip(1 - (1 - np.minimum(d, r)/r)**2, 0, 1)) * r
+        gy, gx = np.gradient(h)
+        n = np.dstack((-gx, -gy, np.ones_like(h))); n /= np.linalg.norm(n, axis=2, keepdims=True)
+        lv = np.array((-.55, -.65, .52)); lv /= np.linalg.norm(lv)
+        light[m] = (0.45 + 0.9*np.clip(n @ lv, 0, 1))[m]
+    light = 1 + (light - 1)*strength
+    grain = 1 + (ndimage.gaussian_filter(rng.standard_normal(key.shape), .7))*0.16
+    a[..., :3] *= (light*grain)[..., None]
+    if outline:
+        edge = solid & ~ndimage.binary_erosion(solid)
+        a[edge, :3] *= .35
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+def canvas(w, h):
+    im = Image.new('RGBA', (w, h)); return im, ImageDraw.Draw(im)
+
+# ---------- grafiki od autora (folder art/) ----------
+def art(name):
+    p = f'art/{name}.png'
+    if not os.path.exists(p): return None
+    im = Image.open(p).convert('RGBA'); a = np.array(im)
+    r, g, b = [a[..., i].astype(int) for i in range(3)]
+    a[(r > 170) & (b > 170) & (g < 110), 3] = 0      # magenta -> przezroczystość
+    return Image.fromarray(a, 'RGBA')
+
+def cells(im, cols, rows):
+    w, h = im.width/cols, im.height/rows
+    return [[im.crop((int(x*w), int(y*h), int((x+1)*w), int((y+1)*h))) for x in range(cols)] for y in range(rows)]
+
+textures_lump = []
+def hires(kind, name, im, scale, off=(0, 0)):
+    """Grafika o wyższej rozdzielczości: im jest `scale` razy większy niż rozmiar w grze."""
+    path = f'hires/{name}.png'; im.save('pk3/'+path)
+    o = f'    Offset {off[0]}, {off[1]}\n' if kind == 'sprite' else ''
+    textures_lump.append(f'{kind} "{name}", {im.width}, {im.height}\n{{\n    XScale {scale}\n    YScale {scale}\n{o}    Patch "{path}", 0, 0\n}}\n')
+
+def fit(im, height):
+    im = im.crop(im.getbbox()); k = height/im.height
+    return im.resize((max(1, round(im.width*k)), height), Image.LANCZOS)
+
+# ---------- tekstury ----------
+def fbm(w, h, scale=16):
+    out = np.zeros((h, w)); amp = 1.0
+    for s in (scale, scale/2, scale/4, 2):
+        small = rng.standard_normal((max(2, int(h/s)), max(2, int(w/s))))
+        out += amp*ndimage.zoom(small, (h/small.shape[0], w/small.shape[1]), order=3, mode='grid-wrap')[:h, :w]
+        amp *= .6
+    return out
+def surf(w, h, base, var=10, scale=16):
+    n = fbm(w, h, scale)
+    return Image.fromarray(np.clip(np.array(base)+n[..., None]*var, 0, 255).astype(np.uint8), 'RGB')
+def bevel(d, box, light=(150, 110, 70), dark=(20, 10, 6), width=2):
+    x0, y0, x1, y1 = box
+    for i in range(width):
+        d.line((x0+i, y1-i, x0+i, y0+i, x1-i, y0+i), fill=light)
+        d.line((x0+i, y1-i, x1-i, y1-i, x1-i, y0+i), fill=dark)
+def wood(w, h):
+    im = surf(w, h*4, (84, 48, 28), 9, 8).resize((w, h), Image.LANCZOS); d = ImageDraw.Draw(im)
+    for x in range(0, w, 64):
+        bevel(d, (x+6, 8, x+57, h-58), (44, 22, 12), (140, 96, 58))
+        bevel(d, (x+6, h-44, x+57, h-8), (44, 22, 12), (140, 96, 58))
+        d.line((x, 0, x, h), fill=(28, 14, 8), width=2)
+    d.rectangle((0, h-54, w, h-49), fill=(150, 112, 50)); d.line((0, h-54, w, h-54), fill=(225, 190, 110))
     return im
-w=noise((78,48,30)); d=ImageDraw.Draw(w)
-for x in range(0,64,16): d.line((x,0,x,63),fill=(38,22,14))
-png('pk3/textures/PMWOOD.png',w)
-win=noise((78,48,30),12,(128,128)); d=ImageDraw.Draw(win)
-d.rectangle((24,28,104,80),fill=(14,18,34),outline=(150,115,50),width=4); d.line((64,28,64,80),fill=(150,115,50),width=3)
-d.ellipse((82,36,94,48),fill=(200,200,180))
-png('pk3/textures/PMWIND.png',win)
-dr=noise((70,74,78),8,(64,128)); d=ImageDraw.Draw(dr); d.rectangle((6,6,57,121),outline=(30,30,32),width=3); d.ellipse((44,66,52,74),fill=(180,150,60))
-png('pk3/textures/PMDOOR.png',dr)
-sw=dr.copy(); d=ImageDraw.Draw(sw); d.rectangle((16,40,48,80),fill=(130,20,20))
-png('pk3/textures/PMEXIT.png',sw)
-png('pk3/textures/PMSEAT.png',noise((96,22,24)))
-png('pk3/flats/PMFLOOR.png',noise((52,40,32)))
-png('pk3/flats/PMCEIL.png',noise((34,28,26),6))
-
-SKIN=(176,132,100,255); DARK=(30,26,30,255); ROBE=(72,18,24,255); STEEL=(150,152,160,255); WOOD=(110,72,40,255)
-# weapons drawn on a 320x200 screen
-def weapon(name, draw):
-    im,d=canvas(320,200); draw(d); box=im.getbbox(); c=im.crop(box)
-    png(f'pk3/sprites/{name}.png', c, (-box[0], 32-box[1]))
-def fork(dy):
-    def f(d):
-        d.line((250,199,180,95+dy),fill=WOOD,width=14)
-        d.line((158,108+dy,204,80+dy),fill=STEEL,width=8)
-        for bx,by in ((158,108),(181,94),(204,80)):
-            d.line((bx,by+dy,bx-22,by-48+dy),fill=STEEL,width=6)
-        d.ellipse((215,160,265,199),fill=SKIN)
-    return f
-weapon('PFRKA0',fork(0)); weapon('PFRKB0',fork(-30))
-def revolver(flash,dy):
-    def f(d):
-        if flash: d.polygon([(160,62),(172,92),(196,96),(172,108),(164,130),(150,106),(128,100),(150,90)],fill=(255,200,60,255))
-        d.rectangle((151,104+dy,171,150+dy),fill=STEEL); d.ellipse((142,140+dy,180,174+dy),fill=(100,102,110,255))
-        d.polygon([(148,168+dy),(178,168+dy),(196,199),(140,199)],fill=WOOD)
-        d.ellipse((166,170+dy,214,215+dy),fill=SKIN)
-    return f
-weapon('PRVLA0',revolver(False,0)); weapon('PRVLB0',revolver(True,8))
-im,d=canvas(96,96); d.ellipse((10,35,60,95),fill=SKIN)
-for x in (14,26,38,50): d.line((x+6,50,x,8),fill=SKIN,width=9)
-for x,y in ((20,14),(44,6),(70,24),(64,48)): d.line((x,y,x+18,y-6),fill=(180,255,220,255),width=2)
-png('pk3/graphics/PMHAND.png',im)
-
-# cultist
-def cultist(pose):
-    im,d=canvas(48,64)
-    step={'A':-4,'B':4}.get(pose,0)
-    d.rectangle((15+step,52,21+step,63),fill=DARK); d.rectangle((27-step,52,33-step,63),fill=DARK)
-    d.polygon([(16,18),(32,18),(38,56),(10,56)],fill=ROBE)
-    d.ellipse((15,2,33,22),fill=ROBE); d.ellipse((19,7,29,19),fill=DARK)
-    d.point((22,12),fill=(255,220,60)); d.point((26,12),fill=(255,220,60))
-    if pose in ('E','F'):
-        d.rectangle((21,27,27,35),fill=STEEL)
-        if pose=='F': d.ellipse((17,23,31,39),fill=(255,190,60,255))
-    else: d.line((30,26,40,40),fill=STEEL,width=4)
-    if pose=='G': d.ellipse((18,24,30,34),fill=(180,0,0,255))
+def brick(w, h):
+    im = surf(w, h, (104, 50, 40), 14, 8); d = ImageDraw.Draw(im)
+    for r in range(h//16):
+        for c in range(-1, w//32+1):
+            x = c*32 + (r % 2)*16
+            d.rectangle((x, r*16, x+31, r*16+15), outline=(52, 40, 36))
+            d.line((x+1, r*16+1, x+30, r*16+1), fill=(140, 82, 64))
     return im
-for p in 'ABEFG': png(f'pk3/sprites/KULT{p}0.png',cultist(p),(24,63))
-for i,p in enumerate('HIJ'):
-    a=(30,65,90)[i]; r=cultist('G').rotate(a,expand=True,center=(24,60)); r=r.crop(r.getbbox())
-    png(f'pk3/sprites/KULT{p}0.png',r,(r.width//2,r.height))
-def splat(spread,n):
-    im,d=canvas(96,48)
-    for _ in range(n):
-        x=random.gauss(48,spread); y=random.randint(30,46); s=random.randint(2,6)
-        d.ellipse((x-s,y-s/2,x+s,y+s/2),fill=random.choice([(150,0,0,255),(100,0,0,255),ROBE,(190,170,150,255)]))
-    return im
-for p,s,n in (('K',6,40),('L',14,60),('M',20,70)): png(f'pk3/sprites/KULT{p}0.png',splat(s,n),(48,46))
-im,d=canvas(16,16); d.line((2,8,14,8),fill=(190,255,225,255),width=2); d.ellipse((6,5,10,11),fill=(80,220,170,255))
-png('pk3/sprites/NEDLA0.png',im,(8,8))
-im,d=canvas(32,32)
-for x in (8,16,24): d.line((x,2,x,14),fill=STEEL,width=2)
-d.line((8,14,24,14),fill=STEEL,width=3); d.line((16,14,16,31),fill=WOOD,width=4)
-png('pk3/sprites/THFKA0.png',im,(16,16))
-im,d=canvas(24,18); d.rectangle((0,2,23,17),fill=(215,205,185)); d.rectangle((10,5,13,14),fill=(160,0,0)); d.rectangle((7,8,16,11),fill=(160,0,0))
-png('pk3/sprites/PMHPA0.png',im,(12,17))
-im,d=canvas(20,14); d.rectangle((0,4,19,13),fill=WOOD)
-for x in range(2,18,4): d.rectangle((x,0,x+2,6),fill=(200,160,60))
-png('pk3/sprites/PMAMA0.png',im,(10,13))
+TEX = {}
+def texture(name, im, w, h, artname):
+    a = art(artname)
+    if a: hires('texture', name, a.resize((w*4, h*4), Image.LANCZOS), 4)
+    else: png(f'pk3/textures/{name}.png', im.resize((w, h), Image.LANCZOS) if im.size != (w, h) else im)
+    TEX[name] = im
+def flat(name, im, artname):
+    a = art(artname)
+    if a: hires('flat', name, a.resize((256, 256), Image.LANCZOS), 4)
+    else: png(f'pk3/flats/{name}.png', im)
 
-# ---------- sounds ----------
-def snd(name,dur,freq,noisy,decay):
-    r=22050; out=bytearray()
-    for i in range(int(r*dur)):
-        t=i/r; v=(1-noisy)*math.sin(2*math.pi*freq*t*(1-t))+noisy*random.uniform(-1,1)
-        out+=struct.pack('<h',int(24000*v*math.exp(-decay*t)))
-    f=wave.open(f'pk3/sounds/{name}.wav','wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(r); f.writeframes(bytes(out)); f.close()
-snd('pmshot',.45,90,.8,11); snd('pmstab',.2,200,.7,18); snd('pmcast',.35,900,.15,9)
-snd('pmsee',.5,140,.25,5); snd('pmpain',.25,220,.3,10); snd('pmdie',.7,110,.35,4); snd('pmgib',.5,60,.85,8)
-put('sndinfo.txt',''.join(f'pm/{n} sounds/pm{n}.wav\n' for n in 'shot stab cast see pain die gib'.split()))
+texture('PMWOOD', wood(128, 128).crop((0, 40, 128, 128)), 128, 88, 'tex_drewno')
+win = wood(128, 128).crop((0, 40, 128, 128)); d = ImageDraw.Draw(win)
+d.rectangle((28, 12, 100, 54), fill=(16, 22, 38))
+for i in range(30): d.point((random.randint(30, 98), random.randint(14, 36)), fill=(120, 130, 150))
+d.ellipse((76, 18, 88, 30), fill=(210, 190, 170))
+for x in range(30, 100, 6):
+    hh = random.randint(6, 16); d.polygon([(x-4, 52), (x, 52-hh), (x+4, 52)], fill=(6, 8, 12))
+bevel(d, (26, 10, 102, 56), (200, 160, 80), (60, 40, 14), 4); d.line((64, 12, 64, 54), fill=(150, 112, 50), width=3)
+texture('PMWIND', win, 128, 88, 'tex_okno')
+door = surf(64, 80, (66, 72, 72), 7, 12); d = ImageDraw.Draw(door)
+bevel(d, (0, 0, 63, 79), (130, 136, 132), (16, 18, 18), 3)
+bevel(d, (10, 8, 53, 36), (20, 22, 22), (120, 126, 122)); d.rectangle((14, 12, 49, 32), fill=(18, 24, 36))
+bevel(d, (10, 56, 53, 72), (20, 22, 22), (120, 126, 122))
+d.rectangle((46, 44, 55, 48), fill=(196, 160, 70)); d.ellipse((52, 43, 58, 49), fill=(225, 195, 100))
+for y in range(6, 78, 12):
+    for x in (5, 58): d.point((x, y), fill=(190, 190, 180)); d.point((x+1, y+1), fill=(10, 10, 10))
+texture('PMDOOR', door, 64, 80, 'tex_drzwi')
+lock = door.copy(); d = ImageDraw.Draw(lock)
+d.rectangle((22, 40, 40, 56), fill=(120, 20, 16)); d.ellipse((28, 43, 34, 49), fill=(10, 0, 0)); d.line((31, 48, 31, 53), fill=(10, 0, 0), width=2)
+png('pk3/textures/PMLOCK.png', lock)
+sw = surf(64, 88, (60, 50, 44), 8); d = ImageDraw.Draw(sw); bevel(d, (8, 8, 55, 79), width=3)
+for x in (20, 32, 44):
+    d.line((x, 56, x+6, 24), fill=(180, 180, 180), width=4); d.ellipse((x+2, 18, x+12, 28), fill=(150, 20, 20))
+png('pk3/textures/PMEXIT.png', sw)
+texture('PMBRICK', brick(128, 128), 128, 128, 'tex_cegla')
+seat = surf(64, 64, (100, 24, 24), 8, 6); d = ImageDraw.Draw(seat)
+for y in range(8, 64, 20):
+    for x in range(8, 64, 20):
+        d.ellipse((x-3, y-3, x+3, y+3), fill=(50, 8, 8)); d.point((x-1, y-1), fill=(190, 90, 70))
+texture('PMSEAT', seat, 64, 64, 'tex_siedzenie')
+crate = surf(64, 64, (118, 84, 46), 10, 6); d = ImageDraw.Draw(crate)
+for y in (0, 21, 42): d.line((0, y, 63, y), fill=(46, 28, 14), width=2)
+bevel(d, (0, 0, 63, 63), (176, 134, 80), (40, 24, 10), 5); d.line((5, 58, 58, 5), fill=(80, 52, 28), width=6)
+png('pk3/textures/PMCRATE.png', crate)
+floor = surf(64, 64, (70, 50, 36), 9, 6); d = ImageDraw.Draw(floor)
+for y in range(0, 64, 16):
+    d.line((0, y, 63, y), fill=(30, 20, 14)); x = random.randint(8, 56); d.line((x, y, x, y+15), fill=(30, 20, 14))
+flat('PMFLOOR', floor, 'tex_podloga')
+ceil = surf(64, 64, (96, 88, 72), 6, 12); d = ImageDraw.Draw(ceil)
+bevel(d, (0, 0, 63, 63), (140, 130, 108), (40, 36, 30), 2)
+for x in (6, 57):
+    for y in (6, 32, 57): d.ellipse((x-1, y-1, x+1, y+1), fill=(170, 160, 130))
+flat('PMCEIL', ceil, 'tex_sufit')
+cob = surf(64, 64, (58, 60, 66), 8, 6); d = ImageDraw.Draw(cob)
+for r in range(4):
+    for c in range(-1, 5):
+        x = c*16 + (r % 2)*8; bevel(d, (x+1, r*16+1, x+14, r*16+14), (104, 108, 118), (20, 20, 24))
+flat('PMCOBBLE', cob, 'tex_bruk')
+# niebo
+sky = np.zeros((128, 1024, 3))
+for y in range(128): sky[y] = np.array((14, 8, 22))*(1-y/128) + np.array((86, 30, 32))*(y/128)
+sky += fbm(1024, 128, 48)[..., None]*np.array((14, 8, 10))
+sky = Image.fromarray(np.clip(sky, 0, 255).astype(np.uint8), 'RGB'); d = ImageDraw.Draw(sky)
+d.ellipse((150, 20, 186, 56), fill=(214, 120, 90))
+x = 0
+while x < 1024:
+    w_ = random.randint(16, 44); hh = random.randint(8, 30); d.rectangle((x, 128-hh, x+w_, 128), fill=(8, 6, 10))
+    d.polygon([(x, 128-hh), (x+w_//2, 128-hh-random.randint(6, 16)), (x+w_, 128-hh)], fill=(8, 6, 10)); x += w_
+for tx in (600, 660):
+    d.rectangle((tx, 60, tx+22, 128), fill=(6, 4, 8)); d.polygon([(tx-4, 62), (tx+11, 24), (tx+26, 62)], fill=(6, 4, 8))
+png('pk3/textures/PMSKY.png', sky)
 
-# ---------- game code ----------
-put('zscript.txt', r'''version "4.10"
+# ---------- broń ----------
+SKIN=(176,128,98,255); DARK=(34,30,34,255); ROBE=(96,22,30,255); STEEL=(140,142,152,255); IRON=(78,76,82,255)
+WOOD=(112,72,40,255); CLOTH=(74,66,50,255); BRASS=(176,138,60,255); FIRE=(255,196,60,255); PALE=(190,170,160,255)
 
-class PMHermit : PlayerPawn
-{
-    Default
-    {
-        Health 90;
-        Player.MaxHealth 90;
-        Player.DisplayName "Pustelnik";
-        Player.StartItem "PMPitchfork";
-        Player.StartItem "PMRevolver";
-        Player.StartItem "PMRounds", 24;
-        Player.StartItem "PMMana", 80;
-        Player.WeaponSlot 1, "PMPitchfork";
-        Player.WeaponSlot 2, "PMRevolver";
-    }
-    States
-    {
-    Spawn: PLAY A -1; Stop;
-    See: PLAY ABCD 4; Loop;
-    Missile: PLAY E 12; Goto Spawn;
-    Melee: PLAY F 6 Bright; Goto Missile;
-    Pain: PLAY G 8 A_Pain; Goto Spawn;
-    Death: PLAY HIJKLM 6; PLAY N -1; Stop;
-    }
-}
+def weapon_sprite(name, im):
+    box = im.getbbox(); c = im.crop(box); png(f'pk3/sprites/{name}.png', c, (-box[0]//1, 32-box[1]))
 
-class PMRounds : Ammo
-{
-    Default { Inventory.Amount 8; Inventory.MaxAmount 60; Ammo.BackpackAmount 8; Ammo.BackpackMaxAmount 120; Inventory.PickupMessage "Naboje"; }
-    States { Spawn: PMAM A -1; Stop; }
-}
-class PMMana : Ammo
-{
-    Default { Inventory.Amount 10; Inventory.MaxAmount 80; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 160; }
-    States { Spawn: TNT1 A -1; Stop; }
-}
-class PMMedkit : Health
-{
-    Default { Inventory.Amount 25; Inventory.PickupMessage "Apteczka"; }
-    States { Spawn: PMHP A -1; Stop; }
-}
+def weapon(prefix, artname, draw):
+    a = art(artname)
+    if a:
+        fr = cells(a, 4, 1)[0]; top = max(f.getbbox()[3]-f.getbbox()[1] for f in fr)
+        for letter, f in zip('ABCD', fr):
+            f = f.crop(f.getbbox()); k = 400/top
+            f = f.resize((round(f.width*k), round(f.height*k)), Image.LANCZOS)
+            left, ytop = 195 - f.width/6, 200 - f.height/3
+            hires('sprite', f'{prefix}{letter}0', f, 3, (round(-left*3), round((32-ytop)*3)))
+        return
+    for letter in 'ABCD':
+        im = Image.new('RGBA', (640, 400)); d = ImageDraw.Draw(im); draw(d, letter)
+        im = shade(im).resize((320, 200), Image.LANCZOS)
+        weapon_sprite(f'{prefix}{letter}0', im)
 
-class PMPitchfork : Weapon
-{
-    Default { Weapon.SlotNumber 1; Weapon.SelectionOrder 2000; +WEAPON.MELEEWEAPON; +WEAPON.NOALERT; Tag "Widly"; }
-    States
-    {
-    Ready: PFRK A 1 A_WeaponReady; Loop;
-    Select: PFRK A 1 A_Raise(12); Loop;
-    Deselect: PFRK A 1 A_Lower(12); Loop;
-    Fire:
-        PFRK A 4;
-        PFRK B 4 { A_StartSound("pm/stab", CHAN_WEAPON); A_CustomPunch(35, true, 0, "BulletPuff", 96); }
-        PFRK B 4;
-        PFRK A 6;
-        Goto Ready;
-    AltFire:
-        PFRK B 5 { A_StartSound("pm/stab", CHAN_WEAPON); A_FireProjectile("PMThrownFork", 0, false); }
-        TNT1 A 28;
-        PFRK A 6;
-        Goto Ready;
-    Spawn: THFK A -1; Stop;
-    }
-}
-class PMThrownFork : Actor
-{
-    Default { Projectile; Radius 8; Height 8; Speed 35; DamageFunction 80; DamageType "Fork"; SeeSound "pm/stab"; }
-    States
-    {
-    Spawn: THFK A 1; Loop;
-    Death: THFK A 20; Stop;
-    }
-}
+def S(d, pts, fill): d.polygon([(x*2, y*2) for x, y in pts], fill=fill)
+def L(d, a, b, fill, w): 
+    d.line((a[0]*2, a[1]*2, b[0]*2, b[1]*2), fill=fill, width=w*2)
+    for x, y in (a, b): d.ellipse(((x-w/2)*2, (y-w/2)*2, (x+w/2)*2, (y+w/2)*2), fill=fill)
+def hand(d, x, y, sleeve=CLOTH, skin=SKIN):
+    S(d, [(x-6, y+14), (x+34, y+8), (x+74, 205), (x+18, 205)], sleeve)
+    L(d, (x+6, y+8), (x+22, y+16), skin, 24)
+    for i in range(4): L(d, (x-12, y-6+i*9), (x+10, y-10+i*9), skin, 8)
 
-class PMRevolver : Weapon
-{
-    Default
-    {
-        Weapon.SlotNumber 2; Weapon.SelectionOrder 500;
-        Weapon.AmmoType1 "PMRounds"; Weapon.AmmoUse1 1; Weapon.AmmoGive1 0;
-        Weapon.AmmoType2 "PMRounds"; Weapon.AmmoUse2 1;
-        Tag "Rewolwer";
-    }
-    action void PM_Shot(double spread)
-    {
-        A_StartSound("pm/shot", CHAN_WEAPON);
-        A_FireBullets(spread, spread * 0.6, -1, 24, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM);
-    }
-    States
-    {
-    Ready: PRVL A 1 A_WeaponReady; Loop;
-    Select: PRVL A 1 A_Raise(12); Loop;
-    Deselect: PRVL A 1 A_Lower(12); Loop;
-    Fire:
-        PRVL B 4 Bright PM_Shot(1.5);
-        PRVL A 12;
-        Goto Ready;
-    AltFire:
-        PRVL B 3 Bright PM_Shot(7);
-        PRVL A 3 A_JumpIfInventory("PMRounds", 1, 1);
-        Goto Recover;
-        PRVL B 3 Bright PM_Shot(7);
-        PRVL A 3 A_JumpIfInventory("PMRounds", 1, 1);
-        Goto Recover;
-        PRVL B 3 Bright PM_Shot(7);
-        PRVL A 3 A_JumpIfInventory("PMRounds", 1, 1);
-        Goto Recover;
-        PRVL B 3 Bright PM_Shot(7);
-        PRVL A 3 A_JumpIfInventory("PMRounds", 1, 1);
-        Goto Recover;
-        PRVL B 3 Bright PM_Shot(7);
-        PRVL A 3 A_JumpIfInventory("PMRounds", 1, 1);
-        Goto Recover;
-        PRVL B 3 Bright PM_Shot(7);
-    Recover:
-        PRVL A 24;
-        Goto Ready;
-    Spawn: PMAM A -1; Stop;
-    }
-}
-
-class PMNeedle : Actor
-{
-    Default { Projectile; Radius 4; Height 4; Speed 40; DamageFunction 14; RenderStyle "Add"; +BRIGHT; }
-    States
-    {
-    Spawn: NEDL A 1; Loop;
-    Death: NEDL A 6; Stop;
-    }
-}
-
-class PMCultist : Actor
-{
-    Default
-    {
-        Monster;
-        +FLOORCLIP;
-        Health 60; GibHealth 15; Radius 20; Height 56; Speed 8; PainChance 160;
-        SeeSound "pm/see"; PainSound "pm/pain"; DeathSound "pm/die";
-        Obituary "%o padl od kuli kultysty.";
-    }
-    States
-    {
-    Spawn: KULT AB 10 A_Look; Loop;
-    See: KULT AABB 4 A_Chase; Loop;
-    Missile:
-        KULT E 14 A_FaceTarget;
-        KULT F 5 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(7, 3, 1, random(1,3) * 3); }
-        KULT E 12;
-        Goto See;
-    Pain: KULT G 3; KULT G 3 A_Pain; Goto See;
-    Death:
-        KULT H 6 A_Scream;
-        KULT I 6 A_NoBlocking;
-        KULT J -1 { if (random(0,1)) A_SpawnItemEx("PMMedkit"); else A_SpawnItemEx("PMRounds"); }
-        Stop;
-    XDeath:
-        KULT K 5 A_StartSound("pm/gib");
-        KULT L 5 A_NoBlocking;
-        KULT M -1 A_SpawnItemEx("PMRounds");
-        Stop;
-    }
-}
-
-class PMHandler : EventHandler
-{
-    int nextCast[MAXPLAYERS];
-    int handUntil[MAXPLAYERS];
-
-    override void NetworkProcess(ConsoleEvent e)
-    {
-        if (e.Name != "pm_cast") return;
-        let pl = players[e.Player].mo;
-        if (!pl || pl.health <= 0 || level.time < nextCast[e.Player]) return;
-        if (pl.CountInv("PMMana") < 4) return;
-        pl.TakeInventory("PMMana", 4);
-        for (int i = -1; i <= 1; i++) pl.SpawnPlayerMissile("PMNeedle", pl.angle + i * 3);
-        pl.A_StartSound("pm/cast", CHAN_BODY);
-        nextCast[e.Player] = level.time + 12;
-        handUntil[e.Player] = level.time + 8;
-    }
-
-    // Kills refill mana; pitchfork kills refill the most.
-    override void WorldThingDied(WorldEvent e)
-    {
-        if (!e.Thing || !e.Thing.bIsMonster || !e.Thing.target) return;
-        let pl = PlayerPawn(e.Thing.target);
-        if (!pl) return;
-        bool melee = e.Inflictor && (e.Inflictor is "PMThrownFork" || (e.Inflictor == pl && pl.player.ReadyWeapon is "PMPitchfork"));
-        pl.GiveInventory("PMMana", melee ? 20 : 5);
-    }
-
-    override void RenderOverlay(RenderEvent e)
-    {
-        let p = players[consoleplayer];
-        if (!p.mo) return;
-        if (level.time < handUntil[consoleplayer])
-            Screen.DrawTexture(TexMan.CheckForTexture("graphics/PMHAND.png"), false, 20, 100,
-                DTA_VirtualWidth, 320, DTA_VirtualHeight, 200, DTA_KeepRatio, false);
-        String s = String.Format("HP %d   NABOJE %d   MANA %d", p.health, p.mo.CountInv("PMRounds"), p.mo.CountInv("PMMana"));
-        Screen.DrawText(smallfont, Font.CR_GOLD, 8, 8, s, DTA_VirtualWidth, 320, DTA_VirtualHeight, 200, DTA_KeepRatio, false);
-    }
-}
-''')
-put('mapinfo.txt','''gameinfo
-{
-    PlayerClasses = "PMHermit"
-    AddEventHandlers = "PMHandler"
-}
-DoomEdNums
-{
-    15000 = PMCultist
-    15001 = PMMedkit
-    15002 = PMRounds
-}
-clearepisodes
-episode MAP01 { name = "Popielna Msza - prototyp" noskillmenu }
-map MAP01 "Wagony"
-{
-    next = "MAP01"
-    sky1 = "SKY1"
-}
-''')
-put('keyconf.txt','''addkeysection "Popielna Msza" PopielnaMsza
-addmenukey "Magia: Igly" pm_cast
-alias pm_cast "netevent pm_cast"
-defaultbind f pm_cast
-''')
-
-# ---------- map: three wagons built from rectangles ----------
-rects=[]; sectors=[]
-def sec(floor,ceil,light,kind):
-    sectors.append(dict(floor=floor,ceil=ceil,light=light,kind=kind)); return len(sectors)-1
-def rect(x1,y1,x2,y2,s): rects.append((x1,y1,x2,y2,s))
-x=0
-for n,light in enumerate((176,144,128)):
-    rect(x,0,x+768,256,sec(0,128,light,'car'))
-    for sx in (192,352,512):
-        for y1,y2 in ((0,80),(176,256)):
-            rect(x+sx,y1,x+sx+48,y2,sec(32,128,light,'seat'))
-    x+=768
-    if n<2:
-        rect(x,80,x+32,176,sec(0,128,128,'link'))
-        rect(x+32,80,x+48,176,sec(0,0,128,'door'))
-        rect(x+48,80,x+80,176,sec(0,128,128,'link'))
-        x+=80
-END=x
-xs=sorted({v for r in rects for v in (r[0],r[2])}); ys=sorted({v for r in rects for v in (r[1],r[3])})
-def cell(i,j):
-    if i<0 or j<0 or i>=len(xs)-1 or j>=len(ys)-1: return None
-    cx=(xs[i]+xs[i+1])/2; cy=(ys[j]+ys[j+1])/2; hit=None
-    for r in rects:
-        if r[0]<cx<r[2] and r[1]<cy<r[3]: hit=r[4]
-    return hit
-verts=[]; vid={}; sides=[]; lines=[]
-def v(p):
-    if p not in vid: vid[p]=len(verts); verts.append(p)
-    return vid[p]
-def line(p1,p2,right,left):
-    # right = sector on the right of p1->p2 (front side)
-    if right is None or (left is not None and sectors[right]['kind']=='door'):
-        p1,p2,right,left=p2,p1,left,right
-    L=dict(v1=v(p1),v2=v(p2))
-    if left is None:
-        k=sectors[right]['kind']; vertical=p1[0]==p2[0]
-        tex='PMWOOD'
-        if k=='car' and not vertical: tex='PMWIND'
-        if vertical and p1[0]==END: tex='PMEXIT'; L.update(special=243,playeruse=True)
-        sides.append(dict(sector=right,texturemiddle=tex)); L.update(sidefront=len(sides)-1,blocking=True)
+def pitchfork(d, f):
+    dx, dy = {'A':(0,0), 'B':(22,22), 'C':(-30,-34), 'D':(6,-52)}[f]
+    L(d, (268+dx, 232+dy), (182+dx, 98+dy), WOOD, 11)
+    L(d, (158+dx, 112+dy), (208+dx, 80+dy), IRON, 8)
+    for bx, by in ((159, 111), (183, 96), (207, 81)):
+        S(d, [(bx+dx-4, by+dy), (bx+dx+3, by+dy-4), (bx+dx-27, by+dy-58)], STEEL)
+    hand(d, 232+dx, 168+dy)
+def bayonet(d, f):
+    dx, dy = {'A':(0,0), 'B':(30,14), 'C':(-48,-30), 'D':(-90,6)}[f]
+    S(d, [(214+dx, 146+dy), (232+dx, 140+dy), (176+dx, 62+dy), (172+dx, 80+dy)], STEEL)
+    L(d, (206+dx, 152+dy), (240+dx, 138+dy), BRASS, 7)
+    L(d, (224+dx, 146+dy), (248+dx, 178+dy), DARK, 14)
+    hand(d, 228+dx, 156+dy)
+def sickle(d, f):
+    dx, dy = {'A':(0,0), 'B':(40,-20), 'C':(-50,0), 'D':(-110,30)}[f]
+    L(d, (252+dx, 190+dy), (214+dx, 118+dy), WOOD, 11)
+    pts = [(214+dx+52*math.cos(t)-44, 118+dy+46*math.sin(t)-20) for t in np.linspace(.4, -2.9, 14)]
+    for i in range(len(pts)-1): L(d, pts[i], pts[i+1], STEEL, max(2, 12-i))
+    hand(d, 232+dx, 160+dy, DARK, PALE)
+def cross(d, f):
+    dx, dy = {'A':(0,0), 'B':(10,-44), 'C':(-66,36), 'D':(-30,20)}[f]
+    L(d, (252+dx, 200+dy), (200+dx, 72+dy), IRON, 15)
+    L(d, (182+dx, 112+dy), (240+dx, 88+dy), IRON, 15)
+    L(d, (212+dx, 100+dy), (216+dx, 108+dy), BRASS, 10)
+    hand(d, 228+dx, 158+dy, DARK)
+def revolver(d, f):
+    dx, dy = {'A':(0,0), 'B':(2,6), 'C':(10,18), 'D':(-8,10)}[f]
+    if f in 'BD':
+        c = (158+dx, 82+dy)
+        S(d, [(c[0]+r*math.cos(i*math.pi/7), c[1]+r*math.sin(i*math.pi/7)) for i, r in enumerate([34, 12]*7)], FIRE)
+    S(d, [(152+dx, 102+dy), (168+dx, 100+dy), (190+dx, 148+dy), (168+dx, 156+dy)], STEEL)
+    L(d, (184+dx, 156+dy), (196+dx, 164+dy), IRON, 30)
+    L(d, (196+dx, 172+dy), (214+dx, 196+dy), WOOD, 18)
+    hand(d, 200+dx, 168+dy)
+    if f == 'D': hand(d, 150, 160)
+def shotgun(d, f):
+    dx, dy = {'A':(0,0), 'B':(8,16), 'C':(12,30), 'D':(14,20)}[f]
+    for ox, on in ((-13, f in 'BC'), (11, f == 'C')):
+        if on:
+            c = (160+ox+dx, 84+dy)
+            S(d, [(c[0]+r*math.cos(i*math.pi/7), c[1]+r*math.sin(i*math.pi/7)) for i, r in enumerate([38, 14]*7)], FIRE)
+    if f == 'D':
+        L(d, (150+dx, 128), (196, 170), IRON, 20); L(d, (170+dx, 120), (216, 160), IRON, 20)
     else:
-        kinds={sectors[right]['kind'],sectors[left]['kind']}
-        tex='PMDOOR' if 'door' in kinds else ('PMSEAT' if 'seat' in kinds else 'PMWOOD')
-        for s in (right,left): sides.append(dict(sector=s,texturetop=tex,texturebottom=tex))
-        L.update(sidefront=len(sides)-2,sideback=len(sides)-1,twosided=True)
-        if sectors[left]['kind']=='door':
-            L.update(special=12,arg0=0,arg1=16,arg2=150,playeruse=True,monsteruse=True,repeatspecial=True)
-    lines.append(L)
-for j in range(len(ys)):
-    for i in range(len(xs)-1):
-        a,b=cell(i,j),cell(i,j-1)
-        if a!=b: line((xs[i],ys[j]),(xs[i+1],ys[j]),b,a)
-for i in range(len(xs)):
-    for j in range(len(ys)-1):
-        e,w_=cell(i,j),cell(i-1,j)
-        if e!=w_: line((xs[i],ys[j]),(xs[i],ys[j+1]),e,w_)
-things=[(64,128,1,0),(480,128,15000,180),(700,48,15000,180),(300,128,15002,0),
- (1100,128,15000,180),(1320,210,15000,180),(1500,60,15000,180),(900,40,15001,0),(1000,210,15002,0),
- (1900,128,15000,180),(2140,40,15000,180),(2140,216,15000,180),(2300,128,15000,180),(2350,60,15000,180),
- (1760,216,15001,0),(1760,40,15002,0)]
-def block(name,d):
-    f=lambda val: ('true' if val else 'false') if isinstance(val,bool) else (f'"{val}"' if isinstance(val,str) else str(val))
-    return name+'{'+''.join(f'{k}={f(val)};' for k,val in d.items())+'}\n'
-t='namespace="zdoom";\n'
-for p in verts: t+=block('vertex',dict(x=float(p[0]),y=float(p[1])))
-for s in sectors: t+=block('sector',dict(heightfloor=s['floor'],heightceiling=s['ceil'],texturefloor='PMSEAT' if s['kind']=='seat' else 'PMFLOOR',textureceiling='PMCEIL',lightlevel=s['light']))
-for s in sides: t+=block('sidedef',s)
-for L in lines: t+=block('linedef',L)
-for X,Y,ty,a in things: t+=block('thing',dict(x=float(X),y=float(Y),type=ty,angle=a,skill1=True,skill2=True,skill3=True,skill4=True,skill5=True,single=True,coop=True,dm=True))
-lumps=[('MAP01',b''),('TEXTMAP',t.encode()),('ENDMAP',b'')]
-body=b''; dirb=b''
-for n,data in lumps:
-    dirb+=struct.pack('<ii8s',12+len(body),len(data),n.encode()); body+=data
-open('pk3/maps/MAP01.wad','wb').write(struct.pack('<4sii',b'PWAD',len(lumps),12+len(body))+body+dirb)
+        L(d, (147+dx, 110+dy), (194+dx, 180+dy), IRON, 21); L(d, (171+dx, 108+dy), (214+dx, 176+dy), IRON, 21)
+        for x in (147, 171): d.ellipse(((x+dx-7)*2, (110+dy-6)*2, (x+dx+7)*2, (110+dy+6)*2), fill=(8, 6, 8, 255))
+    L(d, (208+dx, 182+dy), (246+dx, 214), WOOD, 34)
+    hand(d, 138+dx, 164+dy); hand(d, 216+dx, 174+dy)
+def blunder(d, f):
+    dx, dy = {'A':(0,0), 'B':(10,20), 'C':(16,38), 'D':(-20,44)}[f]
+    if f == 'B':
+        c = (150+dx, 76+dy)
+        S(d, [(c[0]+r*math.cos(i*math.pi/8), c[1]+r*math.sin(i*math.pi/8)) for i, r in enumerate([46, 18]*8)], FIRE)
+    L(d, (164+dx, 112+dy), (222+dx, 188+dy), IRON, 28)
+    L(d, (152+dx, 98+dy), (164+dx, 112+dy), BRASS, 42)
+    d.ellipse(((142+dx)*2, (86+dy)*2, (168+dx)*2, (108+dy)*2), fill=(10, 8, 8, 255))
+    for t in (.3, .65): 
+        x, y = 164+58*t+dx, 112+76*t+dy; L(d, (x-17, y+10), (x+17, y-12), BRASS, 5)
+    for x, y in ((145, 90), (158, 84), (164, 92)): L(d, (x+dx, y+dy), (x+dx-7, y+dy-14), STEEL, 3)
+    L(d, (222+dx, 190+dy), (250+dx, 214), WOOD, 30)
+    hand(d, 158+dx, 168+dy); hand(d, 222+dx, 178+dy)
+for pre, an, fn in (('PFRK','bron_widly',pitchfork), ('PBAY','bron_bagnet',bayonet), ('PSIC','bron_sierp',sickle),
+                    ('PCRS','bron_krzyz',cross), ('PRVL','bron_rewolwer',revolver), ('POBR','bron_obrzyn',shotgun), ('PSAM','bron_samopal',blunder)):
+    weapon(pre, an, fn)
 
-# ---------- checks ----------
-for si in range(len(sectors)):
-    deg={}
-    for L in lines:
-        for key in ('sidefront','sideback'):
-            if key in L and sides[L[key]]['sector']==si:
-                for q in (L['v1'],L['v2']): deg[q]=deg.get(q,0)+1
-    assert deg and all(n%2==0 for n in deg.values()), ('unclosed sector',si)
-for X,Y,ty,a in things:
-    assert any(r[0]+20<X<r[2]-20 and r[1]+20<Y<r[3]-20 for r in rects if sectors[r[4]]['kind']=='car'), ('thing outside',X,Y)
-    assert not any(r[0]-20<X<r[2]+20 and r[1]-20<Y<r[3]+20 for r in rects if sectors[r[4]]['kind']=='seat'), ('thing in seat',X,Y)
-print('map ok',len(sectors),'sectors',len(lines),'lines')
+a = art('dlon_magia')
+if a: fit(cells(a, 3, 1)[0][2], 384).save('pk3/graphics/PMHAND.png')
+else:
+    im, d = canvas(192, 192); d.polygon([(0, 192), (0, 130), (50, 96), (100, 140), (60, 192)], fill=CLOTH)
+    d.ellipse((34, 74, 110, 152), fill=SKIN)
+    for x, y in ((58, 14), (86, 22), (112, 48), (130, 84)): d.line((70+(x-60)//3, 110, x, y), fill=SKIN, width=17)
+    d.line((60, 120, 30, 62), fill=SKIN, width=18)
+    im = shade(im); d = ImageDraw.Draw(im)
+    for x, y in ((40, 40), (76, 6), (116, 14), (150, 56), (168, 92)):
+        d.line((x, y, x+16, y-10), fill=(190, 255, 225, 255), width=4)
+    im.save('pk3/graphics/PMHAND.png')
 
-# ---------- package ----------
-shutil.rmtree('out',ignore_errors=True); os.makedirs('out')
-with zipfile.ZipFile('out/popielna_msza.pk3','w',zipfile.ZIP_DEFLATED) as z:
-    for root,_,files in os.walk('pk3'):
-        for f in files: z.write(os.path.join(root,f), os.path.relpath(os.path.join(root,f),'pk3'))
-bat='@echo off\r\ncd /d "%~dp0"\r\nif not exist uzdoom.exe (echo Brak uzdoom.exe w tym folderze - zobacz INSTRUKCJA.txt & pause & exit /b)\r\nif not exist freedoom2.wad (echo Brak freedoom2.wad w tym folderze - zobacz INSTRUKCJA.txt & pause & exit /b)\r\nstart "" uzdoom.exe -iwad freedoom2.wad -file popielna_msza.pk3\r\n'
-sh='''#!/bin/sh
-# Bazzite / Linux, UZDoom z Flathub
-SRC="$(cd "$(dirname "$0")" && pwd)"
-DST="$HOME/.var/app/org.zdoom.UZDoom"
-[ -f "$SRC/freedoom2.wad" ] || { echo "Brak freedoom2.wad obok skryptu"; exit 1; }
-mkdir -p "$DST"
-cp "$SRC/freedoom2.wad" "$SRC/popielna_msza.pk3" "$DST/"
-exec flatpak run org.zdoom.UZDoom -iwad "$DST/freedoom2.wad" -file "$DST/popielna_msza.pk3"
-'''
-txt='''POPIELNA MSZA - prototyp 0.1
+# ---------- wrogowie ----------
+def person(pose, coat, head, hat, item, legs=DARK, W=96, H=128):
+    im, d = canvas(W, H)
+    s = {'A':-8, 'B':0, 'C':8, 'D':0}.get(pose, 0); bob = 2 if pose in 'BD' else 0
+    lean = 6 if pose == 'G' else 0
+    for sx, o in ((34, s), (52, -s)):
+        d.polygon([(sx, 88), (sx+11, 88), (sx+10+o//2, 122), (sx+o//2, 122)], fill=legs)
+        d.ellipse((sx-3+o//2, 116, sx+13+o//2, 127), fill=(20, 14, 12, 255))
+    d.polygon([(30+lean, 36+bob), (66+lean, 36+bob), (74, 100), (60, 94), (50, 104), (38, 94), (22, 100)], fill=coat)
+    d.line((48+lean, 44+bob, 49, 92), fill=(30, 18, 16, 255), width=3)
+    if hat == 'hood':
+        d.ellipse((30+lean, 4+bob, 66+lean, 46+bob), fill=coat); d.ellipse((38+lean, 14+bob, 58+lean, 40+bob), fill=(14, 8, 10, 255))
+    else:
+        d.ellipse((37+lean, 14+bob, 59+lean, 40+bob), fill=head)
+        if hat == 'bowler': d.ellipse((38+lean, 6+bob, 58+lean, 24+bob), fill=DARK); d.line((31+lean, 18+bob, 65+lean, 18+bob), fill=DARK, width=5)
+        else: d.rectangle((36+lean, 6+bob, 60+lean, 18+bob), fill=(26, 30, 56, 255)); d.line((34+lean, 19+bob, 62+lean, 19+bob), fill=BRASS, width=4)
+    eye = (255, 210, 50, 255) if hat == 'hood' else (210, 30, 20, 255)
+    for x in (43, 52): d.ellipse((x+lean, 24+bob, x+3+lean, 27+bob), fill=eye)
+    attack = pose in 'EF'
+    # ramiona
+    if attack and item != 'case':
+        for sx in (30, 66): d.line((sx, 44, 48, 62), fill=coat, width=11)
+        d.ellipse((41, 56, 55, 72), fill=head); d.rectangle((43, 54, 53, 66), fill=IRON); d.ellipse((45, 57, 51, 63), fill=(5, 5, 5, 255))
+        if pose == 'F': d.polygon([(48+r*math.cos(i*math.pi/6), 60+r*math.sin(i*math.pi/6)) for i, r in enumerate([24, 9]*6)], fill=FIRE)
+    else:
+        swing = -34 if pose == 'E' else (16 if pose == 'F' else s//2)
+        d.line((31+lean, 42+bob, 20, 66+swing), fill=coat, width=11); d.ellipse((15, 62+swing, 27, 74+swing), fill=head)
+        d.line((65+lean, 42+bob, 76, 68-s//2), fill=coat, width=11); d.ellipse((70, 64-s//2, 81, 76-s//2), fill=head)
+        if item == 'case':
+            y = 68+swing; d.rectangle((4, y, 34, y+22), fill=(120, 76, 36, 255)); d.line((4, y+7, 34, y+7), fill=BRASS, width=2); d.arc((12, y-8, 26, y+6), 180, 360, fill=DARK, width=3)
+        else: d.line((76, 70-s//2, 82, 88-s//2), fill=IRON, width=6)
+    if pose == 'G':
+        for _ in range(5):
+            x, y = random.randint(34, 62), random.randint(40, 66); d.ellipse((x, y, x+7, y+6), fill=(150, 0, 0, 255))
+    return im
 
-Potrzebne (darmowe, pobierz raz):
- 1. UZDoom      https://github.com/UZDoom/UZDoom/releases
- 2. Freedoom    https://freedoom.github.io/  (z paczki wez plik freedoom2.wad)
+def pile(spread, n, coat, W=144, H=72):
+    im, d = canvas(W, H)
+    for _ in range(n):
+        x = random.gauss(W/2, spread); y = random.randint(H-28, H-8); s = random.randint(3, 9)
+        d.ellipse((x-s, y-s*.6, x+s, y+s*.6), fill=random.choice([(140, 8, 8, 255), (92, 0, 0, 255), coat, PALE]))
+    return im
 
-WINDOWS
- Rozpakuj UZDoom do tego folderu, dorzuc freedoom2.wad i uruchom START_WINDOWS.bat
+def enemy(prefix, artname, coat, head, hat, item, tall=64):
+    def out(name, im, scale, mirror_off=True):
+        if scale == 1:
+            png(f'pk3/sprites/{name}.png', im, (im.width//2, im.height-1))
+        else: hires('sprite', name, im, scale, (im.width//2, im.height-3))
+    walk = art(artname+'_chod')
+    k = 3
+    if walk:
+        g = cells(walk, 4, 5); ref = g[0][0].getbbox(); hpx = ref[3]-ref[1]; scale = tall*k/hpx
+        for r, row in enumerate(g):
+            for letter, f in zip('ABCD', row):
+                f = f.crop(f.getbbox()); f = f.resize((round(f.width*scale), round(f.height*scale)), Image.LANCZOS)
+                rot = {0:'1', 1:f'2{letter}8', 2:f'3{letter}7', 3:f'4{letter}6', 4:'5'}[r]
+                out(f'{prefix}{letter}{rot}', f, k)
+    else:
+        for p in 'ABCD':
+            im = shade(person(p, coat, head, hat, item)).resize((48, 64), Image.LANCZOS); out(f'{prefix}{p}0', im, 1)
+    for sheet, letters, cols in (('_atak', 'EFG', 4), ('_smierc', 'HIJ', 6), ('_strzepy', 'KLM', 5)):
+        a = art(artname+sheet)
+        if a:
+            fr = cells(a, cols, 1)[0]
+            pick = {'EFG':(0,1,2), 'HIJ':(1,3,5), 'KLM':(0,2,4)}[letters]
+            base = fr[0].getbbox(); scale = tall*k/(base[3]-base[1])
+            for letter, i in zip(letters, pick):
+                f = fr[i].crop(fr[i].getbbox()); f = f.resize((max(1, round(f.width*scale)), max(1, round(f.height*scale))), Image.LANCZOS)
+                out(f'{prefix}{letter}0', f, k)
+            continue
+        if sheet == '_atak':
+            for p in 'EFG':
+                out(f'{prefix}{p}0', shade(person(p, coat, head, hat, item)).resize((48, 64), Image.LANCZOS), 1)
+        elif sheet == '_smierc':
+            base = person('G', coat, head, hat, item)
+            for p, ang in zip('HIJ', (28, 62, 90)):
+                r = base.rotate(ang, expand=True, resample=Image.BICUBIC); r = r.crop(r.getbbox())
+                if p == 'J':
+                    blood, d = canvas(r.width+20, r.height+8); d.ellipse((0, r.height-24, r.width+19, r.height+7), fill=(100, 0, 0, 255))
+                    blood.alpha_composite(r, (10, 0)); r = blood
+                r = shade(r).resize((r.width//2, r.height//2), Image.LANCZOS); out(f'{prefix}{p}0', r, 1)
+        else:
+            for p, s, n in (('K', 10, 40), ('L', 22, 70), ('M', 30, 90)):
+                im = shade(pile(s, n, coat)).resize((72, 36), Image.LANCZOS); out(f'{prefix}{p}0', im.crop(im.getbbox()), 1)
+enemy('KULT', 'kultysta', ROBE, SKIN, 'hood', 'gun')
+enemy('PASA', 'pasazer', (86, 80, 66, 255), (150, 160, 130, 255), 'bowler', 'case')
+enemy('KOND', 'konduktor', (34, 40, 78, 255), (170, 168, 150, 255), 'cap', 'gun')
 
-ROG ALLY / BAZZITE (tryb pulpitu)
- 1. Zainstaluj UZDoom ze sklepu Bazaar/Discover (Flathub).
- 2. Wrzuc freedoom2.wad do tego folderu.
- 3. W terminalu w tym folderze:  sh start_bazzite.sh
- 4. Do trybu gry: w Steamie "Dodaj gre spoza Steam" i wybierz start_bazzite.sh
-    (wczesniej: chmod +x start_bazzite.sh).
+# ---------- przedmioty i pociski ----------
+def item(name, w, h, draw, off=None, artidx=None, shaded=True):
+    a = art('przedmioty') if artidx is not None else None
+    if a:
+        f = fit(cells(a, 5, 1)[0][artidx], h*4); hires('sprite', name, f, 4, (f.width//2, f.height-2 if off is None else f.height//2)); return
+    im, d = canvas(w*2, h*2); draw(d)
+    if shaded: im = shade(im)
+    png(f'pk3/sprites/{name}.png', im.resize((w, h), Image.LANCZOS), off or (w//2, h-1))
+def medkit(d):
+    d.rectangle((2, 6, 45, 33), fill=(214, 204, 186, 255)); d.rectangle((20, 10, 27, 29), fill=(160, 12, 12, 255)); d.rectangle((14, 16, 33, 23), fill=(160, 12, 12, 255))
+item('PMHPA0', 24, 18, medkit, artidx=0)
+def ammobox(d):
+    for x in range(4, 36, 8): d.rectangle((x, 0, x+5, 14), fill=(206, 164, 62, 255))
+    d.rectangle((0, 8, 39, 27), fill=WOOD)
+item('PMAMA0', 20, 14, ammobox, artidx=1)
+def shells(d):
+    for x in range(2, 36, 9): d.rectangle((x, 2, x+7, 18), fill=(160, 30, 24, 255)); d.rectangle((x, 16, x+7, 24), fill=BRASS)
+item('PMSHA0', 20, 13, shells)
+def key(d):
+    d.ellipse((2, 4, 22, 24), fill=BRASS); d.ellipse((8, 10, 16, 18), fill=(0, 0, 0, 0)); d.rectangle((20, 11, 46, 17), fill=BRASS)
+    for x in (34, 42): d.rectangle((x, 16, x+4, 26), fill=BRASS)
+item('PMKYA0', 24, 15, key, artidx=2)
+def revp(d):
+    d.rectangle((2, 4, 36, 11), fill=STEEL); d.ellipse((22, 2, 36, 18), fill=IRON); d.polygon([(32, 8), (46, 26), (36, 30), (26, 16)], fill=WOOD)
+item('PRVPA0', 24, 16, revp)
+def needle(d):
+    d.line((2, 16, 30, 16), fill=(190, 255, 225, 255), width=4); d.ellipse((10, 9, 22, 23), fill=(80, 220, 170, 255))
+item('NEDLA0', 16, 16, needle, off=(8, 8), artidx=3, shaded=False)
+def holy(d):
+    for r, c in ((22, (200, 50, 10, 255)), (15, (255, 140, 20, 255)), (8, (255, 240, 170, 255))):
+        d.polygon([(24+rr*math.cos(i*math.pi/6), 24+rr*math.sin(i*math.pi/6)) for i, rr in enumerate([r, r*.6]*6)], fill=c)
+item('HFIRA0', 24, 24, holy, off=(12, 12), artidx=4, shaded=False)
+def tfork(d):
+    for x in (16, 32, 48): d.line((x, 4, x, 28), fill=STEEL, width=4)
+    d.line((16, 28, 48, 28), fill=STEEL, width=6); d.line((32, 28, 32, 62), fill=WOOD, width=8)
+item('THFKA0', 32, 32, tfork, off=(16, 16))
 
-STEROWANIE
- Widly: 1 (LPM dzgniecie, PPM rzut)     Rewolwer: 2 (LPM strzal, PPM caly beben)
- Magia: F     Otwieranie drzwi i wyjscia: E
- Pad: Opcje > Dostosuj sterowanie > sekcja "Popielna Msza", przypisz "Magia: Igly"
- (np. pod lewy bumper), sprawdz tez atak alternatywny i uzycie.
+# ---------- postacie (podgląd w menu i karty) ----------
+def hero(i):
+    coat, hat = [((82, 84, 54, 255), 'cap'), ((58, 30, 74, 255), 'hair'), ((36, 32, 36, 255), 'none'), ((104, 80, 52, 255), 'beard')][i]
+    im, d = canvas(96, 128)
+    for sx in (34, 52): d.rectangle((sx, 86, sx+11, 124), fill=DARK); d.ellipse((sx-3, 118, sx+14, 127), fill=(30, 20, 14, 255))
+    d.polygon([(30, 36), (66, 36), (76, 108 if i in (1, 2) else 96), (20, 108 if i in (1, 2) else 96)], fill=coat)
+    head = PALE if i == 1 else SKIN
+    if hat == 'hair': d.ellipse((30, 6, 66, 52), fill=(20, 14, 18, 255))
+    d.ellipse((37, 12, 59, 40), fill=head)
+    for x in (43, 52): d.ellipse((x, 23, x+3, 26), fill=(10, 10, 10, 255))
+    d.line((30, 42, 18, 70), fill=coat, width=11); d.line((66, 42, 78, 70), fill=coat, width=11)
+    for x in (13, 72): d.ellipse((x, 66, x+12, 78), fill=head)
+    if i == 0: d.ellipse((32, 4, 64, 22), fill=(86, 92, 62, 255)); d.line((30, 18, 66, 18), fill=(70, 76, 50, 255), width=4); d.line((76, 76, 90, 40), fill=STEEL, width=5)
+    if i == 1: d.arc((64, 40, 94, 74), 180, 40, fill=STEEL, width=6); d.ellipse((43, 46, 53, 56), fill=(220, 210, 190, 255))
+    if i == 2: d.rectangle((78, 40, 84, 92), fill=IRON); d.rectangle((70, 52, 92, 58), fill=IRON); d.rectangle((44, 38, 52, 44), fill=(220, 215, 200, 255))
+    if i == 3:
+        d.polygon([(36, 30), (60, 30), (54, 62), (48, 54), (42, 62)], fill=(170, 164, 150, 255))
+        d.line((84, 20, 84, 112), fill=WOOD, width=5)
+        for x in (76, 84, 92): d.line((x, 4, x, 22), fill=STEEL, width=3)
+        d.line((76, 22, 92, 22), fill=STEEL, width=3); d.ellipse((20, 26, 36, 40), fill=(14, 14, 18, 255)); d.polygon([(20, 30), (10, 34), (20, 36)], fill=BRASS)
+    return shade(im)
+sheet = art('postacie')
+for i, p in enumerate(('PMCAA0', 'PMCBA0', 'PMCCA0', 'PMCDA0')):
+    big = fit(cells(sheet, 4, 1)[0][i], 512) if sheet else None
+    if big: hires('sprite', p, big, 9, (big.width//2, big.height-6))
+    else: png(f'pk3/sprites/{p}.png', hero(i).resize((48, 64), Image.LANCZOS), (24, 63))
+    card = Image.new('RGBA', (640, 360), (20, 10, 12, 255))
+    f = fit(big if big else hero(i), 340); card.alpha_composite(f, ((640-f.width)//2, 10)); card.save(f'pk3/graphics/card{i+1}.png')
 
-CO ZGLOSIC PO TESTACH
- Czy gra sie uruchamia (i komunikat bledu, jesli nie), wygoda pada, plynnosc,
- czytelnosc napisow, ktora bron jest za slaba lub za mocna.
-'''
-with zipfile.ZipFile('out/Popielna_Msza_prototyp.zip','w',zipfile.ZIP_DEFLATED) as z:
-    z.write('out/popielna_msza.pk3','popielna_msza.pk3')
-    z.writestr('START_WINDOWS.bat',bat); z.writestr('start_bazzite.sh',sh); z.writestr('INSTRUKCJA.txt',txt)
+# ---------- ekrany ----------
+def gradient(w, h, top, bot):
+    g = np.linspace(0, 1, h)[:, None, None]
+    return Image.fromarray(np.tile(np.array(top)*(1-g)+np.array(bot)*g, (1, w, 1)).astype(np.uint8), 'RGB').convert('RGBA')
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+def logo(text, size):
+    f = ImageFont.truetype(FONT, size); box = f.getbbox(text); w, h = box[2]-box[0]+24, box[3]-box[1]+24
+    mask = Image.new('L', (w, h)); ImageDraw.Draw(mask).text((12-box[0], 12-box[1]), text, font=f, fill=255)
+    fill = gradient(w, h, (236, 208, 160), (130, 8, 8))
+    out = Image.new('RGBA', (w, h))
+    edge = Image.fromarray((ndimage.binary_dilation(np.array(mask) > 80, iterations=max(2, size//22))*255).astype(np.uint8))
+    out.paste((12, 2, 2, 255), (0, 0), edge); out.paste(fill, (0, 0), mask)
+    return out
+def procession(d, n, y, x0, x1):
+    for i in range(n):
+        x = x0 + (x1-x0)*i/n + random.randint(-6, 6); s = 1 - .6*i/n
+        yy = y - 90*i/n
+        d.ellipse((x-6*s, yy-44*s, x+6*s, yy-32*s), fill=(8, 4, 8, 255))
+        d.polygon([(x-10*s, yy), (x, yy-36*s), (x+10*s, yy)], fill=(8, 4, 8, 255))
+        d.line((x+9*s, yy-20*s, x+13*s, yy-48*s), fill=(60, 30, 16, 255), width=2)
+        d.ellipse((x+9*s, yy-60*s, x+18*s, yy-46*s), fill=(255, 170, 40, 255))
+def scene():
+    im = gradient(960, 600, (10, 4, 18), (120, 30, 24)); d = ImageDraw.Draw(im)
+    d.ellipse((690, 90, 810, 210), fill=(212, 104, 76, 255))
+    for x, w, h in ((560, 60, 250), (620, 110, 180), (730, 60, 280), (500, 60, 130), (790, 70, 150)):
+        d.rectangle((x, 470-h, x+w, 470), fill=(14, 6, 14, 255)); d.polygon([(x-6, 470-h), (x+w//2, 470-h-w*1.5), (x+w+6, 470-h)], fill=(14, 6, 14, 255))
+    d.ellipse((652, 310, 698, 356), fill=(255, 150, 50, 255))
+    d.polygon([(0, 440), (960, 470), (960, 600), (0, 600)], fill=(22, 12, 16, 255))
+    for x in (40, 190, 340):
+        d.rectangle((x, 370, x+135, 480), fill=(8, 6, 10, 255))
+        for wx in range(x+12, x+120, 36): d.rectangle((wx, 392, wx+22, 424), fill=(214, 150, 60, 255))
+        for wx in (x+28, x+106): d.ellipse((wx-18, 466, wx+18, 502), fill=(4, 2, 4, 255))
+    procession(d, 16, 570, 420, 700)
+    for y in (512, 540): d.line((0, y-14, 420, y), fill=(120, 110, 110, 255), width=3)
+    return im
+a = art('tytul')
+title = a.resize((960, 600), Image.LANCZOS) if a else scene()
+t = logo('POPIELNA MSZA', 84); title.alpha_composite(t, ((960-t.width)//2, 36))
+title.convert('RGB').save('pk3/graphics/TITLEPIC.png')
+m = logo('POPIELNA MSZA', 22); m.save('pk3/graphics/M_DOOM.png')
+def intro(n):
+    a = art(f'intro{n}')
+    if a: im = a.resize((640, 360), Image.LANCZOS)
+    elif n == 1:
+        im = gradient(640, 360, (16, 8, 10), (50, 24, 18)); d = ImageDraw.Draw(im)
+        for x in (60, 250, 440): d.rectangle((x, 90, x+140, 210), fill=(12, 18, 34, 255), outline=(150, 112, 50, 255), width=6)
+        for x in range(30, 640, 130): d.rectangle((x, 240, x+90, 360), fill=(90, 22, 22, 255)); d.rectangle((x-6, 225, x+96, 250), fill=(120, 32, 28, 255))
+        d.line((320, 0, 320, 56), fill=(60, 60, 60, 255), width=3); d.ellipse((300, 50, 340, 90), fill=(255, 196, 90, 255))
+    elif n == 2:
+        im = scene().crop((300, 150, 940, 510))
+    else:
+        im = gradient(640, 360, (20, 6, 16), (100, 30, 24)); d = ImageDraw.Draw(im)
+        d.polygon([(0, 220), (640, 220), (640, 360), (0, 360)], fill=(20, 14, 16, 255))
+        for x in (-200, 190, 420, 840): d.line((320+(x-320)*.04, 220, x, 360), fill=(150, 140, 140, 255), width=8)
+        for y in (240, 268, 304, 350): d.line((320-(y-214)*2.1, y, 320+(y-214)*2.1, y), fill=(70, 44, 26, 255), width=int((y-214)/12))
+        for x in range(90, 560, 26): d.ellipse((x, 280+(x % 52)//6, x+32, 298+(x % 52)//6), outline=(170, 170, 180, 255), width=5)
+        d.ellipse((290, 262, 350, 322), fill=(130, 14, 14, 255)); d.ellipse((306, 278, 334, 306), outline=(220, 180, 100, 255), width=4)
+        d.polygon([(260, 220), (290, 90), (320, 40), (350, 90), (380, 220)], fill=(10, 4, 10, 255))
+    im.save(f'pk3/graphics/intro{n}.png')
+for n in (1, 2, 3): intro(n)
+
+# ---------- dźwięki ----------
+def snd(name, dur, freq, noisy, decay):
+    r = 22050; out = bytearray()
+    for i in range(int(r*dur)):
+        t = i/r; v = (1-noisy)*math.sin(2*math.pi*freq*t*(1-t)) + noisy*random.uniform(-1, 1)
+        out += struct.pack('<h', int(24000*v*math.exp(-decay*t)))
+    f = wave.open(f'pk3/sounds/{name}.wav', 'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(r); f.writeframes(bytes(out)); f.close()
+snd('pmshot', .45, 90, .8, 11); snd('pmstab', .2, 200, .7, 18); snd('pmcast', .35, 900, .15, 9)
+snd('pmsee', .5, 140, .25, 5); snd('pmpain', .25, 220, .3, 10); snd('pmdie', .7, 110, .35, 4); snd('pmgib', .5, 60, .85, 8)
+open('pk3/sndinfo.txt', 'w').write(''.join(f'pm/{n} sounds/pm{n}.wav\n' for n in 'shot stab cast see pain die gib'.split()))
+open('pk3/textures.txt', 'w').write(''.join(textures_lump))
+
+# ---------- mapy ----------
+exec(open('maps.py', encoding='utf-8').read())
+
+shutil.rmtree('out', ignore_errors=True); os.makedirs('out')
+with zipfile.ZipFile('out/popielna_msza.pk3', 'w', zipfile.ZIP_DEFLATED) as z:
+    for root, _, files in os.walk('pk3'):
+        for f in files: z.write(os.path.join(root, f), os.path.relpath(os.path.join(root, f), 'pk3'))
+print('pk3 ok', os.path.getsize('out/popielna_msza.pk3'))

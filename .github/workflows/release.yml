@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install pillow
+      - run: pip install pillow numpy scipy
       - run: sh release.sh "$(cat VERSION)"
       - run: cd updater && zip -r ../out/Popielna_Msza_instalator.zip .
       - run: gh release create "v$(cat VERSION)" out/popielna_msza.pk3 out/version.txt out/Popielna_Msza_instalator.zip --title "v$(cat VERSION)" --latest

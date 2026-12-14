@@ -1,0 +1,584 @@
+version "4.10"
+
+// ---------- postacie ----------
+class PMPlayer : PlayerPawn abstract
+{
+    virtual int ManaMax() { return 80; }
+    virtual int SpellCost() { return 4; }
+    virtual void CastSpell()
+    {
+        for (int i = -1; i <= 1; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+    }
+}
+
+class PMVeteran : PMPlayer
+{
+    Default
+    {
+        Health 100; Speed 1.0; Player.DisplayName "Weteran";
+        Player.StartItem "PMBayonet";
+        Player.StartItem "PMShotgun";
+        Player.StartItem "PMShells", 16;
+        Player.StartItem "PMRounds", 12;
+        Player.StartItem "PMMana", 50;
+    }
+    override int ManaMax() { return 50; }
+    override int SpellCost() { return 5; }
+    States
+    {
+    Spawn: See: Missile: Melee: Pain: PMCA A -1; Stop;
+    Death: PMCA A -1; Stop;
+    }
+}
+
+class PMWitch : PMPlayer
+{
+    Default
+    {
+        Health 70; Player.MaxHealth 70; Speed 1.15; Player.DisplayName "Wiedźma";
+        Player.StartItem "PMSickle";
+        Player.StartItem "PMMana", 150;
+    }
+    override int ManaMax() { return 150; }
+    override void CastSpell()
+    {
+        for (int i = -2; i <= 2; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+    }
+    States
+    {
+    Spawn: See: Missile: Melee: Pain: PMCB A -1; Stop;
+    Death: PMCB A -1; Stop;
+    }
+}
+
+class PMPriest : PMPlayer
+{
+    Default
+    {
+        Health 130; Player.MaxHealth 130; Speed 0.85; Player.DisplayName "Ksiądz";
+        Player.StartItem "PMCross";
+        Player.StartItem "PMMana", 100;
+    }
+    override int ManaMax() { return 100; }
+    override int SpellCost() { return 8; }
+    override void CastSpell() { SpawnPlayerMissile("PMHolyFire"); }
+    States
+    {
+    Spawn: See: Missile: Melee: Pain: PMCC A -1; Stop;
+    Death: PMCC A -1; Stop;
+    }
+}
+
+class PMHermit : PMPlayer
+{
+    Default
+    {
+        Health 90; Player.MaxHealth 90; Speed 1.0; Player.DisplayName "Pustelnik";
+        Player.StartItem "PMPitchfork";
+        Player.StartItem "PMBlunder";
+        Player.StartItem "PMShells", 14;
+        Player.StartItem "PMMana", 80;
+    }
+    States
+    {
+    Spawn: See: Missile: Melee: Pain: PMCD A -1; Stop;
+    Death: PMCD A -1; Stop;
+    }
+}
+
+// ---------- amunicja i przedmioty ----------
+class PMRounds : Ammo
+{
+    Default { Inventory.Amount 10; Inventory.MaxAmount 72; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 144; Inventory.PickupMessage "Naboje rewolwerowe"; }
+    States { Spawn: PMAM A -1; Stop; }
+}
+class PMShells : Ammo
+{
+    Default { Inventory.Amount 6; Inventory.MaxAmount 48; Ammo.BackpackAmount 6; Ammo.BackpackMaxAmount 96; Inventory.PickupMessage "Ładunki śrutu"; }
+    States { Spawn: PMSH A -1; Stop; }
+}
+class PMMana : Ammo
+{
+    Default { Inventory.Amount 10; Inventory.MaxAmount 150; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 300; }
+    States { Spawn: TNT1 A -1; Stop; }
+}
+class PMMedkit : Health
+{
+    Default { Inventory.Amount 25; Inventory.PickupMessage "Apteczka"; }
+    States { Spawn: PMHP A -1; Stop; }
+}
+class PMKey : Key
+{
+    Default { Inventory.PickupMessage "Żelazny klucz do nastawni"; Inventory.Icon "PMKYA0"; }
+    States { Spawn: PMKY A -1 Bright; Stop; }
+}
+
+// ---------- broń ----------
+class PMWeapon : Weapon abstract
+{
+    action void PM_Stab(int dmg)
+    {
+        A_StartSound("pm/stab", CHAN_WEAPON);
+        A_CustomPunch(dmg, true, 0, "BulletPuff", 96);
+    }
+}
+class PMMelee : PMWeapon abstract
+{
+    Default { Weapon.SlotNumber 1; Weapon.SelectionOrder 2000; +WEAPON.MELEEWEAPON; +WEAPON.NOALERT; }
+}
+class PMPitchfork : PMMelee
+{
+    Default { Tag "Widły"; }
+    States
+    {
+    Ready: PFRK A 1 A_WeaponReady; Loop;
+    Select: PFRK A 1 A_Raise(12); Loop;
+    Deselect: PFRK A 1 A_Lower(12); Loop;
+    Fire: PFRK B 5; PFRK C 5 PM_Stab(40); PFRK B 4; PFRK A 5; Goto Ready;
+    AltFire:
+        PFRK D 6 { A_StartSound("pm/stab", CHAN_WEAPON); A_FireProjectile("PMThrownFork", 0, false); }
+        TNT1 A 28; PFRK A 6; Goto Ready;
+    Spawn: THFK A -1; Stop;
+    }
+}
+class PMBayonet : PMMelee
+{
+    Default { Tag "Bagnet"; }
+    States
+    {
+    Ready: PBAY A 1 A_WeaponReady; Loop;
+    Select: PBAY A 1 A_Raise(14); Loop;
+    Deselect: PBAY A 1 A_Lower(14); Loop;
+    Fire: PBAY B 3; PBAY C 4 PM_Stab(28); PBAY A 5; Goto Ready;
+    AltFire: PBAY B 7; PBAY D 6 PM_Stab(55); PBAY A 12; Goto Ready;
+    Spawn: THFK A -1; Stop;
+    }
+}
+class PMSickle : PMMelee
+{
+    Default { Tag "Sierp"; }
+    States
+    {
+    Ready: PSIC A 1 A_WeaponReady; Loop;
+    Select: PSIC A 1 A_Raise(14); Loop;
+    Deselect: PSIC A 1 A_Lower(14); Loop;
+    Fire: PSIC B 3; PSIC C 3 PM_Stab(30); PSIC D 3; PSIC A 4; Goto Ready;
+    AltFire: PSIC B 8; PSIC C 4 PM_Stab(60); PSIC D 8; PSIC A 8; Goto Ready;
+    Spawn: THFK A -1; Stop;
+    }
+}
+class PMCross : PMMelee
+{
+    Default { Tag "Żelazny krzyż"; }
+    States
+    {
+    Ready: PCRS A 1 A_WeaponReady; Loop;
+    Select: PCRS A 1 A_Raise(10); Loop;
+    Deselect: PCRS A 1 A_Lower(10); Loop;
+    Fire: PCRS B 7; PCRS C 6 PM_Stab(55); PCRS D 6; PCRS A 5; Goto Ready;
+    AltFire: PCRS B 14; PCRS C 8 PM_Stab(100); PCRS D 14; PCRS A 8; Goto Ready;
+    Spawn: THFK A -1; Stop;
+    }
+}
+class PMRevolver : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 2; Weapon.SelectionOrder 500; Tag "Rewolwer";
+        Weapon.AmmoType1 "PMRounds"; Weapon.AmmoUse1 1; Weapon.AmmoGive1 18;
+        Weapon.AmmoType2 "PMRounds"; Weapon.AmmoUse2 1;
+        Inventory.PickupMessage "Rewolwer!";
+    }
+    action void PM_Shot(double spread)
+    {
+        A_StartSound("pm/shot", CHAN_WEAPON);
+        A_FireBullets(spread, spread * 0.6, -1, 22, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM);
+    }
+    States
+    {
+    Ready: PRVL A 1 A_WeaponReady; Loop;
+    Select: PRVL A 1 A_Raise(12); Loop;
+    Deselect: PRVL A 1 A_Lower(12); Loop;
+    Fire: PRVL B 4 Bright PM_Shot(1.5); PRVL C 6; PRVL A 6; Goto Ready;
+    AltFire:
+        PRVL D 3 Bright PM_Shot(7);
+        PRVL C 3 A_JumpIfInventory("PMRounds", 1, 1); Goto Recover;
+        PRVL D 3 Bright PM_Shot(7);
+        PRVL C 3 A_JumpIfInventory("PMRounds", 1, 1); Goto Recover;
+        PRVL D 3 Bright PM_Shot(7);
+        PRVL C 3 A_JumpIfInventory("PMRounds", 1, 1); Goto Recover;
+        PRVL D 3 Bright PM_Shot(7);
+    Recover: PRVL A 24; Goto Ready;
+    Spawn: PRVP A -1; Stop;
+    }
+}
+class PMShotgun : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 3; Weapon.SelectionOrder 400; Tag "Obrzyn";
+        Weapon.AmmoType1 "PMShells"; Weapon.AmmoUse1 1;
+        Weapon.AmmoType2 "PMShells"; Weapon.AmmoUse2 2;
+    }
+    States
+    {
+    Ready: POBR A 1 A_WeaponReady; Loop;
+    Select: POBR A 1 A_Raise(12); Loop;
+    Deselect: POBR A 1 A_Lower(12); Loop;
+    Fire:
+        POBR B 5 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(7, 5, 7, 8, "BulletPuff", FBF_USEAMMO); }
+        POBR D 10; POBR A 8; Goto Ready;
+    AltFire:
+        POBR C 6 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(11, 7, 15, 8, "BulletPuff", FBF_USEAMMO); }
+        POBR D 26; POBR A 10; Goto Ready;
+    Spawn: PMSH A -1; Stop;
+    }
+}
+class PMBlunder : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 3; Weapon.SelectionOrder 400; Tag "Samopał";
+        Weapon.AmmoType1 "PMShells"; Weapon.AmmoUse1 1;
+    }
+    States
+    {
+    Ready: PSAM A 1 A_WeaponReady; Loop;
+    Select: PSAM A 1 A_Raise(10); Loop;
+    Deselect: PSAM A 1 A_Lower(10); Loop;
+    Fire:
+        PSAM B 6 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(9, 4, 10, 8, "BulletPuff", FBF_USEAMMO); }
+        PSAM C 10; PSAM D 18; PSAM A 6; Goto Ready;
+    Spawn: PMSH A -1; Stop;
+    }
+}
+
+// ---------- pociski i efekty ----------
+class PMThrownFork : Actor
+{
+    Default { Projectile; Radius 8; Height 8; Speed 35; DamageFunction 80; SeeSound "pm/stab"; }
+    States { Spawn: THFK A 1; Loop; Death: THFK A 20; Stop; }
+}
+class PMNeedle : Actor
+{
+    Default { Projectile; Radius 4; Height 4; Speed 40; DamageFunction 14; RenderStyle "Add"; +BRIGHT; }
+    States { Spawn: NEDL A 1; Loop; Death: NEDL A 6; Stop; }
+}
+class PMHolyFire : Actor
+{
+    Default { Projectile; Radius 8; Height 8; Speed 25; DamageFunction 30; RenderStyle "Add"; +BRIGHT; SeeSound "pm/cast"; }
+    States
+    {
+    Spawn: HFIR A 1; Loop;
+    Death: HFIR A 4 A_Explode(40, 80, 0); HFIR A 6; Stop;
+    }
+}
+class PMFlame : Actor
+{
+    Default { +NOINTERACTION; RenderStyle "Add"; +BRIGHT; Scale 2.0; }
+    States { Spawn: HFIR A 20; Stop; }
+}
+
+// ---------- premie zdolności ----------
+class PMRage : PowerDoubleFiringSpeed { Default { Powerup.Duration -8; } }
+class PMGuard : PowerProtection { Default { Powerup.Duration -8; DamageFactor "Normal", 0.5; } }
+class PMMadness : PowerDamage { Default { Powerup.Duration -8; DamageFactor "Normal", 2.0; } }
+
+// ---------- wrogowie ----------
+class PMCultist : Actor
+{
+    Default
+    {
+        Monster; +FLOORCLIP;
+        Health 50; GibHealth 20; Radius 18; Height 52; Speed 7; PainChance 170;
+        SeeSound "pm/see"; PainSound "pm/pain"; DeathSound "pm/die";
+        Obituary "%o padł od kuli kultysty.";
+    }
+    action void PM_Drop()
+    {
+        int r = random(0, 3);
+        if (r == 0) A_SpawnItemEx("PMMedkit");
+        else if (r == 1) A_SpawnItemEx("PMRounds");
+        else if (r == 2) A_SpawnItemEx("PMShells");
+    }
+    States
+    {
+    Spawn: KULT AB 10 A_Look; Loop;
+    See: KULT AABBCCDD 4 A_Chase; Loop;
+    Missile:
+        KULT E 24 A_FaceTarget;
+        KULT F 5 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(10, 4, 1, random(1, 2) * 3); }
+        KULT E 20;
+        Goto See;
+    Pain: KULT G 4; KULT G 4 A_Pain; Goto See;
+    Death: KULT H 6 A_Scream; KULT I 6 A_NoBlocking; KULT J -1 PM_Drop(); Stop;
+    XDeath: KULT K 5 A_StartSound("pm/gib"); KULT L 5 A_NoBlocking; KULT M -1 PM_Drop(); Stop;
+    }
+}
+class PMPassenger : PMCultist
+{
+    Default { Health 40; Speed 9; Obituary "%o dostał walizką."; }
+    States
+    {
+    Spawn: PASA AB 10 A_Look; Loop;
+    See: PASA AABBCCDD 3 A_Chase; Loop;
+    Melee:
+        PASA E 8 A_FaceTarget;
+        PASA F 6 A_CustomMeleeAttack(random(2, 4) * 2, "pm/stab");
+        PASA E 8;
+        Goto See;
+    Missile: Stop;
+    Pain: PASA G 4; PASA G 4 A_Pain; Goto See;
+    Death: PASA H 6 A_Scream; PASA I 6 A_NoBlocking; PASA J -1 PM_Drop(); Stop;
+    XDeath: PASA K 5 A_StartSound("pm/gib"); PASA L 5 A_NoBlocking; PASA M -1 PM_Drop(); Stop;
+    }
+}
+class PMConductor : PMCultist
+{
+    Default { Health 450; GibHealth 1000; Scale 1.3; Speed 8; PainChance 40; Obituary "%o nie miał biletu."; +BOSS; }
+    States
+    {
+    Spawn: KOND AB 10 A_Look; Loop;
+    See: KOND AABBCCDD 3 A_Chase; Loop;
+    Missile:
+        KOND E 18 A_FaceTarget;
+        KOND FEFEF 4 Bright { A_FaceTarget(); A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(9, 4, 1, 4); }
+        KOND E 16;
+        Goto See;
+    Pain: KOND G 4; KOND G 4 A_Pain; Goto See;
+    Death: KOND H 8 A_Scream; KOND I 8 A_NoBlocking; KOND J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
+
+// ---------- pasek stanu ----------
+class PMStatusBar : BaseStatusBar
+{
+    HUDFont big;
+    override void Init()
+    {
+        Super.Init();
+        SetSize(0, 320, 200);
+        big = HUDFont.Create("BigFont");
+    }
+    override void Draw(int state, double TicFrac)
+    {
+        Super.Draw(state, TicFrac);
+        if (state == HUD_None || !CPlayer.mo) return;
+        BeginHUD();
+        DrawString(big, String.Format("HP %d", CPlayer.health), (10, -22), DI_TEXT_ALIGN_LEFT, Font.CR_RED);
+        DrawString(big, String.Format("MANA %d", CPlayer.mo.CountInv("PMMana")), (90, -22), DI_TEXT_ALIGN_LEFT, Font.CR_CYAN);
+        let w = CPlayer.ReadyWeapon;
+        if (w && w.Ammo1)
+            DrawString(big, String.Format("AMUNICJA %d", w.Ammo1.Amount), (-10, -22), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD);
+        if (CPlayer.mo.FindInventory("PMKey"))
+            DrawString(big, "KLUCZ", (-10, 8), DI_TEXT_ALIGN_RIGHT, Font.CR_GREEN);
+    }
+}
+
+// ---------- historia, magia, zdolności ----------
+class PMHandler : EventHandler
+{
+    int page;           // 0 = gra, >0 = strona opowieści
+    int pages;
+    int nextCast[MAXPLAYERS];
+    int handUntil[MAXPLAYERS];
+    int abilityReady[MAXPLAYERS];
+    Actor charmed;
+    int charmEnd;
+
+    override void WorldLoaded(WorldEvent e)
+    {
+        if (e.IsSaveGame || e.IsReopen) return;
+        if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
+        if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
+    }
+
+    void Freeze(bool on)
+    {
+        level.SetFrozen(on);
+        for (int i = 0; i < MAXPLAYERS; i++)
+        {
+            if (!playeringame[i]) continue;
+            if (on) players[i].cheats |= CF_TOTALLYFROZEN;
+            else players[i].cheats &= ~CF_TOTALLYFROZEN;
+        }
+    }
+
+    override void PlayerEntered(PlayerEvent e)
+    {
+        let pl = PMPlayer(players[e.PlayerNumber].mo);
+        if (pl)
+        {
+            let m = pl.FindInventory("PMMana");
+            if (m) m.MaxAmount = pl.ManaMax();
+        }
+        abilityReady[e.PlayerNumber] = 0;
+        nextCast[e.PlayerNumber] = 0;
+        if (page > 0) Freeze(true);
+    }
+
+    override bool InputProcess(InputEvent e)
+    {
+        if (page <= 0 || e.Type != InputEvent.Type_KeyDown) return false;
+        if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola
+        EventHandler.SendNetworkEvent("pm_next");
+        return true;
+    }
+
+    override void NetworkProcess(ConsoleEvent e)
+    {
+        if (e.Name == "pm_next")
+        {
+            if (page <= 0) return;
+            if (page < pages) page++;
+            else if (!(level.mapname ~== "MAP03")) { page = 0; Freeze(false); }
+            return;
+        }
+        if (page > 0) return;
+        int p = e.Player;
+        let pl = PMPlayer(players[p].mo);
+        if (!pl || pl.health <= 0) return;
+
+        if (e.Name == "pm_cast")
+        {
+            if (level.time < nextCast[p] || pl.CountInv("PMMana") < pl.SpellCost()) return;
+            pl.TakeInventory("PMMana", pl.SpellCost());
+            pl.CastSpell();
+            pl.A_StartSound("pm/cast", CHAN_BODY);
+            nextCast[p] = level.time + 12;
+            handUntil[p] = level.time + 9;
+        }
+        else if (e.Name == "pm_ability")
+        {
+            if (level.time < abilityReady[p]) return;
+            if (!UseAbility(pl)) return;
+            abilityReady[p] = level.time + 35 * 30;
+        }
+    }
+
+    bool UseAbility(PMPlayer pl)
+    {
+        if (pl is "PMVeteran")
+        {
+            pl.GiveInventory("PMRage", 1);
+            pl.GiveInventory("PMGuard", 1);
+            Console.MidPrint(smallfont, "Okopowy szał!");
+        }
+        else if (pl is "PMHermit")
+        {
+            pl.GiveInventory("PMMadness", 1);
+            Console.MidPrint(smallfont, "Obłęd!");
+        }
+        else if (pl is "PMPriest")
+        {
+            for (int i = 0; i < 16; i++)
+                Actor.Spawn("PMFlame", pl.Vec3Angle(110, i * 22.5, 8));
+            let it = BlockThingsIterator.Create(pl, 220);
+            while (it.Next())
+            {
+                let m = it.thing;
+                if (!m || !m.bIsMonster || m.health <= 0 || m.bFriendly || pl.Distance2D(m) > 220) continue;
+                m.DamageMobj(pl, pl, 60, "Fire");
+                if (m.health <= 0) pl.GiveBody(10);
+            }
+            Console.MidPrint(smallfont, "Krąg ognia!");
+        }
+        else if (pl is "PMWitch")
+        {
+            FTranslatedLineTarget t;
+            pl.AimLineAttack(pl.angle, 1024, t);
+            let m = t.linetarget;
+            if (!m || !m.bIsMonster || m.health <= 0 || m.bBoss)
+            {
+                Console.MidPrint(smallfont, "Wyceluj w zwykłego wroga");
+                return false;
+            }
+            m.bFriendly = true;
+            m.target = null;
+            charmed = m;
+            charmEnd = level.time + 35 * 15;
+            Console.MidPrint(smallfont, "Jest mój...");
+        }
+        return true;
+    }
+
+    override void WorldTick()
+    {
+        if (charmed && level.time >= charmEnd)
+        {
+            charmed.bFriendly = false;
+            charmed.target = null;
+            charmed = null;
+        }
+    }
+
+    // Zabójstwa oddają manę, wręcz najwięcej.
+    override void WorldThingDied(WorldEvent e)
+    {
+        if (!e.Thing || !e.Thing.bIsMonster) return;
+        let pl = PlayerPawn(e.Thing.target);
+        if (!pl) return;
+        bool melee = e.Inflictor && (e.Inflictor is "PMThrownFork"
+            || (e.Inflictor == pl && pl.player.ReadyWeapon && pl.player.ReadyWeapon.bMeleeWeapon));
+        pl.GiveInventory("PMMana", melee ? 20 : 5);
+    }
+
+    ui void Text(Font f, int color, double y, String s)
+    {
+        Screen.DrawText(f, color, (640 - f.StringWidth(s)) / 2, y, s,
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+    }
+
+    ui void Story()
+    {
+        Screen.Dim(Color(0, 0, 0), 1.0, 0, 0, Screen.GetWidth(), Screen.GetHeight());
+        String img, title, body;
+        let pl = players[consoleplayer].mo;
+        if (level.mapname ~== "MAP03")
+        {
+            img = "graphics/intro3.png";
+            if (page == 1) { title = "Nastawnia"; body = "Konduktor leży bez ruchu, a zwrotnica wreszcie ustępuje. Tor prowadzi jednak tylko w jedną stronę: w głąb miasta, pod szubienice. Ktoś tam już na was czeka."; }
+            else { title = "Koniec prototypu"; body = "Ciąg dalszy: Miasto wisielców. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
+        }
+        else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
+        else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Pociąg stoi w miasteczku, którego nie ma na żadnej mapie. Pozostali pasażerowie idą w procesji z pochodniami w stronę katedry. Niektórzy wrócili. Inni."; }
+        else if (page == 3) { img = "graphics/intro3.png"; title = "Popielna Msza"; body = "Kult Szarego Pasterza zamknął tory pieczęciami. Dopóki żyją ci, którzy ich strzegą, żaden pociąg stąd nie odjedzie. Przejdź przez wagony i dostań się do nastawni na stacji."; }
+        else
+        {
+            title = "Twoja postać";
+            if (pl is "PMVeteran") { img = "graphics/card1.png"; body = "WETERAN. Bagnet i obrzyn. Zdolność: Okopowy szał (mniejsze obrażenia i szybszy ostrzał)."; }
+            else if (pl is "PMWitch") { img = "graphics/card2.png"; body = "WIEDŹMA. Sierp i silna magia. Zdolność: Przejęcie umysłu (wyceluj we wroga)."; }
+            else if (pl is "PMPriest") { img = "graphics/card3.png"; body = "KSIĄDZ HERETYK. Żelazny krzyż i święty ogień. Zdolność: Krąg ognia, który leczy za zabitych."; }
+            else { img = "graphics/card4.png"; body = "SZALONY PUSTELNIK. Widły i samopał. Zdolność: Obłęd (podwójne obrażenia)."; }
+        }
+        let tex = TexMan.CheckForTexture(img);
+        if (tex.IsValid())
+            Screen.DrawTexture(tex, false, 160, 24, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400,
+                DTA_DestWidth, 320, DTA_DestHeight, 180, DTA_TopOffset, 0, DTA_LeftOffset, 0);
+        Text(bigfont, Font.CR_RED, 216, title);
+        BrokenLines lines = smallfont.BreakLines(body, 440);
+        for (int i = 0; i < lines.Count(); i++) Text(smallfont, Font.CR_WHITE, 246 + i * 14, lines.StringAt(i));
+        if (page == pages && level.mapname ~== "MAP01")
+            Text(smallfont, Font.CR_GOLD, 340, "F: magia    G: zdolność    PPM: atak alternatywny    Drzwi: podejdź do nich");
+        if (!(level.mapname ~== "MAP03" && page == pages))
+            Text(smallfont, Font.CR_DARKGRAY, 376, "Dowolny przycisk: dalej");
+    }
+
+    override void RenderOverlay(RenderEvent e)
+    {
+        let p = players[consoleplayer];
+        if (!p.mo) return;
+        if (page > 0) { Story(); return; }
+        if (level.time < handUntil[consoleplayer])
+        {
+            let hand = TexMan.CheckForTexture("graphics/PMHAND.png");
+            Screen.DrawTexture(hand, false, 8, 96, DTA_VirtualWidth, 320, DTA_VirtualHeight, 200,
+                DTA_DestWidth, 96, DTA_DestHeight, 96, DTA_TopOffset, 0, DTA_LeftOffset, 0);
+        }
+        int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
+        String s = wait > 0 ? String.Format("Zdolność za %d s", wait) : "G: zdolność gotowa";
+        Screen.DrawText(smallfont, wait > 0 ? Font.CR_DARKGRAY : Font.CR_GOLD, 8, 8, s,
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+    }
+}

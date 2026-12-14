@@ -1,0 +1,7 @@
+addkeysection "Popielna Msza" PopielnaMsza
+addmenukey "Magia (lewa ręka)" pm_cast
+addmenukey "Zdolność postaci" pm_ability
+alias pm_cast "netevent pm_cast"
+alias pm_ability "netevent pm_ability"
+defaultbind f pm_cast
+defaultbind g pm_ability
