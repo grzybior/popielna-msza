@@ -497,7 +497,7 @@ class PMCrack : Actor
 {
     Default { +SHOOTABLE; +NOBLOOD; +DONTTHRUST; +NOGRAVITY; +NOTAUTOAIMED; Health 50; Radius 24; Height 64; Tag "Pęknięta ściana"; }
     // tylko wybuch rusza mur
-    override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double angle)
+    override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags = 0, double angle = 0)
     {
         if (!(flags & DMG_EXPLOSION)) return 0;
         return Super.DamageMobj(inflictor, source, damage, mod, flags, angle);
@@ -571,9 +571,10 @@ class PMHandler : EventHandler
     int charmEnd;
     int lockMsg;
     int bells;
-    bool summary;       // ekran końca poziomu
+    bool showSum;       // ekran końca poziomu
     bool leaving;
     int summaryAt;
+    int sumTic;
     Array<Actor> arena;
     int arenaTag;
 
@@ -609,7 +610,7 @@ class PMHandler : EventHandler
         if (e.ActivatedLine && e.ActivatedLine.special == 243 && !leaving && e.Thing && e.Thing.player)
         {
             e.ShouldActivate = false;
-            if (page <= 0) { summary = true; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
+            if (page <= 0) { showSum = true; sumTic = gametic; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
             return;
         }
         if (!e.ActivatedLine || e.ActivatedLine.special != 13 || !e.Thing || e.Thing.CountInv("PMKey")) return;
@@ -620,7 +621,7 @@ class PMHandler : EventHandler
     override void WorldLoaded(WorldEvent e)
     {
         if (e.IsSaveGame || e.IsReopen) return;
-        bells = 0; summary = false; leaving = false; arenaTag = 0; arena.Clear();
+        bells = 0; showSum = false; leaving = false; arenaTag = 0; arena.Clear();
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
@@ -663,10 +664,10 @@ class PMHandler : EventHandler
         if (e.Name == "pm_next")
         {
             if (page <= 0) return;
-            if (summary)
+            if (showSum)
             {
-                if (level.time - summaryAt < 35) return;
-                leaving = true; summary = false; page = 0; Freeze(false);
+                if (gametic - sumTic < 35) return;
+                leaving = true; showSum = false; page = 0; Freeze(false);
                 level.ExecuteSpecial(243, players[e.Player].mo, null, false);
                 return;
             }
@@ -781,14 +782,14 @@ class PMHandler : EventHandler
     {
         if (e.Thing is "PMBell") { RingBell(e.Thing); return; }
         if (!e.Thing || !e.Thing.bIsMonster) return;
-        let pl = PlayerPawn(e.Thing.target);
-        if (!pl) return;
         if (e.Thing is "PMGravedigger")
         {
             level.ExecuteSpecial(11, null, null, false, 23, 16);
             if (arenaTag) { level.ExecuteSpecial(11, null, null, false, arenaTag, 16); arenaTag = 0; }
             Console.MidPrint(newsmallfont, "Grabarz leży. Pieczęć jest twoja.");
         }
+        let pl = PlayerPawn(e.Thing.target);
+        if (!pl) return;
         bool melee = e.Inflictor && (e.Inflictor is "PMThrownFork"
             || (e.Inflictor == pl && pl.player.ReadyWeapon && pl.player.ReadyWeapon.bMeleeWeapon));
         pl.GiveInventory("PMMana", melee ? 20 : 5);
@@ -879,7 +880,7 @@ class PMHandler : EventHandler
     {
         let p = players[consoleplayer];
         if (!p.mo) return;
-        if (page > 0) { if (summary) Summary(); else Story(); return; }
+        if (page > 0) { if (showSum) Summary(); else Story(); return; }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         if (level.mapname ~== "MAP04")
         {
