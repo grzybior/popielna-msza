@@ -169,7 +169,7 @@ wave(14, (3300, 384, 128), [('w', 3420, 320, 40), ('w', 3420, 450, 40), ('d', 36
 
 # 11. krypta grabarza
 m.door_x(3664, 352, 416, kind='bars', wall='PMCRYPT', tag=22)
-m.area(3744, -128, 4768, 896, 'chapel', 112, wall='PMCRYPT', ceil=192)
+m.area(3744, -128, 4768, 896, 'chapel', 168, wall='PMCRYPT', ceil=192)
 for px in (3936, 4512):
     for py in (64, 640):
         m.block(px, py, px+80, py+80, 192, 'PMSTONE', on='chapel')
