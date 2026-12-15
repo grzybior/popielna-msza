@@ -190,6 +190,28 @@ flat('PMDIRT', dirt, 'tex_ziemia')
 stone = surf(64, 64, (98, 98, 104), 12, 10); d = ImageDraw.Draw(stone)
 bevel(d, (0, 0, 63, 63), (150, 150, 156), (40, 40, 46), 3); d.rectangle((29, 8, 34, 40), fill=(46, 46, 52)); d.rectangle((18, 17, 45, 22), fill=(46, 46, 52))
 texture('PMSTONE', stone, 64, 64, 'tex_nagrobek')
+bars = surf(64, 88, (16, 14, 18), 3); d = ImageDraw.Draw(bars)
+for x in range(4, 64, 12):
+    d.line((x, 6, x, 87), fill=(104, 90, 80), width=4); d.line((x-1, 6, x-1, 87), fill=(150, 130, 110))
+    d.polygon([(x-3, 8), (x, 0), (x+3, 8)], fill=(150, 130, 110))
+for y in (14, 66): d.rectangle((0, y, 63, y+4), fill=(86, 70, 60))
+d.ellipse((24, 32, 40, 48), fill=(170, 160, 140)); d.rectangle((28, 45, 36, 52), fill=(170, 160, 140))
+for x in (27, 34): d.ellipse((x, 37, x+4, 42), fill=(12, 8, 8))
+texture('PMBARS', bars, 64, 88, 'tex_krata')
+cr = surf(128, 128, (66, 62, 60), 10, 8); d = ImageDraw.Draw(cr)
+for r in range(4):
+    for c in range(-1, 3):
+        x = c*64 + (r % 2)*32; bevel(d, (x+1, r*32+1, x+62, r*32+30), (104, 98, 92), (30, 26, 26))
+for c in (0, 1):
+    for r in (0, 2):
+        x, y = c*64 + (r % 2)*32 + 16, r*32 + 6; d.rectangle((x, y, x+32, y+22), fill=(14, 10, 10))
+        d.ellipse((x+8, y+4, x+24, y+20), fill=(178, 168, 140))
+        for ex in (x+11, x+18): d.ellipse((ex, y+9, ex+3, y+13), fill=(10, 6, 6))
+texture('PMCRYPT', cr, 128, 128, 'tex_krypta')
+crk = brick(128, 128); d = ImageDraw.Draw(crk); pts = [(62, 4), (70, 26), (56, 44), (72, 66), (58, 88), (66, 122)]
+d.line(pts, fill=(6, 3, 3), width=6)
+for a_, b_ in (((56, 44), (30, 52)), ((72, 66), (100, 58)), ((58, 88), (38, 104)), ((70, 26), (92, 18))): d.line((a_, b_), fill=(6, 3, 3), width=3)
+texture('PMCRACK', crk, 128, 128, 'tex_pekniecie')
 # dzwon na drewnianej ramie
 def bell(broken):
     im, d = canvas(128, 144)
@@ -317,6 +339,17 @@ def blunder(d, f):
     for x, y in ((145, 90), (158, 84), (164, 92)): L(d, (x+dx, y+dy), (x+dx-7, y+dy-14), STEEL, 3)
     L(d, (222+dx, 190+dy), (250+dx, 214), WOOD, 30)
     hand(d, 158+dx, 168+dy); hand(d, 222+dx, 178+dy)
+def dynamite(d, f):
+    dx, dy = {'A':(0,0), 'B':(0,-6), 'C':(36,-30), 'D':(-60,-20)}[f]
+    if f == 'D': hand(d, 226+dx, 160+dy); return
+    for i in range(3):
+        L(d, (214+dx+i*12, 180+dy+i*3), (188+dx+i*12, 104+dy+i*3), (150, 28, 20, 255), 11)
+    L(d, (196+dx, 138+dy), (232+dx, 130+dy), WOOD, 6); L(d, (200+dx, 106+dy), (192+dx, 80+dy), DARK, 3)
+    if f in 'BC':
+        c = (190+dx, 76+dy)
+        S(d, [(c[0]+r*math.cos(i*math.pi/6), c[1]+r*math.sin(i*math.pi/6)) for i, r in enumerate([20, 7]*6)], FIRE)
+    hand(d, 208+dx, 156+dy)
+weapon('PDYN', 'bron_dynamit', dynamite)
 for pre, an, fn in (('PFRK','bron_widly',pitchfork), ('PBAY','bron_bagnet',bayonet), ('PSIC','bron_sierp',sickle),
                     ('PCRS','bron_krzyz',cross), ('PRVL','bron_rewolwer',revolver), ('POBR','bron_obrzyn',shotgun), ('PSAM','bron_samopal',blunder)):
     weapon(pre, an, fn)
@@ -347,7 +380,10 @@ def person(pose, coat, head, hat, item, legs=DARK, W=96, H=128):
         d.ellipse((30+lean, 4+bob, 66+lean, 46+bob), fill=coat); d.ellipse((38+lean, 14+bob, 58+lean, 40+bob), fill=(14, 8, 10, 255))
     else:
         d.ellipse((37+lean, 14+bob, 59+lean, 40+bob), fill=head)
-        if hat == 'bowler': d.ellipse((38+lean, 6+bob, 58+lean, 24+bob), fill=DARK); d.line((31+lean, 18+bob, 65+lean, 18+bob), fill=DARK, width=5)
+        if hat == 'bald':                                  # wisielec: pętla na szyi
+            d.arc((34+lean, 30+bob, 62+lean, 46+bob), 0, 200, fill=(176, 150, 100, 255), width=4)
+            d.line((60+lean, 40+bob, 70, 84), fill=(176, 150, 100, 255), width=3)
+        elif hat == 'bowler': d.ellipse((38+lean, 6+bob, 58+lean, 24+bob), fill=DARK); d.line((31+lean, 18+bob, 65+lean, 18+bob), fill=DARK, width=5)
         else: d.rectangle((36+lean, 6+bob, 60+lean, 18+bob), fill=(26, 30, 56, 255)); d.line((34+lean, 19+bob, 62+lean, 19+bob), fill=BRASS, width=4)
     eye = (255, 210, 50, 255) if hat == 'hood' else (210, 30, 20, 255)
     for x in (43, 52): d.ellipse((x+lean, 24+bob, x+3+lean, 27+bob), fill=eye)
@@ -363,6 +399,9 @@ def person(pose, coat, head, hat, item, legs=DARK, W=96, H=128):
         d.line((65+lean, 42+bob, 76, 68-s//2), fill=coat, width=11); d.ellipse((70, 64-s//2, 81, 76-s//2), fill=head)
         if item == 'case':
             y = 68+swing; d.rectangle((4, y, 34, y+22), fill=(120, 76, 36, 255)); d.line((4, y+7, 34, y+7), fill=BRASS, width=2); d.arc((12, y-8, 26, y+6), 180, 360, fill=DARK, width=3)
+        elif item == 'rope': d.line((76, 70-s//2, 88, 108-s//2), fill=(176, 150, 100, 255), width=3)
+        elif item == 'spade':
+            d.line((75, 30-s//2, 78, 108-s//2), fill=WOOD, width=5); d.polygon([(66, 8), (86, 8), (84, 32), (68, 32)], fill=STEEL)
         else: d.line((76, 70-s//2, 82, 88-s//2), fill=IRON, width=6)
     if pose == 'G':
         for _ in range(5):
@@ -376,7 +415,9 @@ def pile(spread, n, coat, W=144, H=72):
         d.ellipse((x-s, y-s*.6, x+s, y+s*.6), fill=random.choice([(140, 8, 8, 255), (92, 0, 0, 255), coat, PALE]))
     return im
 
-def enemy(prefix, artname, coat, head, hat, item, tall=64):
+def enemy(prefix, artname, coat, head, hat, item, tall=64, figure=None):
+    figure = figure or (lambda p: person(p, coat, head, hat, item))
+    size = (round(tall*.75), tall)
     def out(name, im, scale, mirror_off=True):
         if scale == 1:
             png(f'pk3/sprites/{name}.png', im, (im.width//2, im.height-1))
@@ -394,7 +435,7 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64):
                 out(f'{prefix}{letter}{rot}', f, k)
     else:
         for p in 'ABCD':
-            im = shade(person(p, coat, head, hat, item)).resize((48, 64), Image.LANCZOS); out(f'{prefix}{p}0', im, 1)
+            im = shade(figure(p)).resize(size, Image.LANCZOS); out(f'{prefix}{p}0', im, 1)
     for sheet, letters, cols in (('_atak', 'EFG', 4), ('_smierc', 'HIJ', 6), ('_strzepy', 'KLM', 5)):
         a = art(artname+sheet)
         if a:
@@ -425,21 +466,94 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64):
                     out(f'{prefix}{p}0', r, k)
         elif sheet == '_atak':
             for p in 'EFG':
-                out(f'{prefix}{p}0', shade(person(p, coat, head, hat, item)).resize((48, 64), Image.LANCZOS), 1)
+                out(f'{prefix}{p}0', shade(figure(p)).resize(size, Image.LANCZOS), 1)
         elif sheet == '_smierc':
-            base = person('G', coat, head, hat, item)
+            base = figure('G')
             for p, ang in zip('HIJ', (28, 62, 90)):
                 r = base.rotate(ang, expand=True, resample=Image.BICUBIC); r = r.crop(r.getbbox())
                 if p == 'J':
                     blood, d = canvas(r.width+20, r.height+8); d.ellipse((0, r.height-24, r.width+19, r.height+7), fill=(100, 0, 0, 255))
                     blood.alpha_composite(r, (10, 0)); r = blood
-                r = shade(r).resize((r.width//2, r.height//2), Image.LANCZOS); out(f'{prefix}{p}0', r, 1)
+                r = shade(r).resize((max(1, round(r.width*tall/128)), max(1, round(r.height*tall/128))), Image.LANCZOS); out(f'{prefix}{p}0', r, 1)
         else:
             for p, s, n in (('K', 10, 40), ('L', 22, 70), ('M', 30, 90)):
                 im = shade(pile(s, n, coat)).resize((72, 36), Image.LANCZOS); out(f'{prefix}{p}0', im.crop(im.getbbox()), 1)
 enemy('KULT', 'kultysta', ROBE, SKIN, 'hood', 'gun')
 enemy('PASA', 'pasazer', (86, 80, 66, 255), (150, 160, 130, 255), 'bowler', 'case')
 enemy('KOND', 'konduktor', (34, 40, 78, 255), (170, 168, 150, 255), 'cap', 'gun')
+enemy('WISI', 'wisielec', (122, 120, 112, 255), (148, 168, 180, 255), 'bald', 'rope', tall=68)
+enemy('GRAB', 'grabarz', (44, 40, 34, 255), (156, 140, 120, 255), 'bowler', 'spade', tall=96)
+def dog(p):
+    im, d = canvas(128, 96); s = {'A':12, 'B':2, 'C':-8, 'D':2}.get(p, 0); lift = -14 if p == 'F' else 0
+    flesh = (150, 46, 40, 255); sinew = (206, 150, 130, 255)
+    for x, o in ((34, -s), (50, s), (74, -s), (90, s)):
+        d.line((x, 58+lift, x+o, 92+lift//2), fill=flesh, width=9)
+    d.ellipse((24, 34+lift, 100, 72+lift), fill=flesh)
+    for x in range(40, 90, 10): d.arc((x, 38+lift, x+14, 68+lift), 90, 270, fill=sinew, width=3)
+    d.ellipse((42, 18+lift, 86, 60+lift), fill=flesh)                       # łeb na wprost
+    d.polygon([(46, 26+lift), (40, 6+lift), (58, 22+lift)], fill=flesh); d.polygon([(82, 26+lift), (88, 6+lift), (70, 22+lift)], fill=flesh)
+    for x in (52, 70): d.ellipse((x, 30+lift, x+6, 36+lift), fill=(255, 214, 60, 255))
+    jaw = 16 if p in 'EF' else 8
+    d.rectangle((52, 44+lift, 76, 44+jaw+lift), fill=(20, 4, 4, 255))
+    for x in range(53, 75, 6): d.polygon([(x, 44+lift), (x+5, 44+lift), (x+2, 50+lift)], fill=(232, 224, 200, 255))
+    if p == 'G': d.ellipse((50, 56+lift, 70, 70+lift), fill=(110, 0, 0, 255))
+    return im
+enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
+
+# ---------- cmentarz: ozdoby, ręce, klucze ----------
+def prop(name, w, h, draw, artname=None, idx=0, cols=1, height=None):
+    a = art(artname) if artname else None
+    if a:
+        f = fit(cells(a, cols, 1)[0][idx], (height or h)*4); hires('sprite', name, f, 4, (f.width//2, f.height-2)); return
+    im, d = canvas(w*2, h*2); draw(d); png(f'pk3/sprites/{name}.png', shade(im).resize((w, h), Image.LANCZOS), (w//2, h-1))
+BARK=(62,48,42,255); ASH=(150,148,152,255)
+def tree(d):
+    d.polygon([(52, 255), (60, 110), (74, 110), (82, 255)], fill=BARK)
+    for a_, b_, w_ in (((66,130),(20,60),11), ((66,120),(112,44),11), ((66,110),(62,8),9), ((34,80),(6,74),6), ((34,80),(34,30),5), ((96,70),(126,66),6), ((96,70),(90,18),5), ((62,50),(36,14),4)):
+        d.line((a_, b_), fill=BARK, width=w_)
+prop('DTREA0', 64, 128, tree, 'cmentarz_dekoracje', 0, 5, 144)
+def scross(d): d.rectangle((24, 4, 40, 127), fill=ASH); d.rectangle((8, 28, 56, 44), fill=ASH); d.rectangle((14, 116, 50, 127), fill=ASH)
+prop('DCRSA0', 32, 64, scross, 'cmentarz_dekoracje', 1, 5, 68)
+def angel(d):
+    d.rectangle((24, 160, 72, 191), fill=ASH)
+    d.polygon([(48, 60), (20, 160), (76, 160)], fill=ASH); d.ellipse((34, 28, 62, 62), fill=ASH)
+    d.polygon([(34, 70), (2, 20), (10, 110), (30, 124)], fill=(122, 120, 128, 255)); d.polygon([(62, 70), (94, 20), (86, 110), (66, 124)], fill=(122, 120, 128, 255))
+prop('DANGA0', 48, 96, angel, 'cmentarz_dekoracje', 2, 5, 104)
+def lantern(d):
+    d.rectangle((22, 40, 28, 143), fill=IRON); d.rectangle((14, 136, 36, 143), fill=IRON)
+    d.rectangle((12, 8, 38, 42), fill=IRON); d.rectangle((16, 14, 34, 36), fill=(236, 214, 110, 255)); d.polygon([(8, 10), (25, 0), (42, 10)], fill=IRON)
+prop('DLANA0', 25, 72, lantern, 'cmentarz_dekoracje', 3, 5, 76)
+def candles(d):
+    for x, h_ in ((6, 24), (18, 36), (30, 18)):
+        d.rectangle((x, 44-h_, x+8, 44), fill=(214, 204, 176, 255)); d.polygon([(x+1, 42-h_), (x+4, 32-h_), (x+7, 42-h_)], fill=FIRE)
+    d.ellipse((8, 34, 34, 47), fill=(176, 166, 140, 255))
+prop('DCANA0', 20, 24, candles, 'cmentarz_dekoracje', 4, 5, 26)
+for i, (nm, up) in enumerate((('REKAA0', 44), ('REKAB0', 0))):
+    def arm(d, up=up):
+        d.polygon([(30, 127), (34, 64+up), (54, 64+up), (60, 127)], fill=(112, 124, 96, 255))
+        d.ellipse((26, 46+up, 62, 74+up), fill=(130, 142, 110, 255))
+        for x, y in ((18, 20), (36, 6), (54, 10), (72, 30)): d.line((44, 58+up, x, y+up), fill=(130, 142, 110, 255), width=9)
+        d.ellipse((12, 110, 80, 127), fill=(54, 46, 36, 255))
+    prop(nm, 40, 64, arm)
+def bonekey(d):
+    d.ellipse((2, 2, 24, 26), fill=PALE); d.ellipse((7, 9, 12, 15), fill=(12, 8, 8, 255)); d.ellipse((15, 9, 20, 15), fill=(12, 8, 8, 255))
+    d.rectangle((22, 11, 46, 17), fill=PALE); d.rectangle((38, 16, 46, 26), fill=PALE)
+prop('PMKBA0', 24, 15, bonekey)
+def sgun(d):
+    d.line((4, 14, 46, 8), fill=IRON, width=7); d.line((4, 20, 46, 14), fill=IRON, width=7); d.polygon([(42, 6), (62, 14), (58, 28), (40, 20)], fill=WOOD)
+prop('PSGPA0', 32, 16, sgun)
+def dpick(d):
+    for i in range(3): d.rectangle((6+i*10, 8, 14+i*10, 34), fill=(160, 30, 22, 255))
+    d.rectangle((4, 18, 36, 24), fill=WOOD); d.line((20, 8, 26, 0), fill=(230, 220, 190, 255), width=2)
+prop('PDYPA0', 20, 18, dpick)
+def skull(d):
+    d.ellipse((6, 2, 42, 34), fill=(226, 214, 180, 255)); d.rectangle((16, 28, 32, 44), fill=(226, 214, 180, 255))
+    for x in (13, 27): d.ellipse((x, 13, x+9, 23), fill=(220, 30, 16, 255))
+    for x in (19, 24, 29): d.line((x, 36, x, 44), fill=(30, 14, 10, 255), width=2)
+prop('PFURA0', 24, 24, skull)
+def clod(d):
+    d.ellipse((4, 6, 28, 28), fill=(74, 56, 38, 255)); d.ellipse((2, 2, 14, 14), fill=(96, 74, 50, 255)); d.ellipse((20, 4, 30, 14), fill=(52, 40, 28, 255))
+prop('CLODA0', 16, 16, clod)
 
 # ---------- przedmioty i pociski ----------
 def item(name, w, h, draw, off=None, artidx=None, shaded=True):

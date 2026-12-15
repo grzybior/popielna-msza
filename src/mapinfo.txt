@@ -22,6 +22,25 @@ DoomEdNums
     15006 = PMRevolver
     15007 = PMKey
     15008 = PMBell
+    15009 = PMHanged
+    15010 = PMDog
+    15011 = PMGravedigger
+    15012 = PMSpot
+    15013 = PMTrigger
+    15014 = PMGraveHand
+    15015 = PMCrack
+    15016 = PMBoneKey
+    15017 = PMBrassKey
+    15018 = PMShotgun
+    15019 = PMDynamite
+    15020 = PMDynaAmmo
+    15021 = PMFury
+    15022 = PMPitchfork
+    15023 = PMTree
+    15024 = PMCrossStone
+    15025 = PMAngel
+    15026 = PMLantern
+    15027 = PMCandles
 }
 clearepisodes
 episode MAP01 { name = "Rozdział I: Stacja bez nazwy" }

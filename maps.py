@@ -8,26 +8,82 @@ KINDS = {  # podłoga, sufit, ściana, flat podłogi, flat sufitu
     'lock':  (0, 0, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
     'gate':  (0, 0, 'PMBRICK', 'PMCOBBLE', 'PMCEIL'),
     'grave': (0, 240, 'PMBRICK', 'PMDIRT', 'F_SKY1'),
+    'yard':  (0, 320, 'PMBRICK', 'PMDIRT', 'F_SKY1'),
+    'chapel':(0, 144, 'PMBRICK', 'PMCOBBLE', 'PMCEIL'),
+    'crypt': (-96, 24, 'PMCRYPT', 'PMCOBBLE', 'PMCEIL'),
+    'secret':(0, 0, 'PMBRICK', 'PMCOBBLE', 'PMCEIL'),
+    'bars':  (0, 0, 'PMBRICK', 'PMCOBBLE', 'PMCEIL'),
+    'crack': (0, 0, 'PMBRICK', 'PMCOBBLE', 'PMCEIL'),
 }
+DOORS = ('door', 'lock', 'gate', 'secret', 'bars', 'crack')
 def thing_block(name, d):
     f = lambda v: ('true' if v else 'false') if isinstance(v, bool) else (f'"{v}"' if isinstance(v, str) else str(v))
     return name + '{' + ''.join(f'{k}={f(v)};' for k, v in d.items()) + '}\n'
 
 class Map:
     def __init__(self): self.sectors = []; self.rects = []; self.things = []; self.exit_x = None
-    def area(self, x1, y1, x2, y2, kind, light=160, wall=None):
+    def area(self, x1, y1, x2, y2, kind, light=160, wall=None, floor=None, ceil=None, tag=0, secret=False, lock=1):
         f, c, w, ff, cf = KINDS[kind]
-        self.sectors.append(dict(floor=f, ceil=c, light=light, kind=kind, wall=wall or w, ff=ff, cf=cf, side=None))
+        if floor is not None:      # przesunięcie całego sektora w pionie
+            c = floor + (c - f) if ceil is None else ceil; f = floor
+        elif ceil is not None: c = ceil
+        self.sectors.append(dict(floor=f, ceil=c, light=light, kind=kind, wall=wall or w, ff=ff, cf=cf, side=None,
+                                 tag=tag or (7 if kind == 'gate' else 0), secret=secret, lock=lock))
         self.rects.append((x1, y1, x2, y2, len(self.sectors)-1))
     def block(self, x1, y1, x2, y2, height, tex, on='car', light=150):
         f, c, w, ff, cf = KINDS[on]
-        self.sectors.append(dict(floor=height, ceil=c, light=light, kind=on, wall=w, ff='PMFLOOR', cf=cf, side=tex))
+        self.sectors.append(dict(floor=height, ceil=c, light=light, kind=on, wall=w, ff='PMFLOOR', cf=cf, side=tex,
+                                 tag=0, secret=False, lock=1))
         self.rects.append((x1, y1, x2, y2, len(self.sectors)-1))
-    def door_x(self, x, y1, y2, kind='door', light=128):   # przejście w poziomie, 80 jednostek
-        self.area(x, y1, x+32, y2, 'link', light); self.area(x+32, y1, x+48, y2, kind, light); self.area(x+48, y1, x+80, y2, 'link', light)
-    def door_y(self, y, x1, x2, kind='door', light=128):   # przejście w pionie
-        self.area(x1, y, x2, y+32, 'link', light); self.area(x1, y+32, x2, y+48, kind, light); self.area(x1, y+48, x2, y+80, 'link', light)
-    def add(self, typ, x, y, angle=180, skills=(1, 2, 3, 4, 5)): self.things.append((x, y, typ, angle, skills))
+    def door_x(self, x, y1, y2, kind='door', light=128, floor=0, wall=None, tag=0, lock=1):   # przejście w poziomie, 80 jednostek
+        k = dict(light=light, floor=floor, wall=wall)
+        self.area(x, y1, x+32, y2, 'link', ceil=floor+80, **k); self.area(x+32, y1, x+48, y2, kind, ceil=floor, tag=tag, lock=lock, **k)
+        self.area(x+48, y1, x+80, y2, 'link', ceil=floor+80, **k)
+    def door_y(self, y, x1, x2, kind='door', light=128, floor=0, wall=None, tag=0, lock=1):   # przejście w pionie
+        k = dict(light=light, floor=floor, wall=wall)
+        self.area(x1, y, x2, y+32, 'link', ceil=floor+80, **k); self.area(x1, y+32, x2, y+48, kind, ceil=floor, tag=tag, lock=lock, **k)
+        self.area(x1, y+48, x2, y+80, 'link', ceil=floor+80, **k)
+    def stairs_x(self, x, y1, y2, f0, f1, ceil, kind='yard', light=128, step=32, wall=None):   # schody rosnące/malejące w stronę +x
+        n = abs(f1-f0)//16
+        for i in range(n):
+            f = f0 + (i+1)*16*(1 if f1 > f0 else -1)
+            self.area(x+i*step, y1, x+(i+1)*step, y2, kind, light, wall, floor=f, ceil=ceil)
+    def stairs_y(self, y, x1, x2, f0, f1, ceil, kind='yard', light=128, step=32, wall=None):
+        n = abs(f1-f0)//16
+        for i in range(n):
+            f = f0 + (i+1)*16*(1 if f1 > f0 else -1)
+            self.area(x1, y+i*step, x2, y+(i+1)*step, kind, light, wall, floor=f, ceil=ceil)
+    def add(self, typ, x, y, angle=180, skills=(1, 2, 3, 4, 5), args=()): self.things.append((x, y, typ, angle, skills, args))
+
+    def sector_at(self, x, y):
+        hit = None
+        for r in self.rects:
+            if r[0] < x < r[2] and r[1] < y < r[3]: hit = self.sectors[r[4]]
+        return hit
+
+    def check_reach(self, name, keys=()):
+        """Zalewanie siatki od startu: drzwi otwarte, o ile mamy klucz; schody do 24 jednostek."""
+        G = 16
+        start = next(t for t in self.things if t[2] == 1)
+        cache = {}
+        def cell(i, j):
+            if (i, j) not in cache:
+                s = self.sector_at(i*G+8, j*G+8)
+                if s is None: v = None
+                elif s['kind'] in DOORS and s['side'] is None:
+                    closed = (s['kind'] == 'lock' and s['lock'] not in keys) or (s['kind'] in ('bars', 'gate', 'crack') and 'open' not in keys)
+                    v = None if closed else (s['floor'], s['floor']+80)
+                else: v = (s['floor'], s['ceil'])
+                cache[(i, j)] = v
+            return cache[(i, j)]
+        todo = [(start[0]//G, start[1]//G)]; seen = set(todo)
+        while todo:
+            i, j = todo.pop(); f, c = cell(i, j)
+            for n in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):
+                v = cell(*n)
+                if n not in seen and v and v[0]-f <= 24 and min(c, v[1])-max(f, v[0]) >= 56:
+                    seen.add(n); todo.append(n)
+        return lambda x, y: (int(x)//G, int(y)//G) in seen
 
     def write(self, name):
         S, R = self.sectors, self.rects
@@ -42,7 +98,7 @@ class Map:
         def v(p):
             if p not in vid: vid[p] = len(verts); verts.append(p)
             return vid[p]
-        def isdoor(s): return S[s]['kind'] in ('door', 'lock', 'gate') and S[s]['side'] is None
+        def isdoor(s): return S[s]['kind'] in DOORS and S[s]['side'] is None
         edges = []
         def line(p1, p2, right, left):
             if right is None or (left is not None and isdoor(right)): p1, p2, right, left = p2, p1, left, right
@@ -69,16 +125,18 @@ class Map:
                 top = a if a['ceil'] < b['ceil'] else b
                 other = b if top is a else a
                 upper = other['wall']
-                if isdoor(left): upper = 'PMLOCK' if S[left]['kind'] == 'lock' else 'PMDOOR'
-                if isdoor(left): upper = {'gate': 'PMLOCK', 'lock': 'PMLOCK'}.get(S[left]['kind'], 'PMDOOR')
+                if isdoor(left):
+                    upper = {'gate': 'PMBARS', 'bars': 'PMBARS', 'lock': 'PMLOCK', 'crack': 'PMCRACK',
+                             'secret': S[right]['wall']}.get(S[left]['kind'], 'PMDOOR')
                 for s in (right, left):
                     sides.append(dict(sector=s, texturetop=upper, texturebottom=lower, offsetx=0 if isdoor(left) else off))
                 L.update(sidefront=len(sides)-2, sideback=len(sides)-1, twosided=True)
-                if isdoor(left) and S[left]['kind'] != 'gate':
-                    locked = S[left]['kind'] == 'lock'
-                    L.update(special=13 if locked else 12, arg0=0, arg1=24, arg2=200, arg3=1 if locked else 0,
+                if isdoor(left) and S[left]['kind'] in ('door', 'lock', 'secret'):
+                    kind = S[left]['kind']; locked = kind == 'lock'
+                    L.update(special=13 if locked else 12, arg0=0, arg1=24, arg2=200, arg3=S[left]['lock'] if locked else 0,
                              playeruse=True, playerpush=True, repeatspecial=True)
-                    if not locked: L.update(monsteruse=True)
+                    if kind == 'door': L.update(monsteruse=True)
+                    if kind == 'secret': L.update(secret=True)
             lines.append(L)
         for j in range(len(ys)):
             for i in range(len(xs)-1):
@@ -119,7 +177,6 @@ class Map:
                     build(p, q, r_, l_, tex)
         used = {s['sector'] for s in sides}
         remap = {old: n for n, old in enumerate(sorted(used))}
-        tags = {remap[old]: 7 for old in used if S[old]['kind'] == 'gate' and isdoor(old)}
         for s in sides: s['sector'] = remap[s['sector']]
         t = 'namespace="zdoom";\n'
         for p in verts: t += thing_block('vertex', dict(x=float(p[0]), y=float(p[1])))
@@ -127,21 +184,21 @@ class Map:
             s = S[old]
             d = dict(heightfloor=s['floor'], heightceiling=s['ceil'],
                      texturefloor=(s['side'] if s['side'] else s['ff']), textureceiling=s['cf'], lightlevel=s['light'])
-            if remap[old] in tags: d['id'] = tags[remap[old]]
+            if s['tag'] and s['side'] is None: d['id'] = s['tag']
+            if s['secret']: d['special'] = 1024
             t += thing_block('sector', d)
         for s in sides: t += thing_block('sidedef', s)
         for L in lines: t += thing_block('linedef', L)
-        for x, y, typ, ang, skills in self.things:
-            # przedmiot lub wróg musi stać na wolnej podłodze
-            for dx in (-18, 0, 18):
-                for dy in (-18, 0, 18):
-                    hit = None
-                    for r in R:
-                        if r[0] < x+dx+.1 < r[2] and r[1] < y+dy+.1 < r[3]: hit = S[r[4]]
-                    assert hit and hit['floor'] == 0 and hit['ceil'] >= 80, (name, 'zly punkt', typ, x, y)
+        BAD = []
+        for x, y, typ, ang, skills, args in self.things:
+            # przedmiot lub wróg musi stać na równej, wolnej podłodze
+            hits = [self.sector_at(x+dx+.1, y+dy+.1) for dx in (-18, 0, 18) for dy in (-18, 0, 18)]
+            if typ != 15015 and not all(h and h['floor'] == hits[4]['floor'] and h['ceil']-h['floor'] >= 56 for h in hits): BAD.append((typ, x, y))
             d = dict(x=float(x), y=float(y), type=typ, angle=ang, single=True, coop=True, dm=True)
             for k in skills: d[f'skill{k}'] = True
+            for i, a in enumerate(args): d[f'arg{i}'] = a
             t += thing_block('thing', d)
+        assert not BAD, (name, 'zle punkty', BAD)
         lumps = [(name, b''), ('TEXTMAP', t.encode()), ('ENDMAP', b'')]
         body = b''; dirb = b''
         for n, data in lumps:
@@ -232,33 +289,6 @@ for typ, px, py in ((MED, 120, 560), (ROUNDS, 120, 80), (SHELLS, 500, 40), (MED,
     m.add(typ, px, py)
 m.write('MAP02')
 
-# ----- MAP04: cmentarz -----
-BELL = 15008
-m = Map()
-m.area(0, 0, 2048, 1536, 'grave', 128)
-for gx in range(256, 1900, 208):                 # rzędy nagrobków, środkowa aleja wolna
-    for gy in (176, 336, 496, 1008, 1168, 1328):
-        m.block(gx, gy, gx+56, gy+20, 36 + (gx*7+gy) % 3*10, 'PMSTONE', on='grave', light=128)
-for gx, gy in ((448, 640), (448, 848), (1056, 640), (1056, 848), (1664, 640), (1664, 848)):   # filary alei
-    m.block(gx, gy, gx+48, gy+48, 120, 'PMSTONE', on='grave', light=128)
-for x1, y1, x2, y2 in ((880, 1056, 1040, 1232), (1500, 180, 1660, 320)):                      # grobowce
-    m.block(x1, y1, x2, y2, 240, 'PMBRICK', on='grave', light=128)
-m.door_y(1536, 544, 608); m.area(384, 1616, 768, 1936, 'room', 144)
-m.door_y(-80, 1056, 1120); m.area(896, -400, 1280, -80, 'room', 144)
-m.door_y(1536, 1568, 1632); m.area(1408, 1616, 1792, 1936, 'room', 144)
-m.door_x(2048, 736, 800, kind='gate'); m.area(2128, 560, 2576, 976, 'room', 96); m.exit_x = 2576
-m.add(1, 96, 768, 0)
-for x, y in ((576, 1824), (1088, -288), (1600, 1824)): m.add(BELL, x, y)
-for typ, x, y, sk in ((PASS, 700, 768, None), (CULT, 920, 420, None), (PASS, 720, 1100, None), (CULT, 560, 260, NORMAL),
-                      (CULT, 1300, 700, None), (PASS, 1300, 900, None), (CULT, 1400, 260, None), (PASS, 1180, 1420, None),
-                      (CULT, 1800, 420, None), (CULT, 1800, 1100, None), (PASS, 1900, 700, NORMAL), (PASS, 1900, 860, None),
-                      (CULT, 440, 1430, HARD), (CULT, 1000, 100, None), (BOSS, 2350, 768, None),
-                      (CULT, 460, 1700, None), (PASS, 1200, -200, None), (CULT, 1700, 1700, None)):
-    m.add(typ, x, y, 180, sk or (1, 2, 3, 4, 5))
-for typ, x, y in ((MED, 96, 96), (SHELLS, 96, 1440), (ROUNDS, 800, 768), (MED, 1000, 1470), (SHELLS, 1360, 80),
-                  (ROUNDS, 1960, 96), (MED, 1960, 1440), (SHELLS, 1500, 768), (ROUNDS, 420, 1900), (MED, 730, 1900),
-                  (SHELLS, 930, -360), (MED, 1240, -360), (ROUNDS, 1450, 1900), (MED, 1750, 1900), (MED, 2180, 610), (SHELLS, 2180, 920)):
-    m.add(typ, x, y)
-m.write('MAP04')
+exec(open('map_cmentarz.py').read())
 
 m = Map(); m.area(0, 0, 256, 256, 'room', 64); m.add(1, 128, 128, 0); m.write('MAP03')

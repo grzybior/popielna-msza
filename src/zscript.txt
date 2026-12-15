@@ -112,6 +112,39 @@ class PMKey : Key
     Default { Inventory.PickupMessage "Żelazny klucz do nastawni"; Inventory.Icon "PMKYA0"; }
     States { Spawn: PMKY A -1 Bright; Stop; }
 }
+class PMBoneKey : Key
+{
+    Default { Inventory.PickupMessage "Kościany klucz: otwiera katakumby"; Inventory.Icon "PMKBA0"; }
+    States { Spawn: PMKB A -1 Bright; Stop; }
+}
+class PMBrassKey : Key
+{
+    Default { Inventory.PickupMessage "Klucz dzwonnika: kaplica na tarasie"; Inventory.Icon "PMKYA0"; }
+    States { Spawn: PMKY A -1 Bright; Stop; }
+}
+class PMDynaAmmo : Ammo
+{
+    Default { Inventory.Amount 3; Inventory.MaxAmount 30; Ammo.BackpackAmount 3; Ammo.BackpackMaxAmount 60; Inventory.PickupMessage "Laski dynamitu"; }
+    States { Spawn: PDYP A -1; Stop; }
+}
+class PMFuryPower : PowerDamage { Default { Powerup.Duration -25; DamageFactor "Normal", 2.0; } }
+class PMFury : PowerupGiver
+{
+    Default { +INVENTORY.AUTOACTIVATE; +INVENTORY.ALWAYSPICKUP; Inventory.MaxAmount 0; Powerup.Type "PMFuryPower"; Inventory.PickupMessage "Czaszka furii!"; }
+    States { Spawn: PFUR A -1 Bright; Stop; }
+}
+
+// ---------- dynamit ----------
+class PMStick : Actor
+{
+    Default { Projectile; -NOGRAVITY; Gravity 0.7; Radius 6; Height 8; Speed 26; DamageFunction 10; }
+    States
+    {
+    Spawn: PDYP A 1; Loop;
+    Death: TNT1 A 0 { bNoGravity = true; A_StartSound("pm/gib", CHAN_BODY); A_Explode(130, 170); }
+        HFIR A 8 Bright A_SetScale(4.0); HFIR A 8 Bright A_SetScale(6.0); Stop;
+    }
+}
 
 // ---------- broń ----------
 class PMWeapon : Weapon abstract
@@ -218,7 +251,8 @@ class PMShotgun : PMWeapon
     {
         Weapon.SlotNumber 3; Weapon.SelectionOrder 400; Tag "Obrzyn";
         Weapon.AmmoType1 "PMShells"; Weapon.AmmoUse1 1;
-        Weapon.AmmoType2 "PMShells"; Weapon.AmmoUse2 2;
+        Weapon.AmmoType2 "PMShells"; Weapon.AmmoUse2 2; Weapon.AmmoGive1 10;
+        Inventory.PickupMessage "Obrzyn!";
     }
     States
     {
@@ -231,7 +265,7 @@ class PMShotgun : PMWeapon
     AltFire:
         POBR C 6 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(11, 7, 15, 8, "BulletPuff", FBF_USEAMMO); }
         POBR D 26; POBR A 10; Goto Ready;
-    Spawn: PMSH A -1; Stop;
+    Spawn: PSGP A -1; Stop;
     }
 }
 class PMBlunder : PMWeapon
@@ -250,6 +284,26 @@ class PMBlunder : PMWeapon
         PSAM B 6 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(9, 4, 10, 8, "BulletPuff", FBF_USEAMMO); }
         PSAM C 10; PSAM D 18; PSAM A 6; Goto Ready;
     Spawn: PMSH A -1; Stop;
+    }
+}
+
+class PMDynamite : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 5; Weapon.SelectionOrder 3000; Tag "Dynamit";
+        Weapon.AmmoType1 "PMDynaAmmo"; Weapon.AmmoUse1 1; Weapon.AmmoGive1 6;
+        Weapon.AmmoType2 "PMDynaAmmo"; Weapon.AmmoUse2 1;
+        Inventory.PickupMessage "Dynamit! (klawisz 5)"; +WEAPON.NOAUTOFIRE; +WEAPON.EXPLOSIVE;
+    }
+    States
+    {
+    Ready: PDYN A 1 A_WeaponReady; Loop;
+    Select: PDYN A 1 A_Raise(12); Loop;
+    Deselect: PDYN A 1 A_Lower(12); Loop;
+    Fire: PDYN B 8; PDYN C 6; PDYN D 6 A_FireProjectile("PMStick", 0, true, 0, 0, 0, -4); TNT1 A 10; PDYN A 8; Goto Ready;
+    AltFire: PDYN B 8; PDYN C 10; PDYN D 6 A_FireProjectile("PMStick", 0, true, 0, 0, 0, -18); TNT1 A 10; PDYN A 8; Goto Ready;
+    Spawn: PDYP A -1; Stop;
     }
 }
 
@@ -357,6 +411,127 @@ class PMConductor : PMCultist
     }
 }
 
+// Wisielec: spada z góry i chłoszcze sznurem.
+class PMHanged : PMCultist
+{
+    Default { Health 70; Speed 8; MeleeRange 104; PainChance 110; Obituary "%o zawisł obok wisielca."; }
+    States
+    {
+    Spawn: WISI AB 10 A_Look; Loop;
+    See: WISI AABBCCDD 4 A_Chase; Loop;
+    Melee: WISI E 10 A_FaceTarget; WISI F 6 A_CustomMeleeAttack(random(3, 5) * 3, "pm/stab"); WISI E 10; Goto See;
+    Missile: Stop;
+    Pain: WISI G 4; WISI G 4 A_Pain; Goto See;
+    Death: WISI H 6 A_Scream; WISI I 6 A_NoBlocking; WISI J -1 PM_Drop(); Stop;
+    XDeath: WISI K 5 A_StartSound("pm/gib"); WISI L 5 A_NoBlocking; WISI M -1 PM_Drop(); Stop;
+    }
+}
+// Pies bez skóry: szybki, skacze, poluje stadem.
+class PMDog : PMCultist
+{
+    Default { Health 35; Speed 15; Radius 16; Height 32; MeleeRange 56; MaxTargetRange 420; PainChance 130; Obituary "%o skończył w psiej misce."; }
+    States
+    {
+    Spawn: PIES AB 10 A_Look; Loop;
+    See: PIES AABBCCDD 2 A_Chase; Loop;
+    Melee: PIES E 4 A_FaceTarget; PIES F 6 A_CustomMeleeAttack(random(2, 4) * 2, "pm/stab"); PIES E 6; Goto See;
+    Missile:
+        PIES E 8 A_FaceTarget;
+        PIES F 12 { A_FaceTarget(); Thrust(13, angle); vel.z = 5; }
+        PIES E 6 { if (target && Distance3D(target) < 72) target.DamageMobj(self, self, 8, "Normal"); }
+        Goto See;
+    Pain: PIES G 3; PIES G 3 A_Pain; Goto See;
+    Death: PIES H 5 A_Scream; PIES I 5 A_NoBlocking; PIES J -1; Stop;
+    XDeath: PIES K 4 A_StartSound("pm/gib"); PIES L 4 A_NoBlocking; PIES M -1; Stop;
+    }
+}
+class PMClod : Actor
+{
+    Default { Projectile; Radius 8; Height 8; Speed 18; DamageFunction 14; SeeSound "pm/stab"; }
+    States { Spawn: CLOD A 1; Loop; Death: CLOD A 8; Stop; }
+}
+// Grabarz: strażnik pieczęci.
+class PMGravedigger : PMCultist
+{
+    bool called;
+    Default { Health 900; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 80; +BOSS; Tag "Grabarz"; Obituary "%o został pochowany za życia."; }
+    States
+    {
+    Spawn: GRAB AB 10 A_Look; Loop;
+    See: GRAB AABBCCDD 3 A_Chase; Loop;
+    Melee: GRAB E 12 A_FaceTarget; GRAB F 8 A_CustomMeleeAttack(random(4, 6) * 5, "pm/stab"); GRAB E 8; Goto See;
+    Missile:
+        GRAB E 16 A_FaceTarget;
+        GRAB F 8 { A_FaceTarget(); A_SpawnProjectile("PMClod", 48, 0, 0); A_SpawnProjectile("PMClod", 48, 0, 11); A_SpawnProjectile("PMClod", 48, 0, -11); }
+        GRAB E 14;
+        Goto See;
+    Pain: GRAB G 3; GRAB G 3 A_Pain; Goto See;
+    Death: GRAB H 12 A_Scream; GRAB I 12 A_NoBlocking; GRAB J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
+// Ręka z grobu.
+class PMGraveHand : Actor
+{
+    Default { Radius 16; Height 8; +NOBLOCKMAP; }
+    bool Near(double d)
+    {
+        for (int i = 0; i < MAXPLAYERS; i++)
+            if (playeringame[i] && players[i].mo && players[i].health > 0 && Distance2D(players[i].mo) < d
+                && abs(players[i].mo.pos.z - pos.z) < 32) return true;
+        return false;
+    }
+    void Bite()
+    {
+        for (int i = 0; i < MAXPLAYERS; i++)
+            if (playeringame[i] && players[i].mo && Distance2D(players[i].mo) < 60 && players[i].mo.pos.z - pos.z < 24)
+                players[i].mo.DamageMobj(self, self, 8, "Normal");
+    }
+    States
+    {
+    Spawn: TNT1 A 6 { if (Near(88)) SetStateLabel("Grab"); } Loop;
+    Grab: REKA A 8 A_StartSound("pm/see"); REKA B 6; REKA B 4 { Bite(); } REKA B 16; REKA A 8; TNT1 A 105; Goto Spawn;
+    }
+}
+class PMCrack : Actor
+{
+    Default { +SHOOTABLE; +NOBLOOD; +DONTTHRUST; +NOGRAVITY; +NOTAUTOAIMED; Health 50; Radius 24; Height 64; Tag "Pęknięta ściana"; }
+    // tylko wybuch rusza mur
+    override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags, double angle)
+    {
+        if (!(flags & DMG_EXPLOSION)) return 0;
+        return Super.DamageMobj(inflictor, source, damage, mod, flags, angle);
+    }
+    States { Spawn: TNT1 A -1; Stop; Death: TNT1 A 1 { A_NoBlocking(); level.ExecuteSpecial(11, null, null, false, args[0], 16); Console.MidPrint(newsmallfont, "Mur runął!"); } Stop; }
+}
+
+// ---------- zasadzki ----------
+class PMSpot : Actor { Default { +NOINTERACTION; +NOBLOCKMAP; } States { Spawn: TNT1 A -1; Stop; } }
+class PMTrigger : Actor
+{
+    Default { +NOBLOCKMAP; +NOGRAVITY; Radius 1; Height 32; }
+    void Check()
+    {
+        for (int i = 0; i < MAXPLAYERS; i++)
+        {
+            let pl = playeringame[i] ? players[i].mo : null;
+            if (!pl || players[i].health <= 0 || Distance2D(pl) > args[1] * 16 || abs(pl.pos.z - pos.z) > 64) continue;
+            if (!args[4] && !CheckSight(pl, SF_IGNOREVISIBILITY)) continue;
+            let h = PMHandler(EventHandler.Find("PMHandler"));
+            if (h) h.FireWave(args[0], pl, args[2], args[3]);
+            Destroy();
+            return;
+        }
+    }
+    States { Spawn: TNT1 A 4 NoDelay { Check(); } Loop; }
+}
+class PMDecor : Actor abstract { Default { +SOLID; Radius 16; Height 64; } }
+class PMTree : PMDecor { Default { Height 128; } States { Spawn: DTRE A -1; Stop; } }
+class PMCrossStone : PMDecor { States { Spawn: DCRS A -1; Stop; } }
+class PMAngel : PMDecor { Default { Radius 20; Height 96; } States { Spawn: DANG A -1; Stop; } }
+class PMLantern : PMDecor { Default { Radius 8; } States { Spawn: DLAN A -1 Bright; Stop; } }
+class PMCandles : Actor { States { Spawn: DCAN A -1 Bright; Stop; } }
+
 // ---------- pasek stanu ----------
 class PMStatusBar : BaseStatusBar
 {
@@ -377,8 +552,10 @@ class PMStatusBar : BaseStatusBar
         let w = CPlayer.ReadyWeapon;
         if (w && w.Ammo1)
             DrawString(big, String.Format("AMUNICJA %d", w.Ammo1.Amount), (-10, -22), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD, 1.0, -1, 4, (1.5, 1.5));
-        if (CPlayer.mo.FindInventory("PMKey"))
-            DrawString(big, "KLUCZ", (-10, 8), DI_TEXT_ALIGN_RIGHT, Font.CR_GREEN);
+        int ky = 8;
+        if (CPlayer.mo.FindInventory("PMKey")) { DrawString(big, "KLUCZ", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GREEN); ky += 14; }
+        if (CPlayer.mo.FindInventory("PMBoneKey")) { DrawString(big, "KLUCZ KOŚCIANY", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_WHITE); ky += 14; }
+        if (CPlayer.mo.FindInventory("PMBrassKey")) DrawString(big, "KLUCZ DZWONNIKA", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD);
     }
 }
 
@@ -394,10 +571,47 @@ class PMHandler : EventHandler
     int charmEnd;
     int lockMsg;
     int bells;
+    bool summary;       // ekran końca poziomu
+    bool leaving;
+    int summaryAt;
+    Array<Actor> arena;
+    int arenaTag;
+
+    void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
+    {
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger" };
+        Array<Actor> spots;
+        let it = ThinkerIterator.Create("PMSpot");
+        Actor s;
+        while (s = Actor(it.Next())) if (s.args[0] == id) spots.Push(s);
+        int spawned = 0;
+        for (int i = 0; i < spots.Size(); i++)
+        {
+            s = spots[i];
+            let m = Actor.Spawn(kinds[s.args[1]], (s.pos.x, s.pos.y, s.pos.z + s.args[2] * 4));
+            if (!m) continue;
+            if (!m.TestMobjLocation()) { m.ClearCounters(); m.Destroy(); continue; }
+            Actor.Spawn("TeleportFog", m.pos);
+            if (who) { m.target = who; m.angle = m.AngleTo(who); m.SetState(m.SeeState); }
+            if (closeTag > 0) arena.Push(m);
+            spawned++;
+            s.Destroy();
+        }
+        Console.Printf("FALA %d: %d z %d", id, spawned, spots.Size());
+        if (closeTag > 0) { arenaTag = closeTag; level.ExecuteSpecial(10, null, null, false, closeTag, 32); }
+        if (openTag > 0) level.ExecuteSpecial(11, null, null, false, openTag, 16);
+    }
 
     // Komunikat o zamkniętych drzwiach nie częściej niż co dwie sekundy.
     override void WorldLinePreActivated(WorldEvent e)
     {
+        // wyjście: najpierw podsumowanie poziomu
+        if (e.ActivatedLine && e.ActivatedLine.special == 243 && !leaving && e.Thing && e.Thing.player)
+        {
+            e.ShouldActivate = false;
+            if (page <= 0) { summary = true; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
+            return;
+        }
         if (!e.ActivatedLine || e.ActivatedLine.special != 13 || !e.Thing || e.Thing.CountInv("PMKey")) return;
         if (level.time < lockMsg) e.ShouldActivate = false;
         else lockMsg = level.time + 70;
@@ -406,7 +620,7 @@ class PMHandler : EventHandler
     override void WorldLoaded(WorldEvent e)
     {
         if (e.IsSaveGame || e.IsReopen) return;
-        bells = 0;
+        bells = 0; summary = false; leaving = false; arenaTag = 0; arena.Clear();
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
@@ -449,6 +663,13 @@ class PMHandler : EventHandler
         if (e.Name == "pm_next")
         {
             if (page <= 0) return;
+            if (summary)
+            {
+                if (level.time - summaryAt < 35) return;
+                leaving = true; summary = false; page = 0; Freeze(false);
+                level.ExecuteSpecial(243, players[e.Player].mo, null, false);
+                return;
+            }
             if (page < pages) page++;
             else if (!(level.mapname ~== "MAP03"))
             {
@@ -535,6 +756,18 @@ class PMHandler : EventHandler
             for (int i = 0; i < MAXPLAYERS; i++)
                 if (playeringame[i] && players[i].mo) players[i].mo.bInvulnerable = true;
         }
+        // w połowie życia grabarz woła pomoc
+        if (arenaTag && level.time % 10 == 0)
+            for (int i = 0; i < arena.Size(); i++)
+            {
+                let g = PMGravedigger(arena[i]);
+                if (g && !g.called && g.health > 0 && g.health < g.SpawnHealth() / 2)
+                {
+                    g.called = true;
+                    FireWave(16, players[consoleplayer].mo);
+                    Console.MidPrint(newsmallfont, "Grabarz woła pomoc!");
+                }
+            }
         if (charmed && level.time >= charmEnd)
         {
             charmed.bFriendly = false;
@@ -550,6 +783,12 @@ class PMHandler : EventHandler
         if (!e.Thing || !e.Thing.bIsMonster) return;
         let pl = PlayerPawn(e.Thing.target);
         if (!pl) return;
+        if (e.Thing is "PMGravedigger")
+        {
+            level.ExecuteSpecial(11, null, null, false, 23, 16);
+            if (arenaTag) { level.ExecuteSpecial(11, null, null, false, arenaTag, 16); arenaTag = 0; }
+            Console.MidPrint(newsmallfont, "Grabarz leży. Pieczęć jest twoja.");
+        }
         bool melee = e.Inflictor && (e.Inflictor is "PMThrownFork"
             || (e.Inflictor == pl && pl.player.ReadyWeapon && pl.player.ReadyWeapon.bMeleeWeapon));
         pl.GiveInventory("PMMana", melee ? 20 : 5);
@@ -559,11 +798,8 @@ class PMHandler : EventHandler
     {
         bells++;
         bell.A_StartSound("pm/bell", CHAN_BODY, 0, 1.0, ATTN_NONE);
-        for (int i = 0; i < 2; i++)     // dzwon budzi kolejnych
-        {
-            let m = Actor.Spawn(i == 0 ? "PMCultist" : "PMPassenger", bell.Vec3Offset(i == 0 ? -110 : 110, -60, 0));
-            if (m && !m.TestMobjLocation()) { m.ClearCounters(); m.Destroy(); }
-        }
+        FireWave(bell.args[0], players[consoleplayer].mo);     // dzwon budzi umarłych
+        if (bell.args[0] == 12) level.ExecuteSpecial(11, null, null, false, 24, 16);   // skrót do katakumb
         if (bells >= 3)
         {
             level.ExecuteSpecial(11, null, null, false, 7, 16);
@@ -576,6 +812,18 @@ class PMHandler : EventHandler
     {
         Screen.DrawText(f, color, (640 - f.StringWidth(s)) / 2, y, s,
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+    }
+
+    ui void Summary()
+    {
+        Screen.Dim(Color(0, 0, 0), 0.92, 0, 0, Screen.GetWidth(), Screen.GetHeight());
+        Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth("Poziom ukończony") * 2) / 2, 90, "Poziom ukończony",
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
+        int sec = summaryAt / 35;
+        Text(newsmallfont, Font.CR_WHITE, 160, String.Format("Czas: %d min %02d s", sec / 60, sec % 60));
+        Text(newsmallfont, Font.CR_WHITE, 182, String.Format("Zabici wrogowie: %d z %d", level.killed_monsters, level.total_monsters));
+        Text(newsmallfont, Font.CR_GOLD, 204, String.Format("Znalezione sekrety: %d z %d", level.found_secrets, level.total_secrets));
+        Text(newsmallfont, Font.CR_DARKGRAY, 300, "Dowolny przycisk: dalej");
     }
 
     ui void Story()
@@ -631,11 +879,13 @@ class PMHandler : EventHandler
     {
         let p = players[consoleplayer];
         if (!p.mo) return;
-        if (page > 0) { Story(); return; }
+        if (page > 0) { if (summary) Summary(); else Story(); return; }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         if (level.mapname ~== "MAP04")
         {
-            String goal = bells >= 3 ? "Wejdź do krypty" : String.Format("Uderz w dzwony w kaplicach: %d / 3", bells);
+            String goal = String.Format("Dzwony w kaplicach: %d / 3", bells);
+            if (bells >= 3) goal = "Krypta otwarta: aleja, na wschód";
+            if (arenaTag) goal = "Pokonaj Grabarza";
             Screen.DrawText(newsmallfont, Font.CR_WHITE, (640 - newsmallfont.StringWidth(goal)) / 2, 24, goal,
                 DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
         }
