@@ -24,6 +24,7 @@ class Map:
     def __init__(self): self.sectors = []; self.rects = []; self.things = []; self.exit_x = None
     def area(self, x1, y1, x2, y2, kind, light=160, wall=None, floor=None, ceil=None, tag=0, secret=False, lock=1):
         f, c, w, ff, cf = KINDS[kind]
+        if kind == 'room': light = max(light, 140)
         if floor is not None:      # przesunięcie całego sektora w pionie
             c = floor + (c - f) if ceil is None else ceil; f = floor
         elif ceil is not None: c = ceil
@@ -32,7 +33,7 @@ class Map:
         self.rects.append((x1, y1, x2, y2, len(self.sectors)-1))
     def block(self, x1, y1, x2, y2, height, tex, on='car', light=150):
         f, c, w, ff, cf = KINDS[on]
-        self.sectors.append(dict(floor=height, ceil=c, light=light, kind=on, wall=w, ff='PMFLOOR', cf=cf, side=tex,
+        self.sectors.append(dict(floor=height, ceil=c, light=light, kind=on, wall=w, ff='PMCRATET' if tex == 'PMCRATE' else 'PMFLOOR', cf=cf, side=tex,
                                  tag=0, secret=False, lock=1))
         self.rects.append((x1, y1, x2, y2, len(self.sectors)-1))
     def door_x(self, x, y1, y2, kind='door', light=128, floor=0, wall=None, tag=0, lock=1):   # przejście w poziomie, 80 jednostek
@@ -190,6 +191,17 @@ class Map:
         for s in sides: t += thing_block('sidedef', s)
         for L in lines: t += thing_block('linedef', L)
         BAD = []
+        def okpt(x, y):
+            hits = [self.sector_at(x+dx+.1, y+dy+.1) for dx in (-18, 0, 18) for dy in (-18, 0, 18)]
+            return all(h and h['floor'] == hits[4]['floor'] and h['ceil']-h['floor'] >= 56 for h in hits)
+        fixed = []
+        for i, (x, y, typ, ang, skills, args) in enumerate(self.things):
+            if typ == 15015 or okpt(x, y): continue
+            for r in range(8, 72, 8):
+                cand = [(x+dx, y+dy) for dx in (-r, 0, r) for dy in (-r, 0, r) if (dx or dy)]
+                good = [c for c in cand if okpt(*c)]
+                if good:
+                    self.things[i] = (good[0][0], good[0][1], typ, ang, skills, args); break
         for x, y, typ, ang, skills, args in self.things:
             # przedmiot lub wróg musi stać na równej, wolnej podłodze
             hits = [self.sector_at(x+dx+.1, y+dy+.1) for dx in (-18, 0, 18) for dy in (-18, 0, 18)]
@@ -213,5 +225,6 @@ exec(open('map_wspolne.py', encoding='utf-8').read())
 exec(open('map_wagony.py', encoding='utf-8').read())
 exec(open('map_stacja.py', encoding='utf-8').read())
 exec(open('map_cmentarz.py', encoding='utf-8').read())
+exec(open('map_dom.py', encoding='utf-8').read())
 
 m = Map(); m.area(0, 0, 256, 256, 'room', 64); m.add(1, 128, 128, 0); m.write('MAP03')

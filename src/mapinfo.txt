@@ -41,6 +41,13 @@ DoomEdNums
     15025 = PMAngel
     15026 = PMLantern
     15027 = PMCandles
+    15028 = PMButcher
+    15029 = PMNote
+    15030 = PMLedger
+    15031 = PMPlate1
+    15032 = PMPlate2
+    15033 = PMPlate3
+    15034 = PMTommy
 }
 clearepisodes
 episode MAP01 { name = "Rozdział I: Stacja bez nazwy" }
@@ -68,24 +75,36 @@ map MAP01 "Nocny pociąg"
 {
     next = "MAP02"
     sky1 = "PMSKY"
+    Music = "music/mus_pociag.ogg"
     NoIntermission
 }
 map MAP04 "Cmentarz"
 {
-    next = "MAP03"
+    next = "MAP05"
     sky1 = "PMSKY"
     Fade = "24 24 34"
+    Music = "music/mus_cmentarz.ogg"
+    NoIntermission
+}
+map MAP05 "Zakład Hollowaya"
+{
+    next = "MAP03"
+    sky1 = "PMSKY"
+    Fade = "18 14 14"
+    Music = "music/mus_dom.ogg"
     NoIntermission
 }
 map MAP02 "Stacja bez nazwy"
 {
     next = "MAP04"
     sky1 = "PMSKY"
+    Music = "music/mus_stacja.ogg"
     NoIntermission
 }
 map MAP03 "Koniec"
 {
     next = "MAP01"
     sky1 = "PMSKY"
+    Music = "music/mus_cmentarz.ogg"
     NoIntermission
 }

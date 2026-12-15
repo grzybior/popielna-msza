@@ -26,7 +26,7 @@ items(MED, [(x+560, 330), (x+680, 330)]); items(SHELLS, [(x+560, 400), (x+680, 4
 x = X(1)
 for bx in (144, 272, 400, 528):
     m.block(x+bx, 0, x+bx+40, 64, 28, 'PMSEAT'); m.block(x+bx, 128, x+bx+40, 192, 28, 'PMSEAT')
-items(REV, [(x+232, 96)]); items(MED, [(x+360, 160)])
+note(1, x+300, -150); items(REV, [(x+232, 96)]); items(MED, [(x+360, 160)])
 foes('p', [(x+360, 96), (x+600, 96)], ALL); foes('k', [(x+488, 40), (x+640, 150)]); foes('p', [(x+480, 150)], HARD)
 wave(2, (x+300, 96, 150), [('k', x+40, 40), ('k', x+40, 150), ('p', x+660, 96), ('p', x+660, 40, 0, NORMAL)], sight=False)
 m.door_y(-80, x+300, x+364, wall='PMWOOD')
@@ -58,7 +58,7 @@ m.door_y(192, x+200, x+264, wall='PMWOOD')                # kuchnia
 m.area(x+100, 272, x+560, 540, 'room', 120)
 m.block(x+130, 300, x+210, 340, 40, 'PMCRATE', on='room'); m.block(x+400, 300, x+520, 340, 40, 'PMCRATE', on='room')
 m.block(x+130, 470, x+210, 510, 40, 'PMCRATE', on='room'); m.block(x+400, 470, x+520, 510, 40, 'PMCRATE', on='room')
-items(KEY, [(x+330, 500)]); items(CANDLES, [(x+120, 420), (x+540, 420)]); items(MED, [(x+250, 300)]); items(SHELLS, [(x+470, 400)])
+note(2, x+330, 400); items(KEY, [(x+330, 500)]); items(CANDLES, [(x+120, 420), (x+540, 420)]); items(MED, [(x+250, 300)]); items(SHELLS, [(x+470, 400)])
 foes('p', [(x+300, 330)]); foes('k', [(x+450, 420)], NORMAL)
 wave(5, (x+330, 420, 110), [('p', x+130, 420), ('p', x+540, 440), ('k', x+330, 300), ('w', x+330, 420, 70), ('p', x+260, 520, 0, HARD)], sight=False)
 m.door_y(-80, x+450, x+514, kind='secret', wall='PMWOOD')      # sekret 2: spiżarnia
@@ -74,7 +74,7 @@ items(SHELLS, [(x+170, 140)]); items(ROUNDS, [(x+448, 130)]); items(MED, [(x+600
 wave(6, (x+250, 60, 150), [('k', x+40, 40), ('k', x+40, 150), ('p', x+680, 40), ('w', x+330, 60, 70), ('k', x+680, 150, 0, NORMAL)], sight=False)
 m.door_y(-80, x+330, x+394, kind='secret', wall='PMWOOD')       # sekret 3: skrytka listonosza
 m.area(x+250, -300, x+470, -80, 'room', 100, secret=True)
-items(DYNAMITE, [(x+360, -260)]); items(DYNA, [(x+290, -200), (x+430, -200)]); items(MED, [(x+290, -120), (x+430, -120)])
+note(3, x+360, -150); items(DYNAMITE, [(x+360, -260)]); items(DYNA, [(x+290, -200), (x+430, -200)]); items(MED, [(x+290, -120), (x+430, -120)])
 m.door_y(192, x+450, x+514, wall='PMWOOD')                     # sortownia
 m.area(x+330, 272, x+640, 500, 'room', 112)
 m.block(x+360, 300, x+420, 330, 40, 'PMCRATE', on='room'); m.block(x+540, 440, x+600, 470, 40, 'PMCRATE', on='room')

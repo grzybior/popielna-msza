@@ -152,9 +152,18 @@ texture('PMDOOR', door, 64, 80, 'tex_drzwi')
 lock = door.copy(); d = ImageDraw.Draw(lock)
 d.rectangle((22, 40, 40, 56), fill=(120, 20, 16)); d.ellipse((28, 43, 34, 49), fill=(10, 0, 0)); d.line((31, 48, 31, 53), fill=(10, 0, 0), width=2)
 png('pk3/textures/PMLOCK.png', lock)
-sw = surf(64, 88, (60, 50, 44), 8); d = ImageDraw.Draw(sw); bevel(d, (8, 8, 55, 79), width=3)
-for x in (20, 32, 44):
-    d.line((x, 56, x+6, 24), fill=(180, 180, 180), width=4); d.ellipse((x+2, 18, x+12, 28), fill=(150, 20, 20))
+sw = surf(64, 88, (44, 36, 30), 6); d = ImageDraw.Draw(sw)
+bevel(d, (4, 20, 59, 87), (110, 86, 60), (20, 14, 10), 3)
+for x in range(8, 58, 10): d.line((x, 24, x, 86), fill=(58, 40, 28), width=1); d.line((x+1, 24, x+1, 86), fill=(120, 92, 62))
+for y in (36, 70): d.rectangle((5, y, 58, y+6), fill=(46, 46, 50)); [d.ellipse((x, y+2, x+2, y+4), fill=(150, 150, 150)) for x in range(8, 58, 12)]
+d.ellipse((46, 52, 54, 60), outline=(190, 170, 90), width=2)
+d.rectangle((6, 2, 57, 17), fill=(10, 24, 14)); d.rectangle((6, 2, 57, 17), outline=(120, 120, 110), width=2)
+try:
+    from PIL import ImageFont
+    fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 11)
+    d.text((32, 10), 'WYJŚCIE', font=fnt, fill=(120, 255, 130), anchor='mm')
+except Exception:
+    d.rectangle((14, 7, 50, 12), fill=(120, 255, 130))
 png('pk3/textures/PMEXIT.png', sw)
 texture('PMBRICK', brick(128, 128), 128, 128, 'tex_cegla')
 seat = surf(64, 64, (100, 24, 24), 8, 6); d = ImageDraw.Draw(seat)
@@ -163,10 +172,18 @@ for y in range(8, 64, 16):
         d.point((x, y), fill=(40, 6, 6)); d.point((x-1, y-1), fill=(170, 70, 56))
 for x in range(0, 64, 16): d.line((x, 0, x, 63), fill=(70, 14, 14))
 texture('PMSEAT', seat, 64, 64, 'tex_siedzenie')
-crate = surf(64, 64, (118, 84, 46), 10, 6); d = ImageDraw.Draw(crate)
-for y in (0, 21, 42): d.line((0, y, 63, y), fill=(46, 28, 14), width=2)
-bevel(d, (0, 0, 63, 63), (176, 134, 80), (40, 24, 10), 5); d.line((5, 58, 58, 5), fill=(80, 52, 28), width=6)
+crate = surf(64, 64, (96, 70, 44), 12, 6); d = ImageDraw.Draw(crate)
+for x in range(0, 64, 16): d.line((x, 0, x, 63), fill=(34, 22, 12), width=2); d.line((x+2, 0, x+2, 63), fill=(128, 98, 62))
+for i in range(40): x = random.randint(0, 63); y = random.randint(0, 55); d.line((x, y, x, y+random.randint(3, 8)), fill=(70, 48, 28))
+bevel(d, (0, 0, 63, 63), (150, 116, 72), (26, 16, 8), 4)
+d.line((5, 58, 58, 5), fill=(58, 38, 20), width=7); d.line((5, 56, 56, 5), fill=(120, 90, 56), width=2)
+d.rectangle((16, 26, 47, 38), fill=(190, 178, 150)); d.line((19, 30, 44, 30), fill=(40, 30, 20)); d.line((19, 34, 38, 34), fill=(40, 30, 20))
+for x, y in ((7, 7), (56, 7), (7, 56), (56, 56)): d.ellipse((x-1, y-1, x+1, y+1), fill=(170, 170, 165))
 png('pk3/textures/PMCRATE.png', crate)
+ct = surf(64, 64, (84, 62, 38), 12, 6); d = ImageDraw.Draw(ct)
+for y in range(0, 64, 16): d.line((0, y, 63, y), fill=(30, 20, 10), width=2)
+bevel(d, (0, 0, 63, 63), (130, 100, 64), (28, 18, 10), 3)
+png('pk3/flats/PMCRATET.png', ct)
 floor = surf(64, 64, (70, 50, 36), 9, 6); d = ImageDraw.Draw(floor)
 for y in range(0, 64, 16):
     d.line((0, y, 63, y), fill=(30, 20, 14)); x = random.randint(8, 56); d.line((x, y, x, y+15), fill=(30, 20, 14))
@@ -349,6 +366,15 @@ def dynamite(d, f):
         c = (190+dx, 76+dy)
         S(d, [(c[0]+r*math.cos(i*math.pi/6), c[1]+r*math.sin(i*math.pi/6)) for i, r in enumerate([20, 7]*6)], FIRE)
     hand(d, 208+dx, 156+dy)
+def tommy(d, f):
+    dx, dy = {'A':(0,0), 'B':(0,4), 'C':(-4,10), 'D':(0,6)}[f]
+    L(d, (160+dx, 170+dy), (260+dx, 108+dy), WOOD, 14); L(d, (230+dx, 112+dy), (330+dx, 78+dy), IRON, 9)
+    d.ellipse((2*(214+dx), 2*(126+dy), 2*(250+dx), 2*(166+dy)), fill=IRON, outline=(20, 20, 20, 255), width=3)
+    L(d, (250+dx, 128+dy), (258+dx, 160+dy), IRON, 6)
+    if f in 'BD':
+        S(d, [(332+dx, 78+dy), (372+dx, 56+dy), (356+dx, 78+dy), (376+dx, 100+dy)], FIRE)
+    hand(d, 196+dx, 146+dy)
+weapon('PTOM', 'bron_tommy', tommy)
 weapon('PDYN', 'bron_dynamit', dynamite)
 for pre, an, fn in (('PFRK','bron_widly',pitchfork), ('PBAY','bron_bagnet',bayonet), ('PSIC','bron_sierp',sickle),
                     ('PCRS','bron_krzyz',cross), ('PRVL','bron_rewolwer',revolver), ('POBR','bron_obrzyn',shotgun), ('PSAM','bron_samopal',blunder)):
@@ -498,6 +524,7 @@ def dog(p):
     for x in range(53, 75, 6): d.polygon([(x, 44+lift), (x+5, 44+lift), (x+2, 50+lift)], fill=(232, 224, 200, 255))
     if p == 'G': d.ellipse((50, 56+lift, 70, 70+lift), fill=(110, 0, 0, 255))
     return im
+enemy('RZEZ', 'rzeznik', (150, 142, 130, 255), (170, 130, 110, 255), 'none', 'cleaver', tall=100)
 enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
 
 # ---------- cmentarz: ozdoby, ręce, klucze ----------
@@ -535,6 +562,32 @@ for i, (nm, up) in enumerate((('REKAA0', 44), ('REKAB0', 0))):
         for x, y in ((18, 20), (36, 6), (54, 10), (72, 30)): d.line((44, 58+up, x, y+up), fill=(130, 142, 110, 255), width=9)
         d.ellipse((12, 110, 80, 127), fill=(54, 46, 36, 255))
     prop(nm, 40, 64, arm)
+def tompick(d):
+    d.line((4, 20, 54, 8), fill=WOOD, width=8); d.line((30, 10, 62, 2), fill=IRON, width=5); d.ellipse((24, 12, 42, 30), fill=IRON)
+prop('PTOPA0', 32, 16, tompick)
+def cleaver(d):
+    d.rectangle((14, 22, 20, 60), fill=WOOD); d.polygon([(2, 4), (30, 4), (32, 30), (6, 30)], fill=STEEL)
+prop('CLVRA0', 16, 16, cleaver)
+def cleaver2(d):
+    d.rectangle((4, 14, 42, 20), fill=WOOD); d.polygon([(40, 2), (62, 6), (60, 32), (38, 30)], fill=STEEL)
+prop('CLVRB0', 16, 16, cleaver2)
+def notesprite(d):
+    d.polygon([(8, 4), (56, 8), (52, 56), (4, 52)], fill=(222, 208, 170, 255), outline=(90, 70, 40, 255)); [d.line((12, 14+i*9, 46, 16+i*9), fill=(60, 44, 30, 255), width=2) for i in range(4)]
+prop('NOTEA0', 24, 20, notesprite)
+def booksprite(d):
+    d.rectangle((6, 14, 58, 52), fill=(70, 14, 14, 255), outline=(190, 160, 70, 255), width=3); d.rectangle((14, 22, 50, 32), fill=(190, 160, 70, 255)); d.line((32, 14, 32, 52), fill=(30, 6, 6, 255), width=3)
+prop('BOOKA0', 28, 20, booksprite)
+def plate(name):
+    def f(d):
+        d.rectangle((2, 4, 125, 59), fill=(150, 118, 60, 255), outline=(60, 40, 14, 255), width=4)
+        try:
+            from PIL import ImageFont
+            fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', 17)
+            d.text((64, 32), name, font=fnt, fill=(40, 24, 8, 255), anchor='mm')
+        except Exception:
+            d.rectangle((20, 26, 108, 36), fill=(40, 24, 8, 255))
+    return f
+for i, nm in enumerate(('Anna Brzoza', 'Marta Wilk', 'Jan Kowal')): prop(f'PLT{i+1}A0', 40, 20, plate(nm))
 def bonekey(d):
     d.ellipse((2, 2, 24, 26), fill=PALE); d.ellipse((7, 9, 12, 15), fill=(12, 8, 8, 255)); d.ellipse((15, 9, 20, 15), fill=(12, 8, 8, 255))
     d.rectangle((22, 11, 46, 17), fill=PALE); d.rectangle((38, 16, 46, 26), fill=PALE)
@@ -684,7 +737,7 @@ def intro(n):
         d.ellipse((290, 262, 350, 322), fill=(130, 14, 14, 255)); d.ellipse((306, 278, 334, 306), outline=(220, 180, 100, 255), width=4)
         d.polygon([(260, 220), (290, 90), (320, 40), (350, 90), (380, 220)], fill=(10, 4, 10, 255))
     im.save(f'pk3/graphics/intro{n}.png')
-for n in (1, 2, 3): intro(n)
+for n in (1, 2, 3, 4, 5, 6): intro(n)
 
 # ---------- dźwięki ----------
 def snd(name, dur, freq, noisy, decay):
@@ -696,6 +749,7 @@ def snd(name, dur, freq, noisy, decay):
 snd('pmshot', .45, 90, .8, 11); snd('pmstab', .2, 200, .7, 18); snd('pmcast', .35, 900, .15, 9)
 snd('pmbell', 2.2, 196, .02, 1.6); snd('pmsee', .5, 140, .25, 5); snd('pmpain', .25, 220, .3, 10); snd('pmdie', .7, 110, .35, 4); snd('pmgib', .5, 60, .85, 8)
 open('pk3/sndinfo.txt', 'w').write(''.join(f'pm/{n} sounds/pm{n}.wav\n' for n in 'shot stab cast see pain die gib bell'.split()))
+exec(open('audio.py', encoding='utf-8').read())
 open('pk3/textures.txt', 'w').write(''.join(textures_lump))
 
 # ---------- mapy ----------

@@ -1,4 +1,4 @@
-# Prompty do grafik: 66 plików
+# Prompty do grafik: 70 plików
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
 
@@ -410,4 +410,28 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: the Gravedigger, a boss enemy: a huge hunched grey-skinned man in a mud-caked black coat and broken top hat, glowing orange eyes, holding a long rusty shovel with both hands, a lantern hanging from his belt, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 67. intro4.jpg
+
+```text
+Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: an empty railway station platform at night in 1928, a station clock whose hands move backwards, a single flickering gas lamp, fog rolling over the rails, a locked signal box in the distance.
+```
+
+## 68. intro5.jpg
+
+```text
+Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: a misty graveyard next to railway tracks at night, three small stone chapels with tiny red lights in their windows, leaning gravestones, a dead tree, church bells swaying though there is no wind.
+```
+
+## 69. intro6.jpg
+
+```text
+Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: the front of a Victorian undertaker's house at night, black hearse parked outside, one lit window with a silhouette of a coffin, wrought iron fence, dead flowers, cold blue moonlight.
+```
+
+## 70. bron_tommy.png
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a weathered right hand and left hand holding a 1920s Thompson submachine gun with a round drum magazine and a wooden foregrip, entering from the bottom right. The whole weapon and hands must be fully visible inside their own cell. Columns from left to right: 1 idle, 2 firing with a large muzzle flash, 3 recoil, with the barrel kicked up, smoke rising, 4 firing a second time with a different muzzle flash. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients.
 ```

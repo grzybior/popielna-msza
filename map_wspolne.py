@@ -2,8 +2,9 @@
 BELL, HANGED, DOG, DIGGER, SPOT, TRIG, HAND = 15008, 15009, 15010, 15011, 15012, 15013, 15014
 CRACK, BONEKEY, BRASSKEY, SHOTGUN, DYNAMITE, DYNA, FURY, FORK = 15015, 15016, 15017, 15018, 15019, 15020, 15021, 15022
 TREE, CROSS, ANGEL, LANTERN, CANDLES = 15023, 15024, 15025, 15026, 15027
-MOB = {'k': 0, 'p': 1, 'c': 2, 'w': 3, 'd': 4}          # kultysta, pasażer, konduktor, wisielec, pies
-FIXED = {'k': CULT, 'p': PASS, 'c': BOSS, 'w': HANGED, 'd': DOG}
+BUTCHER, NOTE, LEDGER, PLATE1, PLATE2, PLATE3, TOMMY = 15028, 15029, 15030, 15031, 15032, 15033, 15034
+MOB = {'k': 0, 'p': 1, 'c': 2, 'w': 3, 'd': 4, 'g': 5, 'r': 6}          # kultysta, pasażer, konduktor, wisielec, pies
+FIXED = {'k': CULT, 'p': PASS, 'c': BOSS, 'w': HANGED, 'd': DOG, 'r': BUTCHER}
 ALL = (1, 2, 3, 4, 5)
 
 def put(code, x, y, sk=ALL, angle=180): m.add(FIXED[code], x, y, angle, sk)
@@ -24,3 +25,4 @@ def graves(x1, y1, x2, y2, dx, dy, base=0, skip=()):
             if any(a <= gx <= c and b <= gy <= d for a, b, c, d in skip): continue
             m.block(gx, gy, gx+56, gy+20, base + 36 + (gx*7+gy) % 3*10, 'PMSTONE', on='yard', light=128)
 
+def note(i, x, y): m.add(NOTE, x, y, 0, ALL, (i,))

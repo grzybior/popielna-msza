@@ -114,7 +114,7 @@ class PMKey : Key
 }
 class PMBoneKey : Key
 {
-    Default { Inventory.PickupMessage "Kościany klucz: otwiera katakumby"; Inventory.Icon "PMKBA0"; }
+    Default { Inventory.PickupMessage "Kościany klucz"; Inventory.Icon "PMKBA0"; }
     States { Spawn: PMKB A -1 Bright; Stop; }
 }
 class PMBrassKey : Key
@@ -312,6 +312,31 @@ class PMDynamite : PMWeapon
     }
 }
 
+class PMTommy : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 4; Weapon.SelectionOrder 300; Tag "Tommy gun";
+        Weapon.AmmoType1 "PMRounds"; Weapon.AmmoUse1 1; Weapon.AmmoGive1 40;
+        Weapon.AmmoType2 "PMRounds"; Weapon.AmmoUse2 1;
+        Inventory.PickupMessage "Tommy gun! Seria na LPM, szeroki wachlarz na PPM (klawisz 4)";
+    }
+    States
+    {
+    Ready: PTOM A 1 A_WeaponReady; Loop;
+    Select: PTOM A 1 A_Raise(12); Loop;
+    Deselect: PTOM A 1 A_Lower(12); Loop;
+    Fire:
+        PTOM B 2 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(3.5, 2.0, -1, 13, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM); A_GunFlash(); }
+        PTOM C 2; PTOM A 1 A_ReFire; Goto Ready;
+    AltFire:
+        PTOM D 3 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(16, 3, 7, 11, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM); }
+        PTOM C 10; PTOM A 8; Goto Ready;
+    Flash: TNT1 A 2; Stop;
+    Spawn: PTOP A -1; Stop;
+    }
+}
+
 // ---------- pociski i efekty ----------
 class PMThrownFork : Actor
 {
@@ -475,6 +500,38 @@ class PMGravedigger : PMCultist
     XDeath: Goto Death;
     }
 }
+class PMCleaver : Actor
+{
+    Default { Projectile; Radius 8; Height 8; Speed 16; DamageFunction 22; SeeSound "pm/stab"; }
+    States { Spawn: CLVR AB 3; Loop; Death: CLVR A 6; Stop; }
+}
+// Rzeźnik: minibos chłodni.
+class PMButcher : PMCultist
+{
+    Default { Health 800; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 88; +BOSS; Tag "Rzeźnik"; Obituary "%o trafił na hak."; }
+    States
+    {
+    Spawn: RZEZ AB 10 A_Look; Loop;
+    See: RZEZ AABBCCDD 3 A_Chase; Loop;
+    Melee: RZEZ E 12 A_FaceTarget; RZEZ F 8 A_CustomMeleeAttack(random(5, 8) * 5, "pm/stab"); RZEZ E 8; Goto See;
+    Missile:
+        RZEZ E 16 A_FaceTarget;
+        RZEZ F 8 { A_FaceTarget(); A_SpawnProjectile("PMCleaver", 56, 0, 0); }
+        RZEZ E 14;
+        Goto See;
+    Pain: RZEZ G 3; RZEZ G 3 A_Pain; Goto See;
+    Death: RZEZ H 12 A_Scream; RZEZ I 12 A_NoBlocking; RZEZ J -1; Stop;
+    XDeath: RZEZ K 6 A_StartSound("pm/gib"); RZEZ L 6 A_NoBlocking; RZEZ M -1; Stop;
+    }
+}
+// Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
+class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
+class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
+class PMLedger : PMUsable { States { Spawn: BOOK A -1 Bright; Stop; } }
+class PMPlate1 : PMUsable { States { Spawn: PLT1 A -1 Bright; Stop; } }
+class PMPlate2 : PMUsable { States { Spawn: PLT2 A -1 Bright; Stop; } }
+class PMPlate3 : PMUsable { States { Spawn: PLT3 A -1 Bright; Stop; } }
+
 // Ręka z grobu.
 class PMGraveHand : Actor
 {
@@ -578,10 +635,102 @@ class PMHandler : EventHandler
     Array<Actor> arena;
     int arenaTag;
     bool calledB;
+    bool bossMusic, inBoss;
+    int nextAmb;
+    int platePos;
+    String noteTitle, noteBody;      // własna strona tekstu (notatki, księga)
+
+    void ShowText(String t, String b)
+    {
+        if (page > 0) return;
+        noteTitle = t; noteBody = b; page = 1; pages = 1; Freeze(true);
+    }
+    void EndBoss()
+    {
+        if (inBoss) { inBoss = false; S_ChangeMusic(level.music); }
+    }
+    void NoteText(int id)
+    {
+        String m = level.mapname;
+        if (m ~== "MAP01")
+        {
+            if (id == 1) ShowText("Kartka w przedziale", "Do wszystkich pasażerów: nie wysiadać na stacji bez nazwy. Konduktor nie ponosi odpowiedzialności za tych, którzy wysiądą.");
+            else if (id == 2) ShowText("Rachunek kuchenny", "Kolacja na zero zero, sto dwanaście osób. Nikt z obsługi nie pamięta, kto ją zamówił. Zapłacono z góry, w monetach, których nie ma w żadnym katalogu.");
+            else ShowText("Pocztówka", "Droga Heleno, pociąg stoi już trzecią godzinę i nikt nie pyta dlaczego. Wszyscy patrzą w okna. Jeśli to czytasz, nie czekaj na mnie. Karol.");
+        }
+        else if (m ~== "MAP02")
+        {
+            if (id == 1) ShowText("Rozkład jazdy", "Wszystkie pociągi przyjeżdżają. Żaden nie odjeżdża. Ostatnia pozycja jest przekreślona czerwonym ołówkiem: Zawiadowca prosił, by więcej nie pytać.");
+            else ShowText("Dziennik lampiarza", "Lampy gasną same, jedna po drugiej, od strony cmentarza. Dziś zgasła ta nad moją głową. Zostawiam latarnię w szafie i idę do domu, o ile jeszcze jest dokąd.");
+        }
+        else if (m ~== "MAP04")
+        {
+            if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
+            else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
+        }
+        else if (m ~== "MAP05")
+        {
+            if (id == 1) ShowText("Wizytówka", "Holloway i Syn. Pogrzeby w każdej godzinie. Gwarancja, że nikt nie wróci nieproszony. Gwarancja nie obejmuje własnych klientów.");
+            else if (id == 2) ShowText("Zlecenie", "Trzy ciała, trzy trumny, jedna księga. Kolejność ma znaczenie: chłodnia otworzy się tylko dla tego, kto pamięta, w jakiej kolejności je żegnano.");
+            else ShowText("Notatka z piwnicy", "Rzeźnik schodzi tu po godzinach. Mówi, że ćwiczy swoje rzemiosło na tym, czego nikt nie szuka. Nie pytam, skąd bierze hak.");
+        }
+    }
+    void PlatePressed(int idx)
+    {
+        static const int rank[] = { 3, 1, 2 };
+        static const String names[] = { "Anna Brzoza", "Marta Wilk", "Jan Kowal" };
+        int r = rank[idx - 1];
+        if (r == platePos + 1)
+        {
+            platePos++;
+            Console.MidPrint(newsmallfont, String.Format("%s (%d / 3)", names[idx - 1], platePos));
+            if (platePos >= 3) { level.ExecuteSpecial(11, null, null, false, 40, 16); Console.MidPrint(newsmallfont, "Chłodnia otwarta."); }
+        }
+        else if (r > platePos + 1 || platePos == 0)
+        {
+            platePos = 0;
+            Console.MidPrint(newsmallfont, String.Format("%s. Zły porządek! Trumny się budzą.", names[idx - 1]));
+            FireWave(30, players[consoleplayer].mo);
+        }
+    }
+    void TryUse(int pn)
+    {
+        let pl = players[pn].mo; if (!pl) return;
+        let it = BlockThingsIterator.Create(pl, 112);
+        while (it.Next())
+        {
+            let u = PMUsable(it.thing);
+            if (!u || abs(deltaangle(pl.angle, pl.AngleTo(u))) > 70) continue;
+            if (u is "PMLedger")
+                ShowText("Księga pogrzebów", "Anna Brzoza, zmarła 9 maja 1927. Marta Wilk, zmarła 14 marca 1919. Jan Kowal, zmarł 2 listopada 1924. Chłodnia pamięta kolejność, w jakiej ich żegnano: od najstarszego pogrzebu do najnowszego. Tabliczki stoją przy trumnach w kaplicy, prosektorium i warsztacie.");
+            else if (u is "PMPlate1") PlatePressed(1);
+            else if (u is "PMPlate2") PlatePressed(2);
+            else if (u is "PMPlate3") PlatePressed(3);
+            else NoteText(u.args[0]);
+            return;
+        }
+    }
+    void Ambient()
+    {
+        if (level.time < nextAmb) return;
+        nextAmb = level.time + random(35 * 9, 35 * 26);
+        String m = level.mapname;
+        static const String train[] = { "pm/amb_creak", "pm/amb_knock", "pm/amb_whisper", "pm/amb_groan", "pm/amb_chains" };
+        static const String station[] = { "pm/amb_wind", "pm/amb_creak", "pm/amb_bell", "pm/amb_knock", "pm/amb_drip" };
+        static const String grave[] = { "pm/amb_wind", "pm/amb_crow", "pm/amb_bell", "pm/amb_whisper", "pm/amb_groan" };
+        static const String house[] = { "pm/amb_creak", "pm/amb_whisper", "pm/amb_drip", "pm/amb_knock", "pm/amb_chains", "pm/amb_groan" };
+        String snd;
+        if (m ~== "MAP01") snd = train[random(0, 4)];
+        else if (m ~== "MAP02") snd = station[random(0, 4)];
+        else if (m ~== "MAP04") snd = grave[random(0, 4)];
+        else snd = house[random(0, 5)];
+        let pl = players[consoleplayer].mo;
+        if (pl) pl.A_StartSound(snd, CHAN_AUTO, CHANF_OVERLAP, 0.55, ATTN_NONE);
+    }
 
     void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
     {
-        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger" };
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher" };
         Array<Actor> spots;
         let it = ThinkerIterator.Create("PMSpot");
         Actor s;
@@ -596,10 +745,13 @@ class PMHandler : EventHandler
             Actor.Spawn("TeleportFog", m.pos);
             if (who) { m.target = who; m.angle = m.AngleTo(who); m.SetState(m.SeeState); }
             if (closeTag > 0) arena.Push(m);
+            if (m is "PMConductor" || m is "PMGravedigger" || m is "PMButcher") bossMusic = true;
             spawned++;
             s.Destroy();
         }
         Console.Printf("FALA %d: %d z %d", id, spawned, spots.Size());
+        if (bossMusic && !inBoss) { inBoss = true; S_ChangeMusic("music/mus_boss.ogg"); }
+        bossMusic = false;
         if (closeTag > 0) { arenaTag = closeTag; level.ExecuteSpecial(10, null, null, false, closeTag, 32); }
         if (openTag > 0) level.ExecuteSpecial(11, null, null, false, openTag, 16);
     }
@@ -623,7 +775,9 @@ class PMHandler : EventHandler
     {
         if (e.IsSaveGame || e.IsReopen) return;
         bells = 0; showSum = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
+        bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
+        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05") { page = 1; pages = 1; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
 
@@ -673,9 +827,9 @@ class PMHandler : EventHandler
                 return;
             }
             if (page < pages) page++;
-            else if (!(level.mapname ~== "MAP03"))
+            else if (!(level.mapname ~== "MAP03") || noteBody != "")
             {
-                page = 0;
+                page = 0; noteTitle = ""; noteBody = "";
                 Freeze(false);
                 for (int i = 0; i < MAXPLAYERS; i++)
                     if (playeringame[i] && players[i].mo) players[i].mo.bInvulnerable = false;
@@ -758,6 +912,13 @@ class PMHandler : EventHandler
             for (int i = 0; i < MAXPLAYERS; i++)
                 if (playeringame[i] && players[i].mo) players[i].mo.bInvulnerable = true;
         }
+        Ambient();
+        for (int i = 0; i < MAXPLAYERS; i++)
+            if (playeringame[i] && players[i].mo && players[i].health > 0 && page <= 0)
+            {
+                let pi = players[i];
+                if ((pi.cmd.buttons & BT_USE) && !(pi.oldbuttons & BT_USE)) TryUse(i);
+            }
         // w połowie życia grabarz woła pomoc
         if (arenaTag && level.time % 10 == 0)
             for (int i = 0; i < arena.Size(); i++)
@@ -783,6 +944,12 @@ class PMHandler : EventHandler
     {
         if (e.Thing is "PMBell") { RingBell(e.Thing); return; }
         if (!e.Thing || !e.Thing.bIsMonster) return;
+        if (e.Thing is "PMButcher")
+        {
+            level.ExecuteSpecial(11, null, null, false, 30, 16);
+            Console.MidPrint(newsmallfont, "Rzeźnik leży. Droga wolna.");
+        }
+        if (e.Thing is "PMButcher" || e.Thing is "PMGravedigger" || e.Thing is "PMConductor") EndBoss();
         if (e.Thing is "PMConductor")
         {
             level.ExecuteSpecial(11, null, null, false, 30, 16);
@@ -843,9 +1010,12 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Pieczęć grabarza"; body = "W krypcie leży pierwsza z trzech pieczęci zamykających tory. Drugą ma właściciel domu pogrzebowego, trzecia zatonęła na mokradłach."; }
-            else { title = "Koniec prototypu"; body = "Ciąg dalszy: Dom pogrzebowy. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
+            if (page == 1) { title = "Druga pieczęć"; body = "Dwie z trzech pieczęci zamykających tory są już w waszych rękach. Trzecia zatonęła na mokradłach, razem z latarnią zwrotniczego i nadzieją na to, że ktoś tu jeszcze zawiadamia pociągi."; }
+            else { title = "Koniec prototypu"; body = "Ciąg dalszy: Mokradła i Zawiadowca. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
         }
+        else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
+        else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
+        else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Pieczęć grabarza ma wasze imię wyryte w metalu. Drugą trzyma właściciel zakładu pogrzebowego, który podobno nigdy nie pochował nikogo, kto nie chciał zostać. W oknach pali się światło."; }
         else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
         else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Pociąg stoi w miasteczku, którego nie ma na żadnej mapie. Pozostali pasażerowie idą w procesji z pochodniami w stronę katedry. Niektórzy wrócili. Inni."; }
         else if (page == 3) { img = "graphics/intro3.png"; title = "Popielna Msza"; body = "Kult Szarego Pasterza zamknął tory pieczęciami. Dopóki żyją ci, którzy ich strzegą, żaden pociąg stąd nie odjedzie. Przejdź przez wagony i dostań się do nastawni na stacji."; }
@@ -857,6 +1027,7 @@ class PMHandler : EventHandler
             else if (pl is "PMPriest") { img = "graphics/card3.png"; body = "KSIĄDZ HERETYK. Żelazny krzyż i święty ogień. Zdolność: Krąg ognia, który leczy za zabitych."; }
             else { img = "graphics/card4.png"; body = "SZALONY PUSTELNIK. Widły i samopał. Zdolność: Obłęd (podwójne obrażenia)."; }
         }
+        if (noteBody != "") { img = "graphics/intro3.png"; title = noteTitle; body = noteBody; }
         let tex = TexMan.CheckForTexture(img);
         if (tex.IsValid())
             Screen.DrawTexture(tex, false, 160, 24, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400,
@@ -865,7 +1036,7 @@ class PMHandler : EventHandler
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
         BrokenLines lines = newsmallfont.BreakLines(body, 440);
         for (int i = 0; i < lines.Count(); i++) Text(newsmallfont, Font.CR_WHITE, 248 + i * 15, lines.StringAt(i));
-        if (page == pages && level.mapname ~== "MAP01")
+        if (page == pages && level.mapname ~== "MAP01" && noteBody == "")
             Text(newsmallfont, Font.CR_GOLD, 340, "F: magia    G: zdolność    PPM: atak alternatywny    Drzwi: podejdź do nich");
         if (!(level.mapname ~== "MAP03" && page == pages))
             Text(newsmallfont, Font.CR_DARKGRAY, 376, "Dowolny przycisk: dalej");
