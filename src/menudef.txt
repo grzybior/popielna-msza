@@ -8,6 +8,7 @@ ListMenu "MainMenu"
     TextItem "Wczytaj grę", "w", "LoadGameMenu"
     TextItem "Zapisz grę", "z", "SaveGameMenu"
     TextItem "Opcje", "o", "OptionsMenu"
+    TextItem "Wybór poziomu (test)", "t", "LevelJumpMenu"
     TextItem "Wyjście", "q", "QuitMenu"
 }
 
@@ -28,4 +29,18 @@ ListMenu "SkillMenu"
     Font "NewSmallFont"
     Selector "M_SKULL1", -32, -5
     StaticTextCentered 160, 52, "Jak bardzo chcesz przeżyć?"
+}
+
+ListMenu "LevelJumpMenu"
+{
+    Position 90, 70
+    Linespacing 18
+    Font "NewSmallFont"
+    Selector "M_SKULL1", -32, -5
+    StaticTextCentered 160, 36, "Skok do poziomu (test)"
+    StaticTextCentered 160, 50, "Najpierw wybierz postać przez Nową grę"
+    TextItem "1. Wagony", "1", "map MAP01"
+    TextItem "2. Stacja (hub)", "2", "map MAP02"
+    TextItem "3. Cmentarz", "3", "map MAP04"
+    TextItem "Koniec prototypu", "k", "map MAP03"
 }
