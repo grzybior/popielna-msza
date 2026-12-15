@@ -137,11 +137,16 @@ class PMFury : PowerupGiver
 // ---------- dynamit ----------
 class PMStick : Actor
 {
+    action void PM_Blast()
+    {
+        let it = BlockThingsIterator.Create(self, 200);
+        while (it.Next()) { let c = PMCrack(it.thing); if (c && Distance3D(c) < 200) c.Die(self, self); }
+    }
     Default { Projectile; -NOGRAVITY; Gravity 0.7; Radius 6; Height 8; Speed 26; DamageFunction 10; }
     States
     {
     Spawn: PDYP A 1; Loop;
-    Death: TNT1 A 0 { bNoGravity = true; A_StartSound("pm/gib", CHAN_BODY); A_Explode(130, 170); }
+    Death: TNT1 A 0 { bNoGravity = true; A_StartSound("pm/gib", CHAN_BODY); A_Explode(130, 170); PM_Blast(); }
         HFIR A 8 Bright A_SetScale(4.0); HFIR A 8 Bright A_SetScale(6.0); Stop;
     }
 }
@@ -495,13 +500,8 @@ class PMGraveHand : Actor
 }
 class PMCrack : Actor
 {
-    Default { +SHOOTABLE; +NOBLOOD; +DONTTHRUST; +NOGRAVITY; +NOTAUTOAIMED; Health 50; Radius 24; Height 64; Tag "Pęknięta ściana"; }
-    // tylko wybuch rusza mur
-    override int DamageMobj(Actor inflictor, Actor source, int damage, Name mod, int flags = 0, double angle = 0)
-    {
-        if (!(flags & DMG_EXPLOSION)) return 0;
-        return Super.DamageMobj(inflictor, source, damage, mod, flags, angle);
-    }
+    Default { +SOLID; +NOGRAVITY; +NOBLOOD; Health 50; Radius 24; Height 64; Tag "Pęknięta ściana"; }
+    // nie jest ostrzeliwalny: rozbija go tylko wybuch dynamitu (PMStick)
     States { Spawn: TNT1 A -1; Stop; Death: TNT1 A 1 { A_NoBlocking(); level.ExecuteSpecial(11, null, null, false, args[0], 16); Console.MidPrint(newsmallfont, "Mur runął!"); } Stop; }
 }
 
