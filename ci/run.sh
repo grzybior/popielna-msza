@@ -16,6 +16,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         wagony) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;
+        grabarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;
     esac
     HOME="$PWD/home_$n" timeout 150 xvfb-run -a -s "-screen 0 1280x720x24" "$APP" \
         -iwad "$WAD" -file "$ROOT/out/popielna_msza.pk3" -nosound -nomusic \
