@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install pillow numpy scipy
       - run: sh release.sh "$(cat VERSION)"
       - run: cd updater && zip -r ../out/Popielna_Msza_instalator.zip .
