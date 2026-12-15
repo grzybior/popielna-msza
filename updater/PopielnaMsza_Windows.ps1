@@ -1,4 +1,5 @@
 # Popielna Msza - aktualizacja i start (Windows)
+param([Parameter(ValueFromRemainingArguments=$true)]$Extra)
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $dir
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -40,5 +41,5 @@ try {
 } catch { Write-Host "Brak polaczenia z serwerem - uruchamiam zainstalowana wersje." }
 Remove-Item version.tmp, "$pk3.new" -ErrorAction SilentlyContinue
 if ((Test-Path uzdoom.exe) -and (Test-Path freedoom2.wad) -and (Test-Path $pk3)) {
-    Start-Process .\uzdoom.exe -ArgumentList '-iwad freedoom2.wad -file popielna_msza.pk3'
+    Start-Process .\uzdoom.exe -ArgumentList (@('-iwad','freedoom2.wad','-file','popielna_msza.pk3') + $Extra)
 } else { Write-Host "Brakuje uzdoom.exe, freedoom2.wad lub pliku gry."; Read-Host "Enter" }

@@ -7,3 +7,10 @@ ROG ALLY / BAZZITE (tryb pulpitu)
 
 WINDOWS
  Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
+
+SKOK DO POZIOMU (testy)
+ Uruchom launcher z dopiskiem +map NAZWA, np.:  ./PopielnaMsza.sh +map MAP04
+ Albo w grze otworz konsole (klawisz ~) i wpisz:  map MAP04
+ MAP01 wagony, MAP02 stacja, MAP04 cmentarz, MAP03 koniec prototypu
+ Wybor postaci: wczesniej zagraj Nowa gre, albo dodaj +set playerclass Pustelnik
+ (Weteran, Wiedzma, Ksiadz, Pustelnik). Przyklad:  ./PopielnaMsza.sh +set playerclass Pustelnik +map MAP04

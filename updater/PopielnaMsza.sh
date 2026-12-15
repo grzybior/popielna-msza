@@ -40,4 +40,4 @@ update() {
 update
 
 [ -f "$PK3" ] || { echo "Brak gry: sprawdz internet i adres w serwer.txt"; exit 1; }
-exec flatpak run org.zdoom.UZDoom -iwad "$DST/freedoom2.wad" -file "$PK3"
+exec flatpak run org.zdoom.UZDoom -iwad "$DST/freedoom2.wad" -file "$PK3" "$@"
