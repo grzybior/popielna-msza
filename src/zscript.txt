@@ -700,7 +700,7 @@ class PMHandler : EventHandler
         while (it.Next())
         {
             let u = PMUsable(it.thing);
-            if (!u || abs(deltaangle(pl.angle, pl.AngleTo(u))) > 70) continue;
+            if (!u || abs(Actor.deltaangle(pl.angle, pl.AngleTo(u))) > 70) continue;
             if (u is "PMLedger")
                 ShowText("Księga pogrzebów", "Anna Brzoza, zmarła 9 maja 1927. Marta Wilk, zmarła 14 marca 1919. Jan Kowal, zmarł 2 listopada 1924. Chłodnia pamięta kolejność, w jakiej ich żegnano: od najstarszego pogrzebu do najnowszego. Tabliczki stoją przy trumnach w kaplicy, prosektorium i warsztacie.");
             else if (u is "PMPlate1") PlatePressed(1);
