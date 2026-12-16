@@ -3,11 +3,26 @@ version "4.10"
 // ---------- postacie ----------
 class PMPlayer : PlayerPawn abstract
 {
+    override int GetMaxHealth(bool withupgrades) { return Super.GetMaxHealth(withupgrades) + 15 * CountInv("PMUpgHP"); }
     virtual int ManaMax() { return 80; }
     virtual int SpellCost() { return 4; }
     virtual void CastSpell()
     {
         for (int i = -1; i <= 1; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+    }
+}
+
+// Ulepszenia postaci: żyją w ekwipunku, więc przechodzą z poziomu na poziom.
+class PMUpgPoint : Inventory { Default { Inventory.MaxAmount 99; +INVENTORY.UNDROPPABLE; } }
+class PMUpgHP : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
+class PMUpgMana : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
+class PMUpgFocus : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
+class PMUpgDmg : Inventory
+{
+    Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; }
+    override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+    {
+        if (!passive && damage > 0) newdamage = damage + damage * Amount / 10;
     }
 }
 
@@ -684,6 +699,9 @@ class PMHandler : EventHandler
     int charmEnd;
     int lockMsg;
     int bells;
+    bool upgMode;
+    int upgSel;
+    int upgGot;
     bool showSum;       // ekran końca poziomu
     bool leaving;
     int summaryAt;
@@ -836,7 +854,7 @@ class PMHandler : EventHandler
     override void WorldLoaded(WorldEvent e)
     {
         if (e.IsSaveGame || e.IsReopen) return;
-        bells = 0; showSum = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
+        bells = 0; showSum = false; upgMode = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
         if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06") { page = 1; pages = 1; }
@@ -860,7 +878,7 @@ class PMHandler : EventHandler
         if (pl)
         {
             let m = pl.FindInventory("PMMana");
-            if (m) m.MaxAmount = pl.ManaMax();
+            if (m) m.MaxAmount = pl.ManaMax() + 20 * pl.CountInv("PMUpgMana");
         }
         if (pl) Console.Printf("KLASA %s", pl.GetClassName());
         abilityReady[e.PlayerNumber] = 0;
@@ -872,6 +890,14 @@ class PMHandler : EventHandler
     {
         if (page <= 0 || e.Type != InputEvent.Type_KeyDown) return false;
         if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola
+        if (upgMode)
+        {
+            if (e.KeyScan >= 2 && e.KeyScan <= 5) EventHandler.SendNetworkEvent("pm_upg", e.KeyScan - 2);
+            else if (e.KeyScan == 200) EventHandler.SendNetworkEvent("pm_upgsel", -1);
+            else if (e.KeyScan == 208) EventHandler.SendNetworkEvent("pm_upgsel", 1);
+            else if (e.KeyScan == 28 || e.KeyScan == 57 || e.KeyScan >= 0x108) EventHandler.SendNetworkEvent("pm_upg", -1);
+            return true;
+        }
         EventHandler.SendNetworkEvent("pm_next");
         return true;
     }
@@ -883,9 +909,13 @@ class PMHandler : EventHandler
             if (page <= 0) return;
             if (showSum)
             {
-                if (gametic - sumTic < 35) return;
-                leaving = true; showSum = false; page = 0; Freeze(false);
-                level.ExecuteSpecial(243, players[e.Player].mo, null, false);
+                if (gametic - sumTic < 35 || upgMode) return;
+                let up = players[e.Player].mo;
+                upgGot = 1;
+                if (level.total_monsters > 0 && level.killed_monsters * 5 >= level.total_monsters * 4) upgGot++;
+                if (level.total_secrets > 0 && level.found_secrets >= level.total_secrets) upgGot++;
+                if (up) up.GiveInventory("PMUpgPoint", upgGot);
+                upgMode = true; upgSel = 0; sumTic = gametic;
                 return;
             }
             if (page < pages) page++;
@@ -895,6 +925,36 @@ class PMHandler : EventHandler
                 Freeze(false);
                 for (int i = 0; i < MAXPLAYERS; i++)
                     if (playeringame[i] && players[i].mo) players[i].mo.bInvulnerable = false;
+            }
+            return;
+        }
+        if (e.Name == "pm_dbg_upg")
+        {
+            if (page <= 0) { showSum = true; sumTic = gametic - 40; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
+            return;
+        }
+        if (e.Name == "pm_upgsel") { if (upgMode) upgSel = (upgSel + e.Args[0] + 4) % 4; return; }
+        if (e.Name == "pm_upg")
+        {
+            let up = PMPlayer(players[e.Player].mo);
+            if (!upgMode || !up || gametic - sumTic < 8) return;
+            int i = e.Args[0] < 0 ? upgSel : e.Args[0];
+            upgSel = i;
+            static const String cls[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus" };
+            if (up.CountInv(cls[i]) >= 5) return;
+            up.GiveInventory(cls[i], 1);
+            up.TakeInventory("PMUpgPoint", 1);
+            if (i == 0) up.GiveBody(15, up.GetMaxHealth(true));
+            if (i == 1)
+            {
+                let mn = up.FindInventory("PMMana");
+                if (mn) { mn.MaxAmount = up.ManaMax() + 20 * up.CountInv("PMUpgMana"); up.GiveInventory("PMMana", 20); }
+            }
+            up.A_StartSound("pm/cast", CHAN_BODY);
+            if (up.CountInv("PMUpgPoint") <= 0 || (up.CountInv("PMUpgHP") >= 5 && up.CountInv("PMUpgMana") >= 5 && up.CountInv("PMUpgDmg") >= 5 && up.CountInv("PMUpgFocus") >= 5))
+            {
+                leaving = true; showSum = false; upgMode = false; page = 0; Freeze(false);
+                level.ExecuteSpecial(243, up, null, false);
             }
             return;
         }
@@ -916,7 +976,7 @@ class PMHandler : EventHandler
         {
             if (level.time < abilityReady[p]) return;
             if (!UseAbility(pl)) return;
-            abilityReady[p] = level.time + 35 * 30;
+            abilityReady[p] = level.time + 35 * (30 - 4 * pl.CountInv("PMUpgFocus"));
         }
     }
 
@@ -1057,6 +1117,24 @@ class PMHandler : EventHandler
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
     }
 
+    ui void Upgrades()
+    {
+        let pl = players[consoleplayer].mo;
+        Screen.Dim(Color(0, 0, 0), 0.92, 0, 0, Screen.GetWidth(), Screen.GetHeight());
+        Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth("Ulepszenia") * 2) / 2, 60, "Ulepszenia",
+            DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
+        int pts = pl ? pl.CountInv("PMUpgPoint") : 0;
+        Text(newsmallfont, Font.CR_GOLD, 110, String.Format("Punkty do wydania: %d  (nagroda za poziom: +%d)", pts, upgGot));
+        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10%% obrażeń", "Skupienie: zdolność ładuje się o 4 s krócej" };
+        static const String cl[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus" };
+        for (int i = 0; i < 4; i++)
+        {
+            int lv = pl ? pl.CountInv(cl[i]) : 0;
+            String line = String.Format("%d. %s  [%d/5]", i + 1, nm[i], lv);
+            Text(newsmallfont, i == upgSel ? Font.CR_GOLD : Font.CR_WHITE, 160 + i * 26, (i == upgSel ? "> " : "  ") .. line);
+        }
+        Text(newsmallfont, Font.CR_DARKGRAY, 310, "1-4 lub strzałki i Enter / spacja: wybierz");
+    }
     ui void Summary()
     {
         Screen.Dim(Color(0, 0, 0), 0.92, 0, 0, Screen.GetWidth(), Screen.GetHeight());
@@ -1127,7 +1205,7 @@ class PMHandler : EventHandler
     {
         let p = players[consoleplayer];
         if (!p.mo) return;
-        if (page > 0) { if (showSum) Summary(); else Story(); return; }
+        if (page > 0) { if (showSum) { if (upgMode) Upgrades(); else Summary(); } else Story(); return; }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         if (level.mapname ~== "MAP04")
         {
