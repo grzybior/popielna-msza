@@ -126,6 +126,17 @@ W kazdym poziomie sa zasadzki: wrogowie pojawiaja sie w chwili, gdy wejdziesz
 w ich obszar. Zdrowie i amunicje znajdziesz w sekretach, a sekret to zwykle
 fragment sciany, ktory da sie otworzyc.
 
+6a. ROZWOJ POSTACI
+--------------------------------------------------------------
+Po kazdym ukonczonym poziomie dostajesz punkty ulepszen: 1 za poziom, +1 za
+zabicie co najmniej 80% wrogow, +1 za znalezienie wszystkich sekretow.
+Wydajesz je na ekranie "Ulepszenia" (klawisze 1-4, albo strzalki i Enter).
+Kazde ulepszenie mozna wziac maksymalnie 5 razy i zostaje z toba do konca gry:
+  1. Krzepa     +15 maks. zdrowia i leczenie
+  2. Moc        +20 maks. many
+  3. Sila ognia +10% obrazen
+  4. Skupienie  zdolnosc postaci laduje sie o 4 s krocej
+
 7. WSKAZOWKI
 --------------------------------------------------------------
 - Szukaj sekretow. Czesto daja furie (czasowe wzmocnienie), dynamit i apteczki.

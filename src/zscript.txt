@@ -1125,7 +1125,7 @@ class PMHandler : EventHandler
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
         int pts = pl ? pl.CountInv("PMUpgPoint") : 0;
         Text(newsmallfont, Font.CR_GOLD, 110, String.Format("Punkty do wydania: %d  (nagroda za poziom: +%d)", pts, upgGot));
-        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10%% obrażeń", "Skupienie: zdolność ładuje się o 4 s krócej" };
+        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10% obrażeń", "Skupienie: zdolność ładuje się o 4 s krócej" };
         static const String cl[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus" };
         for (int i = 0; i < 4; i++)
         {
