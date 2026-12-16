@@ -2,6 +2,7 @@
 
 > Stan prac: zrealizowane 66 z 71. Brakuje: intro4, intro5, intro6, intro7, bron_tommy
 
+
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
 
 - **Najpierw zrób 4 pliki testowe (nr 1-4)**, wrzuć do folderu `art` i napisz „wrzucone”.
@@ -12,6 +13,7 @@ Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nan
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a rusty three-pronged pitchfork held by weathered hands in patched fur sleeves, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 pulled back to strike, 3 fully thrust forward, 4 raised overhand ready to throw. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -19,6 +21,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 2. kultysta_chod.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a gaunt cultist in a dark red hooded robe, face hidden in shadow with two faint yellow eyes, holding an old bolt-action pistol. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -28,6 +31,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Varnished dark wood wall panelling of a 1920s train carriage with brass trim. Landscape 3:2. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -35,6 +39,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 4. tytul.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Title screen painting, aspect ratio 16:10: a black steam train stopped at a nameless station at night, a torch procession walking towards a huge gothic cathedral, a red moon. Keep the upper third calm and dark because a logo will be placed there. Full painted scene that fills the whole image.
@@ -48,6 +53,7 @@ Poniższe rób dopiero po sprawdzeniu paczki testowej.
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a heavy 1920s revolver held in one right hand, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 firing with muzzle flash, 3 recoil upward, 4 fanning the hammer with the left hand while firing. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -55,6 +61,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 6. bron_bagnet.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a Great War trench knife bayonet in a gloved right hand with a torn olive coat sleeve, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 wind-up, 3 stab forward, 4 wide slash to the left. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -64,6 +71,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a sawed-off double-barrel shotgun held with both hands in torn olive coat sleeves, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 firing one barrel with flash, 3 firing both barrels with a huge flash, 4 broken open for reloading. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -71,6 +79,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 8. bron_sierp.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a black iron sickle held in a thin pale witch's hand with long nails and a dark purple sleeve, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 wind-up to the right, 3 mid swing across the screen, 4 end of swing on the left. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -80,6 +89,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a heavy wrought-iron cross used as a club, held by a priest's hand with a torn black cassock sleeve, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 raised high, 3 smashing down, 4 recovering. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -87,6 +97,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 10. bron_samopal.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a homemade blunderbuss built from iron pipe and wood, muzzle stuffed with nails, held with both hands in patched fur sleeves, entering from the bottom right and pointing forward into the screen. No body or face, only hands and forearms. The whole weapon, including its tip and head, must be fully visible inside its own cell in every column, never cut off by the edge. Columns from left to right: 1 idle, 2 firing with a big flash, 3 heavy upward recoil, 4 ramming new nails into the muzzle. Identical hands, object and lighting in every column. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -96,6 +107,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 3 equal columns and 1 equal row, aspect ratio 16:9. First-person view of an empty left hand casting a spell, entering from the bottom left, as seen through the player's eyes. Columns from left to right: 1 fingers curled, 2 fingers spread with a pale green glow, 3 spread hand bursting with needles of green light. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -103,6 +115,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 12. kultysta_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a gaunt cultist in a dark red hooded robe, face hidden in shadow with two faint yellow eyes, holding an old bolt-action pistol. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 aiming the pistol, 2 firing the pistol with muzzle flash, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -112,6 +125,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a gaunt cultist in a dark red hooded robe, face hidden in shadow with two faint yellow eyes, holding an old bolt-action pistol. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 knees buckling, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -119,6 +133,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 14. kultysta_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a gaunt cultist in a dark red hooded robe, face hidden in shadow with two faint yellow eyes, holding an old bolt-action pistol. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 torso bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -128,6 +143,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a possessed 1920s train passenger, torn brown suit, bowler hat, grey skin, red eyes, carrying a leather suitcase. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -135,6 +151,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 16. pasazer_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a possessed 1920s train passenger, torn brown suit, bowler hat, grey skin, red eyes, carrying a leather suitcase. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 raising the suitcase to strike, 2 slamming the suitcase forward, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -144,6 +161,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a possessed 1920s train passenger, torn brown suit, bowler hat, grey skin, red eyes, carrying a leather suitcase. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 knees buckling, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -151,6 +169,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 18. pasazer_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a possessed 1920s train passenger, torn brown suit, bowler hat, grey skin, red eyes, carrying a leather suitcase. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 torso bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -160,6 +179,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a tall possessed train conductor, long navy coat with brass buttons, peaked cap, pale face, lantern on his belt, holding a heavy revolver. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -167,6 +187,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 20. konduktor_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a tall possessed train conductor, long navy coat with brass buttons, peaked cap, pale face, lantern on his belt, holding a heavy revolver. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 aiming the revolver, 2 firing the revolver with muzzle flash, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -176,6 +197,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a tall possessed train conductor, long navy coat with brass buttons, peaked cap, pale face, lantern on his belt, holding a heavy revolver. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 knees buckling, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -183,6 +205,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 22. konduktor_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a tall possessed train conductor, long navy coat with brass buttons, peaked cap, pale face, lantern on his belt, holding a heavy revolver. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 torso bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -192,6 +215,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Varnished dark wood wall panelling of a 1920s train carriage with one carriage window in the middle showing a foggy night forest. Tiles horizontally only. Landscape 3:2. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -199,6 +223,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 24. tex_drzwi.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. A single riveted steel train carriage door with a small window in the upper half and a brass handle at mid height. The door fills the whole image, it is one object and does not tile. Portrait 4:5. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -208,6 +233,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Worn oxblood leather upholstery with small buttons. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -215,6 +241,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 26. tex_podloga.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Stained wooden floorboards seen from directly above. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -224,6 +251,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Dirty cream painted metal carriage ceiling with rivets, seen from directly below. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -231,6 +259,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 28. tex_cegla.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sooty red brick wall of an old railway station. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -240,6 +269,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Wet dark cobblestones of a station platform seen from directly above. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -247,6 +277,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 30. intro1.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Story illustration, aspect ratio 16:9: inside an empty 1920s train carriage at night, a single swinging lamp, four travellers asleep in shadow. Full painted scene that fills the whole image.
@@ -256,6 +287,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Story illustration, aspect ratio 16:9: view through a train window of passengers walking in a torch procession into the fog. Full painted scene that fills the whole image.
 ```
@@ -263,6 +295,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 32. intro3.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Story illustration, aspect ratio 16:9: railway tracks sealed with heavy chains and red wax seals, a gothic cathedral beyond. Full painted scene that fills the whole image.
@@ -272,6 +305,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Four different playable heroes, full body, facing the viewer, same scale, feet on the same baseline. Columns from left to right: 1 a Great War veteran in a torn olive trench coat and helmet holding a bayonet; 2 a young witch with dark hair, purple dress and bone charm holding a sickle; 3 a heretic priest with a scarred face and burnt black cassock holding an iron cross; 4 a wild hermit with a long grey beard, patched furs, a dead crow on his shoulder, holding a pitchfork. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -279,6 +313,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 34. przedmioty.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate pickup items, each centred in its cell. Columns from left to right: 1 a first aid tin with a red cross; 2 an open box of revolver cartridges; 3 an ornate iron key; 4 a glowing pale green magic needle flying towards the viewer; 5 a small ball of holy fire. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -288,6 +323,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Dark graveyard soil with dead grass and small stones, seen from directly above. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -296,6 +332,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Weathered grey gravestone surface with moss, cracks and a carved cross. Square 1:1. Flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -303,6 +340,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 37. dzwon.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 2 equal columns and 1 row, aspect ratio 16:9. A large bronze church bell hanging in a simple wooden frame standing on the ground, front view. Column 1 intact, column 2 broken and fallen with the frame still standing. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -318,6 +356,7 @@ Najpierw zrób plik `_chod`, a potem dołączaj go jako wzór do pozostałych pl
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a hanged man come back to life, long thin limbs, broken tilted neck, a frayed noose with a trailing rope, pale bluish skin, ragged grey nightshirt, bare feet. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -325,6 +364,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 39. wisielec_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a hanged man come back to life, long thin limbs, broken tilted neck, a frayed noose with a trailing rope, pale bluish skin, ragged grey nightshirt, bare feet. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 swinging the rope like a whip, 2 lashing the rope forward, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -334,6 +374,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a hanged man come back to life, long thin limbs, broken tilted neck, a frayed noose with a trailing rope, pale bluish skin, ragged grey nightshirt, bare feet. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -341,6 +382,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 41. wisielec_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a hanged man come back to life, long thin limbs, broken tilted neck, a frayed noose with a trailing rope, pale bluish skin, ragged grey nightshirt, bare feet. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -350,6 +392,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a skinless hound, exposed red muscle and pale sinew, long jaws full of teeth, a broken iron chain on its neck. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a running cycle of a four-legged animal and the legs must be clearly different in every column: column 1 front legs reaching far forward and hind legs far back; column 2 legs gathering under the body; column 3 all legs bunched together under the arched back; column 4 hind legs pushing off. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -357,6 +400,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 43. pies_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a skinless hound, exposed red muscle and pale sinew, long jaws full of teeth, a broken iron chain on its neck. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 crouching before a leap, 2 leaping at the viewer with open jaws, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -366,6 +410,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a skinless hound, exposed red muscle and pale sinew, long jaws full of teeth, a broken iron chain on its neck. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -373,6 +418,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 45. pies_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a skinless hound, exposed red muscle and pale sinew, long jaws full of teeth, a broken iron chain on its neck. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -382,6 +428,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a bloated drowned man from the swamp, green-grey skin, weeds and mud hanging from him, torn railway worker overalls, holding a rusty boat hook. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -389,6 +436,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 47. topielec_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a bloated drowned man from the swamp, green-grey skin, weeds and mud hanging from him, torn railway worker overalls, holding a rusty boat hook. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 raising the boat hook, 2 thrusting the boat hook forward, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -398,6 +446,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a bloated drowned man from the swamp, green-grey skin, weeds and mud hanging from him, torn railway worker overalls, holding a rusty boat hook. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -405,6 +454,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 49. topielec_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a bloated drowned man from the swamp, green-grey skin, weeds and mud hanging from him, torn railway worker overalls, holding a rusty boat hook. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -414,6 +464,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: a huge fat butcher, blood-stained leather apron, sackcloth hood with one eye hole, a heavy cleaver in one hand and a chain with a meat hook in the other. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -421,6 +472,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 51. rzeznik_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: a huge fat butcher, blood-stained leather apron, sackcloth hood with one eye hole, a heavy cleaver in one hand and a chain with a meat hook in the other. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 swinging the cleaver, 2 throwing the meat hook towards the viewer, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -430,6 +482,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: a huge fat butcher, blood-stained leather apron, sackcloth hood with one eye hole, a heavy cleaver in one hand and a chain with a meat hook in the other. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -437,6 +490,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 53. rzeznik_strzepy.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: a huge fat butcher, blood-stained leather apron, sackcloth hood with one eye hole, a heavy cleaver in one hand and a chain with a meat hook in the other. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -446,6 +500,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: the Stationmaster, a boss enemy: a towering corpse-pale man in a long black 1920s railway greatcoat with brass buttons and gold braid, a tall red peaked cap, a brass whistle on a chain, a signal lantern glowing red in his left hand and a long rifle in his right hand, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -453,6 +508,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 55. zawiadowca_atak.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: the Stationmaster, a boss enemy: a towering corpse-pale man in a long black 1920s railway greatcoat with brass buttons and gold braid, a tall red peaked cap, a brass whistle on a chain, a signal lantern glowing red in his left hand and a long rifle in his right hand, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 aiming the rifle, 2 firing the rifle with a large muzzle flash, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -462,6 +518,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 3 equal columns and 1 equal row, aspect ratio 16:9. Character: the Stationmaster, a boss enemy: a towering corpse-pale man in a long black 1920s railway greatcoat with brass buttons and gold braid, a tall red peaked cap, a brass whistle on a chain, a signal lantern glowing red in his left hand and a long rifle in his right hand, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, summoning his helpers. Columns from left to right: 1 lifting the whistle to his mouth, 2 blowing the whistle hard, 3 raising the red lantern high with a burst of red light. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -469,6 +526,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 57. zawiadowca_smierc.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: the Stationmaster, a boss enemy: a towering corpse-pale man in a long black 1920s railway greatcoat with brass buttons and gold braid, a tall red peaked cap, a brass whistle on a chain, a signal lantern glowing red in his left hand and a long rifle in his right hand, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -478,6 +536,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate graveyard objects standing on the ground, front view, bottoms on the same baseline. Columns from left to right: 1 a leafless twisted dead tree, 2 a tall weathered stone cross, 3 a weeping stone angel statue, 4 an iron lantern on a post with a sickly yellow flame, 5 a cluster of melted funeral candles on a skull. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -485,6 +544,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 59. tex_krata.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. A heavy rusty wrought iron crypt gate with vertical bars, spikes and a skull emblem in the middle, closed, very dark behind the bars. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -494,6 +554,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Ancient crypt wall of dark stone blocks with carved niches holding skulls and bones. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
@@ -501,6 +562,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 61. tex_pekniecie.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. An old mossy dark brick wall with a large obvious crack spreading from the middle, loose bricks. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -510,6 +572,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a weathered right hand holding a bundle of three dynamite sticks with a fuse, entering from the bottom right. The whole object and hand must be fully visible inside its own cell. Columns from left to right: 1 holding it, 2 fuse lit with sparks, 3 arm pulled back to throw, 4 hand open just after the throw. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -517,6 +580,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 63. grabarz_chod.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: the Gravedigger, a boss enemy: a huge hunched grey-skinned man in a mud-caked black coat and broken top hat, glowing orange eyes, holding a long rusty shovel with both hands, a lantern hanging from his belt, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -526,6 +590,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: the Gravedigger, a boss enemy: a huge hunched grey-skinned man in a mud-caked black coat and broken top hat, glowing orange eyes, holding a long rusty shovel with both hands, a lantern hanging from his belt, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 swinging the shovel overhead, 2 slamming the shovel down and flinging a clod of earth, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -533,6 +598,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 65. grabarz_smierc.png
 
 **Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: the Gravedigger, a boss enemy: a huge hunched grey-skinned man in a mud-caked black coat and broken top hat, glowing orange eyes, holding a long rusty shovel with both hands, a lantern hanging from his belt, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
@@ -542,6 +608,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 **Status: ZREALIZOWANE**
 
+
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: the Gravedigger, a boss enemy: a huge hunched grey-skinned man in a mud-caked black coat and broken top hat, glowing orange eyes, holding a long rusty shovel with both hands, a lantern hanging from his belt, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
@@ -549,6 +616,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 ## 67. intro4.jpg
 
 **Status: BRAK**
+
 
 ```text
 Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: an empty railway station platform at night in 1928, a station clock whose hands move backwards, a single flickering gas lamp, fog rolling over the rails, a locked signal box in the distance.
@@ -558,6 +626,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 **Status: BRAK**
 
+
 ```text
 Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: a misty graveyard next to railway tracks at night, three small stone chapels with tiny red lights in their windows, leaning gravestones, a dead tree, church bells swaying though there is no wind.
 ```
@@ -565,6 +634,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 ## 69. intro6.jpg
 
 **Status: BRAK**
+
 
 ```text
 Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: the front of a Victorian undertaker's house at night, black hearse parked outside, one lit window with a silhouette of a coffin, wrought iron fence, dead flowers, cold blue moonlight.
@@ -574,6 +644,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 **Status: BRAK**
 
+
 ```text
 Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: a flooded railway swamp at night, rusty tracks vanishing into black water, drowned reeds, a lone railway signal tower with a glowing red lantern in the distance, pale mist, a few green-grey silhouettes standing waist-deep in the water, cold green moonlight.
 ```
@@ -581,6 +652,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 ## 70. bron_tommy.png
 
 **Status: BRAK**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. First-person view, as seen through the player's eyes, of a weathered right hand and left hand holding a 1920s Thompson submachine gun with a round drum magazine and a wooden foregrip, entering from the bottom right. The whole weapon and hands must be fully visible inside their own cell. Columns from left to right: 1 idle, 2 firing with a large muzzle flash, 3 recoil, with the barrel kicked up, smoke rising, 4 firing a second time with a different muzzle flash. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients.

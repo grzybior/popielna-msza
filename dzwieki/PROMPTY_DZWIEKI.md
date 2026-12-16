@@ -1,6 +1,7 @@
 # Dźwięki i muzyka: lista promptów
 
-> Stan prac: zrealizowane 0 z 29. Brakuje: strzal_rewolwer, strzal_obrzyn, strzal_samopal, strzal_tommy, strzal_wrog, wybuch_dynamit, cios_biala, magia_czar, dzwon_kaplicy, wrog_alarm, wrog_bol, wrog_smierc, rozczlonkowanie, gwizdek_zawiadowcy, amb_wiatr, amb_skrzypienie, amb_dzwon, amb_jek, amb_pukanie, amb_kapanie, amb_szepty, amb_lancuchy, amb_wrona, muzyka_pociag, muzyka_stacja, muzyka_cmentarz, muzyka_dom, muzyka_mokradla, muzyka_boss
+> Stan prac: zrealizowane 1 z 29. Brakuje: strzal_obrzyn, strzal_samopal, strzal_tommy, strzal_wrog, wybuch_dynamit, cios_biala, magia_czar, dzwon_kaplicy, wrog_alarm, wrog_bol, wrog_smierc, rozczlonkowanie, gwizdek_zawiadowcy, amb_wiatr, amb_skrzypienie, amb_dzwon, amb_jek, amb_pukanie, amb_kapanie, amb_szepty, amb_lancuchy, amb_wrona, muzyka_pociag, muzyka_stacja, muzyka_cmentarz, muzyka_dom, muzyka_mokradla, muzyka_boss
+
 
 Pliki wrzucaj do katalogu `dzwieki/` w repozytorium (obok `art/`). Nazwa pliku ma być dokładnie taka jak na liście, rozszerzenie dowolne: `.wav`, `.ogg`, `.mp3` albo `.flac`.
 Brakujący plik oznacza, że gra używa mojego zastępczego dźwięku, więc możesz wgrywać po kilka naraz.
@@ -33,7 +34,8 @@ Format poniżej to `nazwa pliku - pełny prompt`, zgodnie z Twoją prośbą: kop
 ## Część 1: efekty bojowe i wrogowie
 ### 1. strzal_rewolwer
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
+
 
 - **Co to jest:** Pojedynczy strzał z rewolweru gracza
 - **Długość:** 0,6-1 s
@@ -47,6 +49,7 @@ A single shot from a heavy 1920s six-shot revolver, sharp crack with a short met
 
 **Status: BRAK**
 
+
 - **Co to jest:** Strzał z obrzyna (shotgun), mocny
 - **Długość:** 1-1,5 s
 - **Format pliku:** `strzal_obrzyn.wav` (lub .ogg / .mp3)
@@ -58,6 +61,7 @@ A single blast from a sawn-off double-barrel shotgun, deep thunderous boom with 
 ### 3. strzal_samopal
 
 **Status: BRAK**
+
 
 - **Co to jest:** Strzał z samopału Pustelnika (prymitywna, głośna broń)
 - **Długość:** 0,8-1,2 s
@@ -71,6 +75,7 @@ A single shot from a crude homemade smoothbore gun, a dull wide boom with a wood
 
 **Status: BRAK**
 
+
 - **Co to jest:** Pojedynczy strzał tommy guna (będzie odtwarzany w serii)
 - **Długość:** 0,25-0,4 s
 - **Format pliku:** `strzal_tommy.wav` (lub .ogg / .mp3)
@@ -82,6 +87,7 @@ A single round from a Thompson submachine gun, a tight sharp crack with a short 
 ### 5. strzal_wrog
 
 **Status: BRAK**
+
 
 - **Co to jest:** Strzał z broni przeciwników (kultysta, konduktor, zawiadowca)
 - **Długość:** 0,5-0,8 s
@@ -95,6 +101,7 @@ A single rifle or pistol shot from a distance of a few metres, flatter and thinn
 
 **Status: BRAK**
 
+
 - **Co to jest:** Eksplozja dynamitu
 - **Długość:** 2-3 s
 - **Format pliku:** `wybuch_dynamit.wav` (lub .ogg / .mp3)
@@ -106,6 +113,7 @@ A stick of dynamite exploding, a heavy low boom with a crack at the start, falli
 ### 7. cios_biala
 
 **Status: BRAK**
+
 
 - **Co to jest:** Cios bronią białą (widły, bagnet, sierp, krzyż), także ataki wrogów w zwarciu
 - **Długość:** 0,3-0,5 s
@@ -119,6 +127,7 @@ A heavy melee hit, a fast whoosh followed by a wet fleshy impact with a slight m
 
 **Status: BRAK**
 
+
 - **Co to jest:** Rzucenie czaru lewą ręką (też dźwięk wyboru ulepszenia)
 - **Długość:** 0,5-1 s
 - **Format pliku:** `magia_czar.wav` (lub .ogg / .mp3)
@@ -130,6 +139,7 @@ A dark magic spell being cast, a quick rising whoosh with a whispery crackle and
 ### 9. dzwon_kaplicy
 
 **Status: BRAK**
+
 
 - **Co to jest:** Dzwon w kaplicy na cmentarzu (gracz w niego uderza)
 - **Długość:** 4-6 s
@@ -143,6 +153,7 @@ A single strike of a large old church bell, deep and heavy, a long ringing decay
 
 **Status: BRAK**
 
+
 - **Co to jest:** Wróg zauważył gracza (kultyści, pasażerowie, topielcy, psy)
 - **Długość:** 0,7-1,2 s
 - **Format pliku:** `wrog_alarm.wav` (lub .ogg / .mp3)
@@ -154,6 +165,7 @@ A short guttural hostile growl and rasp of a zombie-like man noticing someone, a
 ### 11. wrog_bol
 
 **Status: BRAK**
+
 
 - **Co to jest:** Wróg trafiony
 - **Długość:** 0,4-0,6 s
@@ -167,6 +179,7 @@ A short pained grunt of a zombie-like man being hit, a sharp grunt and a wet bre
 
 **Status: BRAK**
 
+
 - **Co to jest:** Śmierć wroga
 - **Długość:** 1-1,5 s
 - **Format pliku:** `wrog_smierc.wav` (lub .ogg / .mp3)
@@ -179,6 +192,7 @@ A zombie-like man dying, a long rattling groan fading into a last wet gasp and a
 
 **Status: BRAK**
 
+
 - **Co to jest:** Rozerwanie ciała na strzępy
 - **Długość:** 0,8-1,2 s
 - **Format pliku:** `rozczlonkowanie.wav` (lub .ogg / .mp3)
@@ -190,6 +204,7 @@ A gory body bursting apart, a heavy wet splat with crunching bone and flesh piec
 ### 14. gwizdek_zawiadowcy
 
 **Status: BRAK**
+
 
 - **Co to jest:** Gwizdek zawiadowcy stacji (przywołuje topielców)
 - **Długość:** 1,5-2 s
@@ -205,6 +220,7 @@ A loud shrill railway station master whistle, two sharp blasts with a slightly s
 
 **Status: BRAK**
 
+
 - **Co to jest:** Wiatr (losowo w tle poziomów)
 - **Długość:** 5-8 s
 - **Format pliku:** `amb_wiatr.wav` (lub .ogg / .mp3)
@@ -216,6 +232,7 @@ Cold wind howling through a ruined place at night, slow gusts rising and falling
 ### 16. amb_skrzypienie
 
 **Status: BRAK**
+
 
 - **Co to jest:** Skrzypiące drewno lub zawias
 - **Długość:** 2-3 s
@@ -229,6 +246,7 @@ A slow creak of an old wooden door or beam under strain, long and drawn out, eer
 
 **Status: BRAK**
 
+
 - **Co to jest:** Odległy dzwon
 - **Długość:** 6-8 s
 - **Format pliku:** `amb_dzwon.wav` (lub .ogg / .mp3)
@@ -240,6 +258,7 @@ A single distant church bell tolling slowly, heard from far away across fog, lon
 ### 18. amb_jek
 
 **Status: BRAK**
+
 
 - **Co to jest:** Odległy jęk
 - **Długość:** 3-4 s
@@ -253,6 +272,7 @@ A distant low unsettling groan from somewhere deep underground, inhuman and slow
 
 **Status: BRAK**
 
+
 - **Co to jest:** Pukanie w drewno od środka
 - **Długość:** 1,5-2 s
 - **Format pliku:** `amb_pukanie.wav` (lub .ogg / .mp3)
@@ -264,6 +284,7 @@ Three slow muffled knocks on a wooden coffin lid from the inside, hollow, spaced
 ### 20. amb_kapanie
 
 **Status: BRAK**
+
 
 - **Co to jest:** Kapiąca woda
 - **Długość:** 0,7-1 s
@@ -277,6 +298,7 @@ A single water drop falling into a puddle in a stone cellar, clear with a short 
 
 **Status: BRAK**
 
+
 - **Co to jest:** Szepty
 - **Długość:** 3-5 s
 - **Format pliku:** `amb_szepty.wav` (lub .ogg / .mp3)
@@ -289,6 +311,7 @@ Several indistinct whispering voices overlapping, breathy and sinister, no clear
 
 **Status: BRAK**
 
+
 - **Co to jest:** Poruszane łańcuchy
 - **Długość:** 2-3 s
 - **Format pliku:** `amb_lancuchy.wav` (lub .ogg / .mp3)
@@ -300,6 +323,7 @@ Heavy rusty chains dragging and clinking on a stone floor, slow, metallic, no vo
 ### 23. amb_wrona
 
 **Status: BRAK**
+
 
 - **Co to jest:** Krakanie wrony
 - **Długość:** 2-3 s
@@ -315,6 +339,7 @@ Two harsh caws of a crow on a quiet night, slightly distant, with some echo, no 
 
 **Status: BRAK**
 
+
 - **Poziom:** Poziom 1: nocny pociąg
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_pociag.mp3` (lub .wav / .ogg), stereo
@@ -326,6 +351,7 @@ Instrumental dark ambient, slow and tense. Deep drone, steady rhythmic clatter o
 ### 25. muzyka_stacja
 
 **Status: BRAK**
+
 
 - **Poziom:** Poziom 2: stacja bez nazwy
 - **Długość:** 60-120 s, w pętli
@@ -339,6 +365,7 @@ Instrumental dark ambient, empty railway station at night. Howling wind, a lonel
 
 **Status: BRAK**
 
+
 - **Poziom:** Poziom 3: cmentarz przy torach
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_cmentarz.mp3` (lub .wav / .ogg), stereo
@@ -350,6 +377,7 @@ Instrumental dark gothic ambient. Slow church organ chords, distant tolling bell
 ### 27. muzyka_dom
 
 **Status: BRAK**
+
 
 - **Poziom:** Poziom 4: zakład pogrzebowy
 - **Długość:** 60-120 s, w pętli
@@ -363,6 +391,7 @@ Instrumental dark ambient with a funeral parlour feel. Slow detuned piano notes,
 
 **Status: BRAK**
 
+
 - **Poziom:** Poziom 5: mokradła
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_mokradla.mp3` (lub .wav / .ogg), stereo
@@ -374,6 +403,7 @@ Instrumental dark ambient swamp at night. Deep underwater drone, slow dripping w
 ### 29. muzyka_boss
 
 **Status: BRAK**
+
 
 - **Poziom:** Walka z bossem (wszystkie poziomy)
 - **Długość:** 60-120 s, w pętli
