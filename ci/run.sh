@@ -14,6 +14,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
     case "$n" in
         gra_*) EXTRA=(+set playerclass "${n#gra_}" +map MAP01) ;;
         wagony) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
+        mokradla) EXTRA=(+set playerclass Pustelnik +map MAP06) ;;
         dom) EXTRA=(+set playerclass Pustelnik +map MAP05) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;

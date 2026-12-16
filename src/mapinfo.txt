@@ -42,6 +42,8 @@ DoomEdNums
     15026 = PMLantern
     15027 = PMCandles
     15028 = PMButcher
+    15035 = PMDrowned
+    15036 = PMStationmaster
     15029 = PMNote
     15030 = PMLedger
     15031 = PMPlate1
@@ -88,10 +90,18 @@ map MAP04 "Cmentarz"
 }
 map MAP05 "Zakład Hollowaya"
 {
-    next = "MAP03"
+    next = "MAP06"
     sky1 = "PMSKY"
     Fade = "18 14 14"
     Music = "music/mus_dom.ogg"
+    NoIntermission
+}
+map MAP06 "Mokradła"
+{
+    next = "MAP03"
+    sky1 = "PMSKY"
+    Fade = "14 20 16"
+    Music = "music/mus_cmentarz.ogg"
     NoIntermission
 }
 map MAP02 "Stacja bez nazwy"

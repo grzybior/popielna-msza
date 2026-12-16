@@ -524,6 +524,62 @@ class PMButcher : PMCultist
     XDeath: RZEZ K 6 A_StartSound("pm/gib"); RZEZ L 6 A_NoBlocking; RZEZ M -1; Stop;
     }
 }
+// Topielec: powolny, wytrzymały, bije bosakiem.
+class PMDrowned : PMCultist
+{
+    Default { Health 110; GibHealth 30; Speed 6; Radius 20; Height 60; MeleeRange 92; PainChance 80; Obituary "%o poszedł na dno."; }
+    States
+    {
+    Spawn: TOPI AB 10 A_Look; Loop;
+    See: TOPI AABBCCDD 4 A_Chase; Loop;
+    Melee: TOPI E 12 A_FaceTarget; TOPI F 8 A_CustomMeleeAttack(random(4, 6) * 3, "pm/stab"); TOPI E 10; Goto See;
+    Missile: Stop;
+    Pain: TOPI G 4; TOPI G 4 A_Pain; Goto See;
+    Death: TOPI H 6 A_Scream; TOPI I 6 A_NoBlocking; TOPI J -1 PM_Drop(); Stop;
+    XDeath: TOPI K 5 A_StartSound("pm/gib"); TOPI L 5 A_NoBlocking; TOPI M -1 PM_Drop(); Stop;
+    }
+}
+// Zawiadowca: strzela z karabinu, gwiżdże na topielców, wymachuje latarnią z bliska.
+class PMStationmaster : PMCultist
+{
+    int whistles;
+    Default { Health 1400; GibHealth 9000; Radius 26; Height 90; Speed 8; PainChance 24; MeleeRange 90; +BOSS; Tag "Zawiadowca"; Obituary "%o spóźnił się na pociąg."; }
+    action void PM_Whistle()
+    {
+        invoker.whistles++;
+        A_StartSound("pm/amb_bell", CHAN_AUTO, CHANF_OVERLAP, 0.8, ATTN_NONE);
+        for (int i = 0; i < 3; i++)
+        {
+            double a = angle + 120 * i + 60;
+            let m = Actor.Spawn("PMDrowned", pos + (cos(a) * 110, sin(a) * 110, 0));
+            if (!m) continue;
+            if (!m.TestMobjLocation()) { m.ClearCounters(); m.Destroy(); continue; }
+            Actor.Spawn("TeleportFog", m.pos);
+            m.target = target;
+            m.SetState(m.SeeState);
+        }
+    }
+    States
+    {
+    Spawn: ZAWI AB 10 A_Look; Loop;
+    See: ZAWI AABBCCDD 3 A_Chase; Loop;
+    Melee: ZAWI E 10 A_FaceTarget; ZAWI F 8 A_CustomMeleeAttack(random(6, 9) * 5, "pm/stab"); ZAWI E 8; Goto See;
+    Missile:
+        ZAWI N 0 { if (health < invoker.SpawnHealth() * (3 - invoker.whistles) / 4 && invoker.whistles < 3) return ResolveState("Whistle"); return ResolveState(null); }
+        ZAWI E 16 A_FaceTarget;
+        ZAWI FEFEF 4 Bright { A_FaceTarget(); A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(8, 3, 1, 7); }
+        ZAWI E 16;
+        Goto See;
+    Whistle:
+        ZAWI N 14 A_FaceTarget;
+        ZAWI O 18 PM_Whistle();
+        ZAWI P 14;
+        Goto See;
+    Pain: ZAWI G 3; ZAWI G 3 A_Pain; Goto See;
+    Death: ZAWI H 12 A_Scream; ZAWI I 12 A_NoBlocking; ZAWI J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
 // Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
 class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
 class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
@@ -668,6 +724,12 @@ class PMHandler : EventHandler
             if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
             else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
         }
+        else if (m ~== "MAP06")
+        {
+            if (id == 1) ShowText("Tablica przy brzegu", "Tory dalej toną. Kto widzi światło na wodzie, niech nie idzie za nim, bo to latarnia zwrotniczego, a zwrotniczy nikogo jeszcze nie wyprowadził.");
+            else if (id == 2) ShowText("Dziennik flisaka", "Utopione wracają o świcie i proszą o bilet. Mówię im, że bilety ma Zawiadowca. Wtedy idą w stronę semafora, jakby to było jedyne miejsce, gdzie ktoś na nich czeka.");
+            else ShowText("Rozkaz służbowy", "Zawiadowca nie opuszcza posterunku, dopóki ostatni pociąg nie odjedzie. Ostatni pociąg stoi na stacji od 1923. Zawiadowca tego nie zauważył i nie wolno mu mówić.");
+        }
         else if (m ~== "MAP05")
         {
             if (id == 1) ShowText("Wizytówka", "Holloway i Syn. Pogrzeby w każdej godzinie. Gwarancja, że nikt nie wróci nieproszony. Gwarancja nie obejmuje własnych klientów.");
@@ -730,7 +792,7 @@ class PMHandler : EventHandler
 
     void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
     {
-        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher" };
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster" };
         Array<Actor> spots;
         let it = ThinkerIterator.Create("PMSpot");
         Actor s;
@@ -745,7 +807,7 @@ class PMHandler : EventHandler
             Actor.Spawn("TeleportFog", m.pos);
             if (who) { m.target = who; m.angle = m.AngleTo(who); m.SetState(m.SeeState); }
             if (closeTag > 0) arena.Push(m);
-            if (m is "PMConductor" || m is "PMGravedigger" || m is "PMButcher") bossMusic = true;
+            if (m is "PMConductor" || m is "PMGravedigger" || m is "PMButcher" || m is "PMStationmaster") bossMusic = true;
             spawned++;
             s.Destroy();
         }
@@ -777,7 +839,7 @@ class PMHandler : EventHandler
         bells = 0; showSum = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
-        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05") { page = 1; pages = 1; }
+        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06") { page = 1; pages = 1; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
 
@@ -949,7 +1011,12 @@ class PMHandler : EventHandler
             level.ExecuteSpecial(11, null, null, false, 30, 16);
             Console.MidPrint(newsmallfont, "Rzeźnik leży. Droga wolna.");
         }
-        if (e.Thing is "PMButcher" || e.Thing is "PMGravedigger" || e.Thing is "PMConductor") EndBoss();
+        if (e.Thing is "PMStationmaster")
+        {
+            level.ExecuteSpecial(11, null, null, false, 30, 16);
+            Console.MidPrint(newsmallfont, "Zawiadowca zszedł z posterunku. Trzecia pieczęć jest wasza.");
+        }
+        if (e.Thing is "PMButcher" || e.Thing is "PMGravedigger" || e.Thing is "PMConductor" || e.Thing is "PMStationmaster") EndBoss();
         if (e.Thing is "PMConductor")
         {
             level.ExecuteSpecial(11, null, null, false, 30, 16);
@@ -1010,11 +1077,12 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Druga pieczęć"; body = "Dwie z trzech pieczęci zamykających tory są już w waszych rękach. Trzecia zatonęła na mokradłach, razem z latarnią zwrotniczego i nadzieją na to, że ktoś tu jeszcze zawiadamia pociągi."; }
-            else { title = "Koniec prototypu"; body = "Ciąg dalszy: Mokradła i Zawiadowca. Dziękujemy za grę. Naciśnij Esc, aby wrócić do menu."; }
+            if (page == 1) { title = "Druga pieczęć"; body = "Wszystkie trzy pieczęcie leżą w waszych rękach. Cmentarz, zakład i bagno milczą po raz pierwszy od lat, a przed wami otwiera się katedra."; }
+            else { title = "Koniec rozdziału pierwszego"; body = "Trzy pieczęcie zostały złamane, a tory drgnęły po raz pierwszy od pięciu lat. Gdzieś za katedrą ktoś gwiżdże na odjazd. Ciąg dalszy: rozdział drugi. Naciśnij Esc, aby wrócić do menu."; }
         }
         else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
         else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
+        else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć zatonęła razem z posterunkiem zwrotniczego. Woda stoi tu od 1923, a utopieni nadal czekają na pociąg. Nad semaforem pali się czerwone światło. Zawiadowca jeszcze nie skończył służby."; }
         else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Pieczęć grabarza ma wasze imię wyryte w metalu. Drugą trzyma właściciel zakładu pogrzebowego, który podobno nigdy nie pochował nikogo, kto nie chciał zostać. W oknach pali się światło."; }
         else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
         else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Pociąg stoi w miasteczku, którego nie ma na żadnej mapie. Pozostali pasażerowie idą w procesji z pochodniami w stronę katedry. Niektórzy wrócili. Inni."; }

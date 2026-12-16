@@ -504,6 +504,14 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64, figure=None):
         else:
             for p, s, n in (('K', 10, 40), ('L', 22, 70), ('M', 30, 90)):
                 im = shade(pile(s, n, coat)).resize((72, 36), Image.LANCZOS); out(f'{prefix}{p}0', im.crop(im.getbbox()), 1)
+    gw = art(artname+'_gwizdek')
+    if gw and walk:
+        for letter, f in zip('NOP', cells(gw, 3, 1)[0]):
+            f = f.crop(f.getbbox()); f = f.resize((max(1, round(f.width*scale)), max(1, round(f.height*scale))), Image.LANCZOS)
+            out(f'{prefix}{letter}0', f, k)
+    elif prefix == 'ZAWI':
+        for letter in 'NOP':
+            out(f'{prefix}{letter}0', shade(figure('E')).resize(size, Image.LANCZOS), 1)
 enemy('KULT', 'kultysta', ROBE, SKIN, 'hood', 'gun')
 enemy('PASA', 'pasazer', (86, 80, 66, 255), (150, 160, 130, 255), 'bowler', 'case')
 enemy('KOND', 'konduktor', (34, 40, 78, 255), (170, 168, 150, 255), 'cap', 'gun')
@@ -525,6 +533,8 @@ def dog(p):
     if p == 'G': d.ellipse((50, 56+lift, 70, 70+lift), fill=(110, 0, 0, 255))
     return im
 enemy('RZEZ', 'rzeznik', (150, 142, 130, 255), (170, 130, 110, 255), 'none', 'cleaver', tall=100)
+enemy('TOPI', 'topielec', (84, 100, 70, 255), (130, 150, 120, 255), 'bald', 'hook', tall=68)
+enemy('ZAWI', 'zawiadowca', (22, 22, 28, 255), (200, 196, 184, 255), 'cap', 'gun', tall=108)
 enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
 
 # ---------- cmentarz: ozdoby, ręce, klucze ----------
@@ -737,7 +747,7 @@ def intro(n):
         d.ellipse((290, 262, 350, 322), fill=(130, 14, 14, 255)); d.ellipse((306, 278, 334, 306), outline=(220, 180, 100, 255), width=4)
         d.polygon([(260, 220), (290, 90), (320, 40), (350, 90), (380, 220)], fill=(10, 4, 10, 255))
     im.save(f'pk3/graphics/intro{n}.png')
-for n in (1, 2, 3, 4, 5, 6): intro(n)
+for n in (1, 2, 3, 4, 5, 6, 7): intro(n)
 
 # ---------- dźwięki ----------
 def snd(name, dur, freq, noisy, decay):

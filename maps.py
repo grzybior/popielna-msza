@@ -193,7 +193,7 @@ class Map:
         BAD = []
         def okpt(x, y):
             hits = [self.sector_at(x+dx+.1, y+dy+.1) for dx in (-18, 0, 18) for dy in (-18, 0, 18)]
-            return all(h and h['floor'] == hits[4]['floor'] and h['ceil']-h['floor'] >= 56 for h in hits)
+            return all(h and hits[4] and h['floor'] == hits[4]['floor'] and h['ceil']-h['floor'] >= 56 for h in hits)
         fixed = []
         for i, (x, y, typ, ang, skills, args) in enumerate(self.things):
             if typ == 15015 or okpt(x, y): continue
@@ -226,5 +226,6 @@ exec(open('map_wagony.py', encoding='utf-8').read())
 exec(open('map_stacja.py', encoding='utf-8').read())
 exec(open('map_cmentarz.py', encoding='utf-8').read())
 exec(open('map_dom.py', encoding='utf-8').read())
+exec(open('map_mokradla.py', encoding='utf-8').read())
 
 m = Map(); m.area(0, 0, 256, 256, 'room', 64); m.add(1, 128, 128, 0); m.write('MAP03')

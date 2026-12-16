@@ -430,6 +430,12 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: the front of a Victorian undertaker's house at night, black hearse parked outside, one lit window with a silhouette of a coffin, wrought iron fence, dead flowers, cold blue moonlight.
 ```
 
+## 71. intro7.jpg
+
+```text
+Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters, no people's faces in close-up. It may be a JPEG. Scene: a flooded railway swamp at night, rusty tracks vanishing into black water, drowned reeds, a lone railway signal tower with a glowing red lantern in the distance, pale mist, a few green-grey silhouettes standing waist-deep in the water, cold green moonlight.
+```
+
 ## 70. bron_tommy.png
 
 ```text
