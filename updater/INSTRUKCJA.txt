@@ -1,16 +1,153 @@
-POPIELNA MSZA - instalacja raz, potem aktualizacje same
+==============================================================
+  POPIELNA MSZA  -  instrukcja gracza
+  Brutalny retro FPS, rok 1928, okultystyczny horror
+==============================================================
+
+1. URUCHOMIENIE I AKTUALIZACJE
+--------------------------------------------------------------
 Pierwsze uruchomienie wymaga internetu: UZDoom i Freedoom pobiora sie same.
+Potem gra przy kazdym starcie sama sprawdza, czy jest nowa wersja, i ja pobiera.
+Instalujesz raz, nie kopiujesz juz nowych plikow recznie.
 
-ROG ALLY / BAZZITE (tryb pulpitu)
- 1. Rozpakuj folder, otworz w nim terminal:  chmod +x PopielnaMsza.sh && ./PopielnaMsza.sh
- 2. Steam > Dodaj gre spoza Steam > PopielnaMsza.sh
+ROG Ally / Bazzite (tryb pulpitu)
+  Rozpakuj folder, w terminalu:  chmod +x PopielnaMsza.sh && ./PopielnaMsza.sh
+  Zeby grac z trybu konsoli: Steam > Dodaj gre spoza Steam > PopielnaMsza.sh
 
-WINDOWS
- Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
+Windows
+  Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
 
-SKOK DO POZIOMU (testy)
- Uruchom launcher z dopiskiem +map NAZWA, np.:  ./PopielnaMsza.sh +map MAP04
- Albo w grze otworz konsole (klawisz ~) i wpisz:  map MAP04
- MAP01 wagony, MAP02 stacja, MAP04 cmentarz, MAP03 koniec prototypu
- Wybor postaci: wczesniej zagraj Nowa gre, albo dodaj +set playerclass Pustelnik
- (Weteran, Wiedzma, Ksiadz, Pustelnik). Przyklad:  ./PopielnaMsza.sh +set playerclass Pustelnik +map MAP04
+2. FABULA
+--------------------------------------------------------------
+Rok 1928. Nocny pociag do granicy zatrzymuje sie w miasteczku, ktorego nie ma
+na zadnej mapie. Czworo obcych ludzi budzi sie w pustych wagonach. Pozostali
+pasazerowie ida w procesji z pochodniami w strone katedry, a niektorzy z nich
+nie wygladaja juz jak ludzie.
+
+Kult Szarego Pasterza zamknal tory trzema pieczeciami. Dopoki zyja ci, ktorzy
+je strzega, zaden pociag stad nie odjedzie. Zeby sie wydostac, trzeba zlamac
+wszystkie trzy, a potem dojsc do katedry, w ktorej zaczyna sie Popielna Msza.
+
+Rozdzial I: Stacja bez nazwy
+  Wagony, stacja, cmentarz, zaklad pogrzebowy i mokradla. Na koncu kazdego
+  poziomu czeka boss ze swoimi poplecznikami.
+
+3. POSTACIE  (wybierasz przy nowej grze)
+--------------------------------------------------------------
+WETERAN   - 100 HP, mana 50. Bagnet, obrzyn, rewolwer. Zdolnosc (G): Okopowy szal,
+            czasowo zwieksza obrazenia i chroni przed ciosami.
+WIEDZMA   - 70 HP, najszybsza, mana 150. Sierp i magia. Zdolnosc (G): Zauroczenie,
+            zwykly wrog walczy po twojej stronie przez 15 sekund (nie dziala
+            na bossow). Pociski magii: wachlarz pieciu igiel.
+KSIADZ    - 130 HP, najwolniejszy, mana 100. Zelazny krzyz. Zdolnosc (G): Krag
+            ognia, rani wszystkich wrogow dookola, a kazde zabojstwo leczy.
+            Pocisk magii: swiety ogien.
+PUSTELNIK - 90 HP, mana 80. Widly, samopal, ladunki srutu. Zdolnosc (G): Oblęd,
+            krotkotrwaly szal bojowy.
+
+Zdolnosc postaci ladowana jest 30 sekund.
+
+4. STEROWANIE
+--------------------------------------------------------------
+Ruch / rozgladanie    WASD + mysz, albo lewa galka i prawa galka (pad)
+Strzal / atak         lewy przycisk myszy (LPM)
+Atak alternatywny     prawy przycisk myszy (PPM)
+Magia (lewa reka)     F   (kosztuje mane, laduje sie z zabojstw)
+Zdolnosc postaci      G   (co 30 sekund)
+Uzyj / otworz / czytaj  spacja  (drzwi, notatki, ksiega, tabliczki)
+Wybor broni           klawisze 1-5 lub kolko myszy
+Skok / kucanie        domyslnie Alt / C (zalezy od ustawien UZDoom)
+
+Klawisze mozna zmienic w menu: Opcje > Ustawienia sterowania > Popielna Msza
+(tam sa tez F i G). Pad dziala w UZDoom po podlaczeniu, ustawienia: Opcje >
+Ustawienia kontrolera. Na ROG Ally Steam Input moze zmapowac przyciski na
+klawiature.
+
+Bronie (numer slotu)
+  1  bron biala (widly, bagnet, sierp, zelazny krzyz, zalezy od postaci)
+  2  rewolwer
+  3  obrzyn albo samopal
+  4  tommy gun (znajdziesz go w Zakladzie Hollowaya): seria na LPM,
+     szeroki wachlarz na PPM
+  5  dynamit: PPM rzuca laske, ktora rozwala pekniete sciany
+
+Zabojstwa bronia biala oddaja najwiecej many.
+
+5. POZIOMY
+--------------------------------------------------------------
+Kazdy poziom ma kilka kluczy, zagadek, sekretow i na koncu bossa. Koniec
+poziomu otwiera sie dopiero po jego smierci. Po wyjsciu zobaczysz podsumowanie:
+czas, zabitych wrogow i sekrety. W kazdym poziomie sa notatki fabularne do
+przeczytania klawiszem "uzyj".
+
+1. Nocny pociag
+   Szesc wagonow, kuchnia, bagazowy, boczne przedzialy. Klucz kuchenny otwiera
+   droge do wagonu bossa. BOSS: Konduktor z pomocnikami. 3 sekrety.
+
+2. Stacja bez nazwy
+   Peron, lampiarnia, poczekalnia, kasa z kluczem (i zasadzka), magazyn,
+   bagaznownia i nastawnia. BOSS: Konduktor na nastawni. 3 sekrety.
+
+3. Cmentarz przy torach  (MAP04)
+   Duzy cmentarz, jedenascie miejsc, trzy kaplice z dzwonami: zadzwon w
+   kazdy z nich, a otworzy sie brama. Klucz kosciany i mosiezny, krypta.
+   Dynamitem rozwal pekniete sciany. BOSS: Grabarz, ktory przywoluje pomoc,
+   gdy zostanie mu pol zycia. 5 sekretow.
+
+4. Zaklad Hollowaya  (MAP05)
+   Ogrod, salon, kaplica pozegnan, biuro, prosektorium i warsztat, potem
+   piwnica z piecem kremacyjnym. Zagadka: w ksiedze pogrzebow (biuro) jest
+   kolejnosc, w jakiej zegnano trzy osoby. Tabliczki przy trumnach (kaplica,
+   prosektorium, warsztat) wciskasz spacja we wlasciwej kolejnosci, zeby
+   otworzyc chlodnie. Pomylisz sie, a przyjdzie kara. Znajdziesz tommy guna.
+   BOSS: Rzeznik. 4 sekrety.
+
+5. Mokradla  (MAP06)
+   Brzeg, pomost nad bagnem, chata flisaka z kluczem mosieznym, trzcinowisko
+   pelne topielcow, semafor i zajezdnia. Topielcy sa wolni, ale wytrzymali.
+   BOSS: Zawiadowca. Strzela z karabinu, z bliska wymachuje latarnia, a
+   trzykrotnie gwizdze na topielcow (przy 3/4, 1/2 i 1/4 zdrowia). 3 sekrety.
+
+6. Koniec rozdzialu pierwszego  (MAP03)
+   Ekran fabularny. Rozdzial drugi: katedra i Popielna Msza. W planach.
+
+6. WROGOWIE
+--------------------------------------------------------------
+Kultysta     podstawowy strzelec w czerwonej szacie
+Pasazer      zombie z walizka, napiera w tlumie
+Wisielec     spada z gory i chlosta sznurem, szybki w zwarciu
+Pies         bez skory, szybki, skacze i poluje stadem
+Topielec     opuchniety, wolny, bardzo wytrzymaly, bije bosakiem
+Konduktor    boss pociagu i stacji, strzela serie
+Grabarz      boss cmentarza, rzuca bryly ziemi
+Rzeznik      boss zakladu, rzuca tasakami i tnie z bliska
+Zawiadowca   boss mokradel, karabin, latarnia i gwizdek
+
+W kazdym poziomie sa zasadzki: wrogowie pojawiaja sie w chwili, gdy wejdziesz
+w ich obszar. Zdrowie i amunicje znajdziesz w sekretach, a sekret to zwykle
+fragment sciany, ktory da sie otworzyc.
+
+7. WSKAZOWKI
+--------------------------------------------------------------
+- Szukaj sekretow. Czesto daja furie (czasowe wzmocnienie), dynamit i apteczki.
+- Zasadzki mozna rozbic w drzwiach, bo wrogowie wchodza po kolei.
+- Zawiadowce zabijaj szybko, nim zwolasz za duzo topielcow; kazdy gwizdek
+  przywoluje trzech.
+- Mane oddaja zabojstwa. Najwiecej daje bron biala.
+- Dynamit niszczy tez wrogow w zasiegu wybuchu, a rzucony za blisko zrani ciebie.
+
+8. SKOK DO POZIOMU (testy)
+--------------------------------------------------------------
+Uruchom launcher z dopiskiem +map NAZWA, np.:  ./PopielnaMsza.sh +map MAP06
+Albo w grze otworz konsole (klawisz ~) i wpisz:  map MAP06
+  MAP01 wagony   MAP02 stacja   MAP04 cmentarz   MAP05 zaklad pogrzebowy
+  MAP06 mokradla  MAP03 koniec rozdzialu
+Wybor postaci przy skoku: +set playerclass Weteran / Wiedzma / Ksiadz / Pustelnik
+Przyklad:  ./PopielnaMsza.sh +set playerclass Pustelnik +map MAP06
+
+Kolejnosc poziomow w grze: MAP01 > MAP02 > MAP04 > MAP05 > MAP06 > MAP03.
+
+9. UWAGI
+--------------------------------------------------------------
+To wersja testowa. Prosze o uwagi: czy poziomy sa za dlugie albo za krotkie,
+czy bossowie sa za latwi albo za trudni, czy cos sie zacina albo wyglada
+dziwnie. Najlepiej napisz, na ktorym poziomie i w ktorym miejscu.

@@ -1,22 +1,22 @@
 # ----- MAP06: Mokradła (wykonywane z maps.py) -----
 m = Map()
 # ---- brzeg ----
-m.area(0, 0, 768, 640, 'yard', 120)
+m.area(0, 0, 768, 640, 'yard', 150)
 m.add(1, 96, 320, 0)
 items(TREE, [(80, 80), (80, 560), (700, 80), (700, 560), (400, 40), (400, 600)]); items(LANTERN, [(640, 240), (640, 400)])
 items(CROSS, [(260, 300), (500, 520)]); note(1, 700, 320)
 foes('t', [(500, 160), (500, 480)]); foes('k', [(360, 320), (600, 100)]); foes('t', [(300, 560)], NORMAL); foes('d', [(640, 580)], HARD)
 items(MED, [(150, 560)]); items(ROUNDS, [(150, 80)]); items(SHELLS, [(660, 40)])
-wave(1, (500, 320, 200), [('t', 700, 80), ('t', 700, 560), ('k', 60, 80), ('k', 60, 560), ('d', 480, 320, 100, HARD)], sight=False)
+wave(1, (500, 320, 200), [('t', 640, 140), ('t', 640, 500), ('k', 150, 150), ('k', 150, 490), ('d', 480, 320, 100, HARD)], sight=False)
 m.door_y(640, 320, 384, kind='secret', wall='PMBRICK')                    # sekret 1: zatopiona piwnica
 m.area(256, 720, 448, 912, 'room', 140, secret=True)
 items(MED, [(300, 780), (400, 780)]); items(SHELLS, [(300, 870), (400, 870)]); items(DYNA, [(350, 830)])
 m.door_x(768, 288, 352, wall='PMWOOD')
 
 # ---- pomost nad bagnem ----
-m.area(848, 160, 1600, 480, 'yard', 110)
+m.area(848, 160, 1600, 480, 'yard', 150)
 for ix, iy in ((960, 190), (960, 400), (1200, 190), (1200, 400), (1440, 190), (1440, 400)):
-    m.block(ix, iy, ix+96, iy+48, 24, 'PMSTONE', on='yard', light=110)
+    m.block(ix, iy, ix+96, iy+48, 24, 'PMSTONE', on='yard', light=150)
 items(TREE, [(880, 180), (1570, 460)]); items(LANTERN, [(1100, 300), (1340, 300)])
 foes('t', [(1050, 300), (1300, 260)]); foes('k', [(1500, 300)]); foes('t', [(1150, 440)], NORMAL)
 items(MED, [(900, 300)]); items(ROUNDS, [(1560, 200)]); items(SHELLS, [(1560, 440)])
@@ -37,14 +37,14 @@ items(FURY, [(1770, 780)]); items(MED, [(1610, 720), (1610, 850)]); items(DYNA, 
 
 # ---- trzcinowisko ----
 m.door_x(1600, 288, 352, wall='PMWOOD')
-m.area(1680, 0, 2400, 640, 'yard', 105)
+m.area(1680, 0, 2400, 640, 'yard', 150)
 for bx, by in ((1760, 100), (1760, 480), (1960, 280), (2180, 100), (2180, 480), (2100, 300)):
-    m.block(bx, by, bx+80, by+56, 28, 'PMSTONE', on='yard', light=105)
+    m.block(bx, by, bx+80, by+56, 28, 'PMSTONE', on='yard', light=150)
 items(TREE, [(1710, 30), (1710, 610), (2370, 30), (2370, 610)]); items(LANTERN, [(1900, 60), (1900, 580), (2300, 320)])
 items(MED, [(1720, 320), (2350, 100), (2350, 540)]); items(SHELLS, [(2000, 60), (2000, 590)]); items(ROUNDS, [(2250, 200), (2250, 440)]); items(DYNA, [(1880, 330)])
 foes('t', [(1900, 200), (1900, 440), (2080, 200), (2080, 440), (2300, 320)]); foes('k', [(2000, 400)]); foes('t', [(2250, 80), (2250, 560)], NORMAL); foes('d', [(2200, 320), (1800, 320)], HARD)
-wave(4, (2040, 320, 240), [('t', 1720, 40), ('t', 1720, 600), ('t', 2360, 40), ('t', 2360, 600), ('k', 1700, 320), ('k', 2330, 320), ('d', 2040, 40, 0, HARD), ('d', 2040, 600, 0, HARD),
-                          ('w', 2040, 320, 0, NORMAL)], sight=False)
+wave(4, (2040, 320, 240), [('t', 1790, 45), ('t', 1790, 595), ('t', 2320, 45), ('t', 2320, 595), ('k', 1700, 320), ('k', 2330, 320), ('d', 2040, 40, 0, HARD), ('d', 2040, 600, 0, HARD),
+                          ('w', 2050, 430, 0, NORMAL)], sight=False)
 
 # ---- semafor (mosiężny klucz) ----
 m.door_x(2400, 288, 352, kind='lock', wall='PMWOOD', lock=3)
