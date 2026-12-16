@@ -101,7 +101,7 @@ def sfx(name, y):
 def envl(n, a, r): e = np.ones(n); i = int(a*n); j = int(r*n); e[:i] = np.linspace(0, 1, i); e[n-j:] = np.linspace(1, 0, j); return e
 
 os.makedirs('pk3/music', exist_ok=True)
-for nm, T, fn in (('pociag', 60, pociag), ('stacja', 64, stacja), ('cmentarz', 60, cmentarz), ('dom', 60, dom), ('boss', 60, boss)):
+for nm, T, fn in (('pociag', 60, pociag), ('stacja', 64, stacja), ('cmentarz', 60, cmentarz), ('dom', 60, dom), ('boss', 60, boss), ('mokradla', 60, cmentarz)):
     track('mus_'+nm, T, fn)
 
 def one(dur): return np.arange(int(SR*dur))/SR
@@ -119,4 +119,42 @@ for i, tt in enumerate((0.0, 0.31, 0.52, 1.1, 1.38)): add(ch, bell(1900+300*(i %
 sfx('amb_chains', ch)
 t = one(2.2); sfx('amb_crow', lowpass(saw(t, 520-140*t/2.2, 16)*np.exp(-((t-0.3)/0.25)**2) + saw(t, 480-100*t/2.2, 16)*np.exp(-((t-1.1)/0.3)**2), 3000)*0.6 + 0.0)
 open('pk3/sndinfo.txt', 'a').write(''.join(f'pm/{n} sounds/{n}.wav\n' for n in 'amb_wind amb_creak amb_bell amb_groan amb_knock amb_drip amb_whisper amb_chains amb_crow'.split()))
+
+# ---------- własne dźwięki z folderu dzwieki/ (lub art/) nadpisują syntezowane ----------
+def find_snd(name):
+    for d in ('dzwieki', 'art'):
+        for e in ('.wav', '.ogg', '.mp3', '.flac'):
+            if os.path.exists(f'{d}/{name}{e}'): return f'{d}/{name}{e}'
+    return None
+def conv(src, dst, music):
+    if music: cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', 'loudnorm=I=-20:TP=-2', '-c:a', 'libvorbis', '-q:a', '4', dst]
+    else:
+        tmp = dst + '.tmp.wav'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', '44100', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB', '-c:a', 'pcm_s16le', tmp], check=True)
+        w = wave.open(tmp, 'rb'); raw = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float); w.close(); os.remove(tmp)
+        if len(raw) == 0: raise SystemExit('pusty dzwiek: ' + src)
+        raw = raw / max(1, np.abs(raw).max()) * 0.9 * 32767
+        w = wave.open(dst, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(raw.astype(np.int16).tobytes()); w.close(); return
+    subprocess.run(cmd, check=True)
+# (plik użytkownika, id w grze, id zapasowe gdy brak pliku)
+SND = [('strzal_rewolwer', 'shot_revolver', 'shot'), ('strzal_obrzyn', 'shot_shotgun', 'shot'), ('strzal_samopal', 'shot_blunder', 'shot'),
+       ('strzal_tommy', 'shot_tommy', 'shot'), ('strzal_wrog', 'shot_enemy', 'shot'), ('wybuch_dynamit', 'boom', 'gib'), ('gwizdek_zawiadowcy', 'whistle', 'amb_bell')]
+FIX = [('cios_biala', 'pmstab'), ('magia_czar', 'pmcast'), ('dzwon_kaplicy', 'pmbell'), ('wrog_alarm', 'pmsee'), ('wrog_bol', 'pmpain'), ('wrog_smierc', 'pmdie'), ('rozczlonkowanie', 'pmgib'),
+       ('amb_wiatr', 'amb_wind'), ('amb_skrzypienie', 'amb_creak'), ('amb_dzwon', 'amb_bell'), ('amb_jek', 'amb_groan'), ('amb_pukanie', 'amb_knock'),
+       ('amb_kapanie', 'amb_drip'), ('amb_szepty', 'amb_whisper'), ('amb_lancuchy', 'amb_chains'), ('amb_wrona', 'amb_crow')]
+MUS = [('muzyka_pociag', 'pociag'), ('muzyka_stacja', 'stacja'), ('muzyka_cmentarz', 'cmentarz'), ('muzyka_dom', 'dom'), ('muzyka_mokradla', 'mokradla'), ('muzyka_boss', 'boss')]
+used = []
+for fn, gid in FIX:
+    p = find_snd(fn)
+    if p: conv(p, f'pk3/sounds/{gid}.wav', False); used.append(fn)
+sl = ''
+for fn, gid, fb in SND:
+    p = find_snd(fn)
+    if p: conv(p, f'pk3/sounds/{gid}.wav', False); sl += f'pm/{gid} sounds/{gid}.wav\n'; used.append(fn)
+    else: sl += f'$alias pm/{gid} pm/{fb}\n'
+open('pk3/sndinfo.txt', 'a').write(sl)
+for fn, gid in MUS:
+    p = find_snd(fn)
+    if p: conv(p, f'pk3/music/mus_{gid}.ogg', True); used.append(fn)
+print('wlasne dzwieki:', used)
 print('audio ok', sorted(os.listdir('pk3/music')))

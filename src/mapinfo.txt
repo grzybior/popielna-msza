@@ -101,7 +101,7 @@ map MAP06 "Mokradła"
     next = "MAP03"
     sky1 = "PMSKY"
     Fade = "14 20 16"
-    Music = "music/mus_cmentarz.ogg"
+    Music = "music/mus_mokradla.ogg"
     NoIntermission
 }
 map MAP02 "Stacja bez nazwy"

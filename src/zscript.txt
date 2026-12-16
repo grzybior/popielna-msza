@@ -161,7 +161,7 @@ class PMStick : Actor
     States
     {
     Spawn: PDYP A 1; Loop;
-    Death: TNT1 A 0 { bNoGravity = true; A_StartSound("pm/gib", CHAN_BODY); A_Explode(130, 170); PM_Blast(); }
+    Death: TNT1 A 0 { bNoGravity = true; A_StartSound("pm/boom", CHAN_BODY); A_Explode(130, 170); PM_Blast(); }
         HFIR A 8 Bright A_SetScale(4.0); HFIR A 8 Bright A_SetScale(6.0); Stop;
     }
 }
@@ -244,7 +244,7 @@ class PMRevolver : PMWeapon
     }
     action void PM_Shot(double spread)
     {
-        A_StartSound("pm/shot", CHAN_WEAPON);
+        A_StartSound("pm/shot_revolver", CHAN_WEAPON);
         A_FireBullets(spread, spread * 0.6, -1, 22, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM);
     }
     States
@@ -280,10 +280,10 @@ class PMShotgun : PMWeapon
     Select: POBR A 1 A_Raise(12); Loop;
     Deselect: POBR A 1 A_Lower(12); Loop;
     Fire:
-        POBR B 5 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(7, 5, 7, 8, "BulletPuff", FBF_USEAMMO); }
+        POBR B 5 Bright { A_StartSound("pm/shot_shotgun", CHAN_WEAPON); A_FireBullets(7, 5, 7, 8, "BulletPuff", FBF_USEAMMO); }
         POBR D 10; POBR A 8; Goto Ready;
     AltFire:
-        POBR C 6 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(11, 7, 15, 8, "BulletPuff", FBF_USEAMMO); }
+        POBR C 6 Bright { A_StartSound("pm/shot_shotgun", CHAN_WEAPON); A_FireBullets(11, 7, 15, 8, "BulletPuff", FBF_USEAMMO); }
         POBR D 26; POBR A 10; Goto Ready;
     Spawn: PSGP A -1; Stop;
     }
@@ -301,7 +301,7 @@ class PMBlunder : PMWeapon
     Select: PSAM A 1 A_Raise(10); Loop;
     Deselect: PSAM A 1 A_Lower(10); Loop;
     Fire:
-        PSAM B 6 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(9, 4, 10, 8, "BulletPuff", FBF_USEAMMO); }
+        PSAM B 6 Bright { A_StartSound("pm/shot_blunder", CHAN_WEAPON); A_FireBullets(9, 4, 10, 8, "BulletPuff", FBF_USEAMMO); }
         PSAM C 10; PSAM D 18; PSAM A 6; Goto Ready;
     Spawn: PMSH A -1; Stop;
     }
@@ -342,10 +342,10 @@ class PMTommy : PMWeapon
     Select: PTOM A 1 A_Raise(12); Loop;
     Deselect: PTOM A 1 A_Lower(12); Loop;
     Fire:
-        PTOM B 2 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(3.5, 2.0, -1, 13, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM); A_GunFlash(); }
+        PTOM B 2 Bright { A_StartSound("pm/shot_tommy", CHAN_WEAPON); A_FireBullets(3.5, 2.0, -1, 13, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM); A_GunFlash(); }
         PTOM C 2; PTOM A 1 A_ReFire; Goto Ready;
     AltFire:
-        PTOM D 3 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_FireBullets(16, 3, 7, 11, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM); }
+        PTOM D 3 Bright { A_StartSound("pm/shot_tommy", CHAN_WEAPON); A_FireBullets(16, 3, 7, 11, "BulletPuff", FBF_USEAMMO | FBF_NORANDOM); }
         PTOM C 10; PTOM A 8; Goto Ready;
     Flash: TNT1 A 2; Stop;
     Spawn: PTOP A -1; Stop;
@@ -412,7 +412,7 @@ class PMCultist : Actor
     See: KULT AABBCCDD 4 A_Chase; Loop;
     Missile:
         KULT E 24 A_FaceTarget;
-        KULT F 5 Bright { A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(10, 4, 1, random(1, 2) * 3); }
+        KULT F 5 Bright { A_StartSound("pm/shot_enemy", CHAN_WEAPON); A_CustomBulletAttack(10, 4, 1, random(1, 2) * 3); }
         KULT E 20;
         Goto See;
     Pain: KULT G 4; KULT G 4 A_Pain; Goto See;
@@ -447,7 +447,7 @@ class PMConductor : PMCultist
     See: KOND AABBCCDD 3 A_Chase; Loop;
     Missile:
         KOND E 18 A_FaceTarget;
-        KOND FEFEF 4 Bright { A_FaceTarget(); A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(9, 4, 1, 4); }
+        KOND FEFEF 4 Bright { A_FaceTarget(); A_StartSound("pm/shot_enemy", CHAN_WEAPON); A_CustomBulletAttack(9, 4, 1, 4); }
         KOND E 16;
         Goto See;
     Pain: KOND G 4; KOND G 4 A_Pain; Goto See;
@@ -562,7 +562,7 @@ class PMStationmaster : PMCultist
     action void PM_Whistle()
     {
         invoker.whistles++;
-        A_StartSound("pm/amb_bell", CHAN_AUTO, CHANF_OVERLAP, 0.8, ATTN_NONE);
+        A_StartSound("pm/whistle", CHAN_AUTO, CHANF_OVERLAP, 0.9, ATTN_NONE);
         for (int i = 0; i < 3; i++)
         {
             double a = angle + 120 * i + 60;
@@ -582,7 +582,7 @@ class PMStationmaster : PMCultist
     Missile:
         ZAWI N 0 { if (health < invoker.SpawnHealth() * (3 - invoker.whistles) / 4 && invoker.whistles < 3) return ResolveState("Whistle"); return ResolveState(null); }
         ZAWI E 16 A_FaceTarget;
-        ZAWI FEFEF 4 Bright { A_FaceTarget(); A_StartSound("pm/shot", CHAN_WEAPON); A_CustomBulletAttack(8, 3, 1, 7); }
+        ZAWI FEFEF 4 Bright { A_FaceTarget(); A_StartSound("pm/shot_enemy", CHAN_WEAPON); A_CustomBulletAttack(8, 3, 1, 7); }
         ZAWI E 16;
         Goto See;
     Whistle:
