@@ -23,6 +23,7 @@ Brakujący plik oznacza, że gra używa mojego zastępczego dźwięku, więc mo�
 
 - **ElevenLabs Sound Effects**, Stable Audio albo Envato SoundGen: efekty (część 1 i 2)
 - **Suno** albo **Udio**: muzyka (część 3). Wklej prompt jako styl, tryb „Instrumental"; tytuł dowolny.
+- Ustawienia i nazwy przycisków w tych narzędziach się zmieniają. Jeśli którejś opcji nie ma, zostaw domyślną. Najważniejsze są: ręcznie ustawiona długość (efekty) i tryb instrumentalny (muzyka).
 - Zawsze sprawdź licencję planu, którego używasz, zanim rozdasz grę więcej osobom niż do prywatnych testów.
 
 Format poniżej to `nazwa pliku - pełny prompt`, zgodnie z Twoją prośbą: kopiujesz prompt, generujesz, zapisujesz pod tą nazwą.
@@ -33,6 +34,7 @@ Format poniżej to `nazwa pliku - pełny prompt`, zgodnie z Twoją prośbą: kop
 - **Co to jest:** Pojedynczy strzał z rewolweru gracza
 - **Długość:** 0,6-1 s
 - **Format pliku:** `strzal_rewolwer.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single shot from a heavy 1920s six-shot revolver, sharp crack with a short metallic ring and a very short room tail, close and punchy, dry, no echo, no voice, no music, one shot only.
@@ -42,6 +44,7 @@ A single shot from a heavy 1920s six-shot revolver, sharp crack with a short met
 - **Co to jest:** Strzał z obrzyna (shotgun), mocny
 - **Długość:** 1-1,5 s
 - **Format pliku:** `strzal_obrzyn.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Jeśli brzmi cienko, dopisz deep bass; jeśli ogon jest za długi, skróć go w edytorze. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single blast from a sawn-off double-barrel shotgun, deep thunderous boom with a crunchy mid-range crack and a short rattling tail, close, dry, powerful, no voice, no music, one shot only.
@@ -51,6 +54,7 @@ A single blast from a sawn-off double-barrel shotgun, deep thunderous boom with 
 - **Co to jest:** Strzał z samopału Pustelnika (prymitywna, głośna broń)
 - **Długość:** 0,8-1,2 s
 - **Format pliku:** `strzal_samopal.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60-70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Ma brzmieć inaczej niż obrzyn: bardziej dziko i tępo. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single shot from a crude homemade smoothbore gun, a dull wide boom with a wooden rattle and a puff of burning powder hiss, rough and unpolished, close, dry, no voice, no music, one shot only.
@@ -60,6 +64,7 @@ A single shot from a crude homemade smoothbore gun, a dull wide boom with a wood
 - **Co to jest:** Pojedynczy strzał tommy guna (będzie odtwarzany w serii)
 - **Długość:** 0,25-0,4 s
 - **Format pliku:** `strzal_tommy.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Sprawdź, czy w pliku jest tylko jeden strzał; jeśli są dwa, utnij po pierwszym. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single round from a Thompson submachine gun, a tight sharp crack with a short metallic clack of the bolt, very short decay with no tail, dry, one shot only, so it can be repeated rapidly without muddying.
@@ -69,6 +74,7 @@ A single round from a Thompson submachine gun, a tight sharp crack with a short 
 - **Co to jest:** Strzał z broni przeciwników (kultysta, konduktor, zawiadowca)
 - **Długość:** 0,5-0,8 s
 - **Format pliku:** `strzal_wrog.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,8 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single rifle or pistol shot from a distance of a few metres, flatter and thinner than a player weapon, a sharp crack and a short echo in a stone room, one shot only, no voice, no music.
@@ -78,6 +84,7 @@ A single rifle or pistol shot from a distance of a few metres, flatter and thinn
 - **Co to jest:** Eksplozja dynamitu
 - **Długość:** 2-3 s
 - **Format pliku:** `wybuch_dynamit.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 3 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60-70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A stick of dynamite exploding, a heavy low boom with a crack at the start, falling debris and dirt, a short rumbling tail, close and dramatic, no voice, no music.
@@ -87,6 +94,7 @@ A stick of dynamite exploding, a heavy low boom with a crack at the start, falli
 - **Co to jest:** Cios bronią białą (widły, bagnet, sierp, krzyż), także ataki wrogów w zwarciu
 - **Długość:** 0,3-0,5 s
 - **Format pliku:** `cios_biala.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A heavy melee hit, a fast whoosh followed by a wet fleshy impact with a slight metallic scrape, brutal and short, no voice, no music.
@@ -96,6 +104,7 @@ A heavy melee hit, a fast whoosh followed by a wet fleshy impact with a slight m
 - **Co to jest:** Rzucenie czaru lewą ręką (też dźwięk wyboru ulepszenia)
 - **Długość:** 0,5-1 s
 - **Format pliku:** `magia_czar.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 50-60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Tu możesz dać modelowi więcej swobody, bo to dźwięk magiczny. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A dark magic spell being cast, a quick rising whoosh with a whispery crackle and a low ominous pulse, occult and eerie, short, no melody, no voice, no music.
@@ -105,6 +114,7 @@ A dark magic spell being cast, a quick rising whoosh with a whispery crackle and
 - **Co to jest:** Dzwon w kaplicy na cmentarzu (gracz w niego uderza)
 - **Długość:** 4-6 s
 - **Format pliku:** `dzwon_kaplicy.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 6 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single strike of a large old church bell, deep and heavy, a long ringing decay with a slightly out-of-tune metallic shimmer, eerie, close, no voice, no music.
@@ -114,6 +124,7 @@ A single strike of a large old church bell, deep and heavy, a long ringing decay
 - **Co to jest:** Wróg zauważył gracza (kultyści, pasażerowie, topielcy, psy)
 - **Długość:** 0,7-1,2 s
 - **Format pliku:** `wrog_alarm.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Jeśli model zrobi słowa, zamień w prompcie man na creature. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A short guttural hostile growl and rasp of a zombie-like man noticing someone, aggressive, dry, no words, horror game creature sound.
@@ -123,6 +134,7 @@ A short guttural hostile growl and rasp of a zombie-like man noticing someone, a
 - **Co to jest:** Wróg trafiony
 - **Długość:** 0,4-0,6 s
 - **Format pliku:** `wrog_bol.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,6 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A short pained grunt of a zombie-like man being hit, a sharp grunt and a wet breath, dry, no words, horror game creature sound.
@@ -132,6 +144,7 @@ A short pained grunt of a zombie-like man being hit, a sharp grunt and a wet bre
 - **Co to jest:** Śmierć wroga
 - **Długość:** 1-1,5 s
 - **Format pliku:** `wrog_smierc.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A zombie-like man dying, a long rattling groan fading into a last wet gasp and a body slumping, dry, no words, horror game creature sound.
@@ -141,6 +154,7 @@ A zombie-like man dying, a long rattling groan fading into a last wet gasp and a
 - **Co to jest:** Rozerwanie ciała na strzępy
 - **Długość:** 0,8-1,2 s
 - **Format pliku:** `rozczlonkowanie.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60-70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A gory body bursting apart, a heavy wet splat with crunching bone and flesh pieces landing, brutal, over-the-top retro shooter gore, no voice, no music.
@@ -150,6 +164,7 @@ A gory body bursting apart, a heavy wet splat with crunching bone and flesh piec
 - **Co to jest:** Gwizdek zawiadowcy stacji (przywołuje topielców)
 - **Długość:** 1,5-2 s
 - **Format pliku:** `gwizdek_zawiadowcy.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A loud shrill railway station master whistle, two sharp blasts with a slightly sinister reverb, 1920s brass whistle, no voice, no music.
@@ -161,6 +176,7 @@ A loud shrill railway station master whistle, two sharp blasts with a slightly s
 - **Co to jest:** Wiatr (losowo w tle poziomów)
 - **Długość:** 5-8 s
 - **Format pliku:** `amb_wiatr.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 8 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 50-60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Ma nie mieć nagłych szczytów, bo będzie wchodzić w środku akcji. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 Cold wind howling through a ruined place at night, slow gusts rising and falling, hollow and lonely, no voice, no music, no sudden loud peak.
@@ -170,6 +186,7 @@ Cold wind howling through a ruined place at night, slow gusts rising and falling
 - **Co to jest:** Skrzypiące drewno lub zawias
 - **Długość:** 2-3 s
 - **Format pliku:** `amb_skrzypienie.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 3 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A slow creak of an old wooden door or beam under strain, long and drawn out, eerie, no voice, no music.
@@ -179,6 +196,7 @@ A slow creak of an old wooden door or beam under strain, long and drawn out, eer
 - **Co to jest:** Odległy dzwon
 - **Długość:** 6-8 s
 - **Format pliku:** `amb_dzwon.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 8 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single distant church bell tolling slowly, heard from far away across fog, long fade, eerie, no voice, no music.
@@ -188,6 +206,7 @@ A single distant church bell tolling slowly, heard from far away across fog, lon
 - **Co to jest:** Odległy jęk
 - **Długość:** 3-4 s
 - **Format pliku:** `amb_jek.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 4 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 50% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A distant low unsettling groan from somewhere deep underground, inhuman and slow, with a slight echo, no words, horror ambience.
@@ -197,6 +216,7 @@ A distant low unsettling groan from somewhere deep underground, inhuman and slow
 - **Co to jest:** Pukanie w drewno od środka
 - **Długość:** 1,5-2 s
 - **Format pliku:** `amb_pukanie.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Liczy się rytm: trzy uderzenia. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 Three slow muffled knocks on a wooden coffin lid from the inside, hollow, spaced about half a second apart, creepy, no voice, no music.
@@ -206,6 +226,7 @@ Three slow muffled knocks on a wooden coffin lid from the inside, hollow, spaced
 - **Co to jest:** Kapiąca woda
 - **Długość:** 0,7-1 s
 - **Format pliku:** `amb_kapanie.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 A single water drop falling into a puddle in a stone cellar, clear with a short echo, no voice, no music.
@@ -215,6 +236,7 @@ A single water drop falling into a puddle in a stone cellar, clear with a short 
 - **Co to jest:** Szepty
 - **Długość:** 3-5 s
 - **Format pliku:** `amb_szepty.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 50% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Ma nie zawierać zrozumiałych słów. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 Several indistinct whispering voices overlapping, breathy and sinister, no clear words, a dark room with slight reverb, horror ambience.
@@ -224,6 +246,7 @@ Several indistinct whispering voices overlapping, breathy and sinister, no clear
 - **Co to jest:** Poruszane łańcuchy
 - **Długość:** 2-3 s
 - **Format pliku:** `amb_lancuchy.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 3 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 Heavy rusty chains dragging and clinking on a stone floor, slow, metallic, no voice, no music.
@@ -233,6 +256,7 @@ Heavy rusty chains dragging and clinking on a stone floor, slow, metallic, no vo
 - **Co to jest:** Krakanie wrony
 - **Długość:** 2-3 s
 - **Format pliku:** `amb_wrona.wav` (lub .ogg / .mp3)
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 3 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
 Two harsh caws of a crow on a quiet night, slightly distant, with some echo, no music.
@@ -244,6 +268,7 @@ Two harsh caws of a crow on a quiet night, slightly distant, with some echo, no 
 - **Poziom:** Poziom 1: nocny pociąg
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_pociag.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 40-50%, Style Influence: 70-80%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Rytm kół ma być cichy i równy, bez perkusji. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
 Instrumental dark ambient, slow and tense. Deep drone, steady rhythmic clatter of train wheels on rails as a soft pulse, distant church bell now and then, low strings. 1920s horror atmosphere, no vocals, no drums, no melody that stands out, seamless loop.
@@ -253,6 +278,7 @@ Instrumental dark ambient, slow and tense. Deep drone, steady rhythmic clatter o
 - **Poziom:** Poziom 2: stacja bez nazwy
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_stacja.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50%, Style Influence: 70%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Pozytywka ma grać rzadko i wolno. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
 Instrumental dark ambient, empty railway station at night. Howling wind, a lonely out-of-tune music box melody played slowly, low drone, sparse metallic noises. Creepy, no vocals, no drums, seamless loop.
@@ -262,6 +288,7 @@ Instrumental dark ambient, empty railway station at night. Howling wind, a lonel
 - **Poziom:** Poziom 3: cmentarz przy torach
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_cmentarz.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 40%, Style Influence: 75%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Organy mają być głównym instrumentem. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
 Instrumental dark gothic ambient. Slow church organ chords, distant tolling bells, cold wind, low choir pad without words. Mournful and menacing, no vocals, no drums, seamless loop.
@@ -271,6 +298,7 @@ Instrumental dark gothic ambient. Slow church organ chords, distant tolling bell
 - **Poziom:** Poziom 4: zakład pogrzebowy
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_dom.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50%, Style Influence: 70%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Ma być cicho i niepokojąco, nie głośno. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
 Instrumental dark ambient with a funeral parlour feel. Slow detuned piano notes, low cello drone, quiet clock ticking, distant whispers. Unsettling and quiet, no vocals, no drums, seamless loop.
@@ -280,6 +308,7 @@ Instrumental dark ambient with a funeral parlour feel. Slow detuned piano notes,
 - **Poziom:** Poziom 5: mokradła
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_mokradla.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50-60%, Style Influence: 65-70%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Szukaj brzmienia podwodnego, wolnego i mglistego. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
 Instrumental dark ambient swamp at night. Deep underwater drone, slow dripping water, distant foghorn-like brass, croaking and bubbling sounds, a lonely bowed saw melody. Damp and hopeless, no vocals, no drums, seamless loop.
@@ -289,6 +318,7 @@ Instrumental dark ambient swamp at night. Deep underwater drone, slow dripping w
 - **Poziom:** Walka z bossem (wszystkie poziomy)
 - **Długość:** 60-120 s, w pętli
 - **Format pliku:** `muzyka_boss.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50%, Style Influence: 80%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Ten utwór ma być głośniejszy i wolno miażdżący, ale nadal bez wokalu. Tempo ok. 90 BPM. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
 Instrumental dark industrial horror combat music. Heavy slow pounding drums like a steam hammer, distorted low brass and strings, tense ostinato, metallic hits, a menacing church organ underneath. Aggressive and relentless, 90 bpm, no vocals, seamless loop.
