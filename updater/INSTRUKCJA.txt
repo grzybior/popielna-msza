@@ -16,6 +16,52 @@ ROG Ally / Bazzite (tryb pulpitu)
 Windows
   Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
 
+ROG ALLY: INSTALACJA I STEROWANIE KROK PO KROKU
+--------------------------------------------------------------
+Instalacja (raz):
+ 1. Przelacz Ally na tryb pulpitu: przycisk Steam > Zasilanie > "Przelacz na pulpit".
+ 2. W przegladarce otworz https://github.com/grzybior/popielna-msza/releases/latest
+    i pobierz Popielna_Msza_instalator.zip.
+ 3. W menedzerze plikow (Dolphin) kliknij zip prawym przyciskiem > "Wypakuj tutaj",
+    a potem przenies folder np. do Dokumentow. Nie usuwaj go po instalacji.
+ 4. Kliknij prawym przyciskiem PopielnaMsza.sh > Wlasciwosci > Uprawnienia i
+    zaznacz "Jest wykonywalny". (Albo w terminalu: chmod +x PopielnaMsza.sh)
+ 5. Pierwszy raz uruchom z terminala w tym folderze:  ./PopielnaMsza.sh
+    Pobierze sie UZDoom i Freedoom oraz gra (potrzebny internet, kilkaset MB).
+    Potem gra uruchomi sie sama. Od tej pory aktualizuje sie przy kazdym starcie.
+
+Dodanie do Steam (zeby grac w trybie konsoli):
+ 6. W trybie pulpitu otworz Steam > Gry > "Dodaj gre spoza Steam".
+ 7. Kliknij "Przegladaj", w polu typu plikow wybierz "Wszystkie pliki",
+    wskaz PopielnaMsza.sh i potem "Dodaj wybrane programy".
+ 8. Prawym przyciskiem na grze w bibliotece > Wlasciwosci: zmien nazwe na
+    "Popielna Msza". Jesli gra nie startuje, w polu "Cel" wpisz /bin/sh,
+    a w "Opcje uruchamiania" pelna sciezke do PopielnaMsza.sh w cudzyslowie.
+ 9. Wroc do trybu gry (ikona "Wroc do trybu gry" na pulpicie). Gra jest w Bibliotece
+    > Spoza Steam.
+
+Ustawienie kontrolera (Steam Input, raz):
+ 10. W bibliotece wybierz gre > ikona kontrolera > "Edytuj uklad" i ustaw
+     szablon "Klawiatura (WASD) i mysz". Potem zmien:
+
+     Lewa galka            ruch (W A S D)
+     Prawa galka           rozgladanie (mysz)
+     RT (prawy spust)      strzal / atak (lewy przycisk myszy)
+     LT (lewy spust)       atak alternatywny (prawy przycisk myszy)
+     RB                    nastepna bron (kolko myszy w gore)
+     LB                    poprzednia bron (kolko myszy w dol)
+     A                     uzyj / otworz / czytaj / potwierdz w menu (Enter)
+     B                     wstecz w menu (Backspace)
+     X                     magia lewej reki (F)
+     Y                     zdolnosc postaci (G)
+     Krzyzak               strzalki (menu, wybor ulepszen)
+     Przycisk Menu (≡)     menu gry (Esc)
+     Przycisk Widok (⧉)    mapa (Tab)
+
+     Ulepszenia po poziomie: krzyzak gora/dol wybiera, A potwierdza.
+     Ekrany fabularne: dowolny przycisk idzie dalej.
+ 11. Zapisz uklad ("Potwierdz"). Nazwy w Steamie moga sie troche roznic.
+
 2. FABULA
 --------------------------------------------------------------
 Rok 1928. Nocny pociag do granicy zatrzymuje sie w miasteczku, ktorego nie ma
@@ -53,9 +99,8 @@ Strzal / atak         lewy przycisk myszy (LPM)
 Atak alternatywny     prawy przycisk myszy (PPM)
 Magia (lewa reka)     F   (kosztuje mane, laduje sie z zabojstw)
 Zdolnosc postaci      G   (co 30 sekund)
-Uzyj / otworz / czytaj  spacja  (drzwi, notatki, ksiega, tabliczki)
+Uzyj / otworz / czytaj  spacja albo Enter  (drzwi, notatki, ksiega, tabliczki)
 Wybor broni           klawisze 1-5 lub kolko myszy
-Skok / kucanie        domyslnie Alt / C (zalezy od ustawien UZDoom)
 
 Klawisze mozna zmienic w menu: Opcje > Ustawienia sterowania > Popielna Msza
 (tam sa tez F i G). Pad dziala w UZDoom po podlaczeniu, ustawienia: Opcje >

@@ -5,3 +5,4 @@ alias pm_cast "netevent pm_cast"
 alias pm_ability "netevent pm_ability"
 defaultbind f pm_cast
 defaultbind g pm_ability
+defaultbind enter +use
