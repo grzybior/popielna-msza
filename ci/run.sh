@@ -16,6 +16,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         wagony) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
         mokradla) EXTRA=(+set playerclass Pustelnik +map MAP06) ;;
         ulepszenia) EXTRA=(+set playerclass Pustelnik +map MAP05) ;;
+        tommy) EXTRA=(+set playerclass Weteran +map MAP05) ;;
         dom) EXTRA=(+set playerclass Pustelnik +map MAP05) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;

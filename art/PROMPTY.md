@@ -1,6 +1,6 @@
 # Prompty do grafik: 71 plików
 
-> Stan prac: zrealizowane 66 z 71. Brakuje: intro4, intro5, intro6, intro7, bron_tommy
+> Stan prac: zrealizowane 71 z 71. Brakuje: nic
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -615,7 +615,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 67. intro4.jpg
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -624,7 +624,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 ## 68. intro5.jpg
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -633,7 +633,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 ## 69. intro6.jpg
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -642,7 +642,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 ## 71. intro7.jpg
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -651,7 +651,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 ## 70. bron_tommy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
