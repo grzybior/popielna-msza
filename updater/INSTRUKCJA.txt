@@ -40,27 +40,26 @@ Dodanie do Steam (zeby grac w trybie konsoli):
  9. Wroc do trybu gry (ikona "Wroc do trybu gry" na pulpicie). Gra jest w Bibliotece
     > Spoza Steam.
 
-Ustawienie kontrolera (Steam Input, raz):
- 10. W bibliotece wybierz gre > ikona kontrolera > "Edytuj uklad" i ustaw
-     szablon "Klawiatura (WASD) i mysz". Potem zmien:
+Ustawienie kontrolera (Steam Input):
+ 10. Nie musisz niczego zmieniac. Domyslny uklad Steama "Klawiatura (WASD) i mysz"
+     dziala z gra od razu. Przyciski akcji w tym ukladzie to:
 
-     Lewa galka            ruch (W A S D)
-     Prawa galka           rozgladanie (mysz)
-     RT (prawy spust)      strzal / atak (lewy przycisk myszy)
-     LT (lewy spust)       atak alternatywny (prawy przycisk myszy)
-     RB                    nastepna bron (kolko myszy w gore)
-     LB                    poprzednia bron (kolko myszy w dol)
-     A                     uzyj / otworz / czytaj / potwierdz w menu (Enter)
-     B                     wstecz w menu (Backspace)
-     X                     magia lewej reki (F)
-     Y                     zdolnosc postaci (G)
-     Krzyzak               strzalki (menu, wybor ulepszen)
-     Przycisk Menu (≡)     menu gry (Esc)
-     Przycisk Widok (⧉)    mapa (Tab)
+     A   spacja  = uzyj / otworz / czytaj / potwierdz w menu
+     B   klawisz E = uzyj (to samo co A)
+     X   klawisz R = zdolnosc postaci
+     Y   klawisz F = magia lewej reki
+     Lewa galka  ruch, prawa galka rozgladanie, RT strzal, LT atak alternatywny
+     Krzyzak     strzalki (menu i wybor ulepszen po poziomie)
+     Menu (≡)    menu gry (Esc)
 
-     Ulepszenia po poziomie: krzyzak gora/dol wybiera, A potwierdza.
-     Ekrany fabularne: dowolny przycisk idzie dalej.
- 11. Zapisz uklad ("Potwierdz"). Nazwy w Steamie moga sie troche roznic.
+     Bron zmieniasz bumperami LB/RB (jesli w Twoim ukladzie to nie dziala, patrz
+     nizej). Ulepszenia po poziomie: krzyzak gora/dol wybiera, A potwierdza.
+ 11. Jesli chcesz cos zmienic: w edytorze ukladu podswietl pole z nazwa klawisza
+     (np. "Klawisz R"), nacisnij A i wybierz inny klawisz z listy (kategoria
+     "Klawiatura"). Mozesz tez dotknac pola na ekranie. Przyciski Steama nie sa
+     zablokowane. Jesli zmiana nie dziala, wybierz inny szablon ("Gamepad z
+     joystickiem") i ustaw przyciski od nowa.
+ 12. Bumpery: w polu LB wybierz "Kolko myszy w dol", w polu RB "Kolko myszy w gore".
 
 2. FABULA
 --------------------------------------------------------------
@@ -98,8 +97,8 @@ Ruch / rozgladanie    WASD + mysz, albo lewa galka i prawa galka (pad)
 Strzal / atak         lewy przycisk myszy (LPM)
 Atak alternatywny     prawy przycisk myszy (PPM)
 Magia (lewa reka)     F   (kosztuje mane, laduje sie z zabojstw)
-Zdolnosc postaci      G   (co 30 sekund)
-Uzyj / otworz / czytaj  spacja albo Enter  (drzwi, notatki, ksiega, tabliczki)
+Zdolnosc postaci      G albo R   (co 30 sekund)
+Uzyj / otworz / czytaj  spacja, E albo Enter  (drzwi, notatki, ksiega, tabliczki)
 Wybor broni           klawisze 1-5 lub kolko myszy
 
 Klawisze mozna zmienic w menu: Opcje > Ustawienia sterowania > Popielna Msza
