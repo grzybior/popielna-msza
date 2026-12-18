@@ -888,6 +888,7 @@ class PMHandler : EventHandler
 
     override bool InputProcess(InputEvent e)
     {
+        if (page <= 0 && e.Type == InputEvent.Type_KeyDown && e.KeyScan == InputEvent.Key_Pad_Y) { EventHandler.SendNetworkEvent("pm_cast"); return true; }
         if (page <= 0 || e.Type != InputEvent.Type_KeyDown) return false;
         if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola
         if (upgMode)
@@ -963,21 +964,25 @@ class PMHandler : EventHandler
         let pl = PMPlayer(players[p].mo);
         if (!pl || pl.health <= 0) return;
 
-        if (e.Name == "pm_cast")
-        {
-            if (level.time < nextCast[p] || pl.CountInv("PMMana") < pl.SpellCost()) return;
-            pl.TakeInventory("PMMana", pl.SpellCost());
-            pl.CastSpell();
-            pl.A_StartSound("pm/cast", CHAN_BODY);
-            nextCast[p] = level.time + 12;
-            handUntil[p] = level.time + 9;
-        }
-        else if (e.Name == "pm_ability")
-        {
-            if (level.time < abilityReady[p]) return;
-            if (!UseAbility(pl)) return;
-            abilityReady[p] = level.time + 35 * (30 - 4 * pl.CountInv("PMUpgFocus"));
-        }
+        if (e.Name == "pm_cast") DoCast(p, pl);
+        else if (e.Name == "pm_ability") DoAbility(p, pl);
+    }
+
+    void DoCast(int p, PMPlayer pl)
+    {
+        if (level.time < nextCast[p] || pl.CountInv("PMMana") < pl.SpellCost()) return;
+        pl.TakeInventory("PMMana", pl.SpellCost());
+        pl.CastSpell();
+        pl.A_StartSound("pm/cast", CHAN_BODY);
+        nextCast[p] = level.time + 12;
+        handUntil[p] = level.time + 9;
+    }
+
+    void DoAbility(int p, PMPlayer pl)
+    {
+        if (level.time < abilityReady[p]) return;
+        if (!UseAbility(pl)) return;
+        abilityReady[p] = level.time + 35 * (30 - 4 * pl.CountInv("PMUpgFocus"));
     }
 
     bool UseAbility(PMPlayer pl)
@@ -1040,6 +1045,8 @@ class PMHandler : EventHandler
             {
                 let pi = players[i];
                 if ((pi.cmd.buttons & BT_USE) && !(pi.oldbuttons & BT_USE)) TryUse(i);
+                // pad: X (+reload) = zdolność, R na klawiaturze też
+                if ((pi.cmd.buttons & BT_RELOAD) && !(pi.oldbuttons & BT_RELOAD)) DoAbility(i, PMPlayer(pi.mo));
             }
         // w połowie życia grabarz woła pomoc
         if (arenaTag && level.time % 10 == 0)
