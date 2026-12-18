@@ -16,6 +16,20 @@ ROG Ally / Bazzite (tryb pulpitu)
 Windows
   Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
 
+STEROWANIE PADEM BEZ STEAM INPUT (natywne)
+--------------------------------------------------------------
+Jesli wylaczysz Steam Input dla gry (Wlasciwosci > Kontroler > Wylacz Steam
+Input), UZDoom obsluzy kontroler sam. Domyslnie:
+  Lewa galka  ruch            Prawa galka  rozgladanie
+  RT          strzal          LT           atak alternatywny
+  LB / RB     poprzednia / nastepna bron
+  A           uzyj / otworz / czytaj / potwierdz
+  X           zdolnosc postaci
+  Y           magia lewej reki
+  Start       menu            Back/View    mapa
+  Krzyzak     gora: bron 1, dol/lewo/prawo: przedmioty; w menu strzalki
+Zmiany: Opcje > Ustawienia sterowania / Konfiguracja kontrolera.
+
 ROG ALLY: INSTALACJA I STEROWANIE KROK PO KROKU
 --------------------------------------------------------------
 Instalacja (raz):
@@ -44,7 +58,7 @@ Ustawienie kontrolera (Steam Input):
  10. Nie musisz niczego zmieniac. Domyslny uklad Steama "Klawiatura (WASD) i mysz"
      dziala z gra od razu. Przyciski akcji w tym ukladzie to:
 
-     A   spacja  = uzyj / otworz / czytaj / potwierdz w menu
+     A   spacja  = uzyj / otworz / czytaj
      B   klawisz E = uzyj (to samo co A)
      X   klawisz R = zdolnosc postaci
      Y   klawisz F = magia lewej reki
@@ -97,8 +111,8 @@ Ruch / rozgladanie    WASD + mysz, albo lewa galka i prawa galka (pad)
 Strzal / atak         lewy przycisk myszy (LPM)
 Atak alternatywny     prawy przycisk myszy (PPM)
 Magia (lewa reka)     F   (kosztuje mane, laduje sie z zabojstw)
-Zdolnosc postaci      G albo R   (co 30 sekund)
-Uzyj / otworz / czytaj  spacja, E albo Enter  (drzwi, notatki, ksiega, tabliczki)
+Zdolnosc postaci      R albo G   (co 30 sekund)
+Uzyj / otworz / czytaj  E albo spacja  (drzwi, notatki, ksiega, tabliczki)
 Wybor broni           klawisze 1-5 lub kolko myszy
 
 Klawisze mozna zmienic w menu: Opcje > Ustawienia sterowania > Popielna Msza

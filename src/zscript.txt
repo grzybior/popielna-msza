@@ -1044,7 +1044,7 @@ class PMHandler : EventHandler
             if (playeringame[i] && players[i].mo && players[i].health > 0 && page <= 0)
             {
                 let pi = players[i];
-                if ((pi.cmd.buttons & BT_USE) && !(pi.oldbuttons & BT_USE)) TryUse(i);
+                if (((pi.cmd.buttons & BT_USE) && !(pi.oldbuttons & BT_USE)) || ((pi.cmd.buttons & BT_JUMP) && !(pi.oldbuttons & BT_JUMP))) TryUse(i);
                 // pad: X (+reload) = zdolność, R na klawiaturze też
                 if ((pi.cmd.buttons & BT_RELOAD) && !(pi.oldbuttons & BT_RELOAD)) DoAbility(i, PMPlayer(pi.mo));
             }
