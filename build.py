@@ -509,7 +509,7 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64, figure=None):
         for letter, f in zip('NOP', cells(gw, 3, 1)[0]):
             f = f.crop(f.getbbox()); f = f.resize((max(1, round(f.width*scale)), max(1, round(f.height*scale))), Image.LANCZOS)
             out(f'{prefix}{letter}0', f, k)
-    elif prefix == 'ZAWI':
+    elif prefix in ('ZAWI', 'MAYO', 'BELM'):
         for letter in 'NOP':
             out(f'{prefix}{letter}0', shade(figure('E')).resize(size, Image.LANCZOS), 1)
 enemy('KULT', 'kultysta', ROBE, SKIN, 'hood', 'gun')
@@ -535,6 +535,26 @@ def dog(p):
 enemy('RZEZ', 'rzeznik', (150, 142, 130, 255), (170, 130, 110, 255), 'none', 'cleaver', tall=100)
 enemy('TOPI', 'topielec', (84, 100, 70, 255), (130, 150, 120, 255), 'bald', 'hook', tall=68)
 enemy('ZAWI', 'zawiadowca', (22, 22, 28, 255), (200, 196, 184, 255), 'cap', 'gun', tall=108)
+def chest(p):
+    im, d = canvas(128, 96); hop = {'B': 6, 'C': 0, 'D': 6}.get(p, 0); wood = (120, 78, 40, 255); dark = (62, 38, 18, 255)
+    open_ = p in 'EFHIJ'
+    d.rectangle((24, 50-hop, 104, 88-hop), fill=wood, outline=dark, width=3)
+    for x in (40, 88): d.rectangle((x, 50-hop, x+6, 88-hop), fill=(80, 80, 76, 255))
+    if open_:
+        d.polygon([(24, 50-hop), (104, 50-hop), (110, 20-hop), (18, 20-hop)], fill=wood, outline=dark)
+        d.rectangle((28, 46-hop, 100, 56-hop), fill=(24, 4, 4, 255))
+        for x in range(30, 100, 10): d.polygon([(x, 46-hop), (x+5, 46-hop), (x+2, 54-hop)], fill=(232, 224, 200, 255)); d.polygon([(x, 56-hop), (x+5, 56-hop), (x+2, 48-hop)], fill=(232, 224, 200, 255))
+        d.ellipse((46, 52-hop, 56, 60-hop), fill=(255, 214, 60, 255)); d.ellipse((72, 52-hop, 82, 60-hop), fill=(255, 214, 60, 255))
+    else:
+        d.rectangle((24, 36-hop, 104, 52-hop), fill=(138, 90, 46, 255), outline=dark, width=3)
+        d.rectangle((58, 44-hop, 70, 56-hop), fill=(200, 170, 60, 255))
+    return im
+enemy('WAIL', 'placzka', (200, 200, 210, 255), (214, 214, 224, 255), 'none', 'none', tall=66)
+enemy('MIMI', 'mimik', (120, 78, 40, 255), SKIN, 'none', 'none', tall=40, figure=chest)
+enemy('SHAD', 'cien', (20, 20, 30, 255), (60, 60, 80, 255), 'hood', 'none', tall=68)
+enemy('SURG', 'chirurg', (210, 214, 206, 255), (200, 170, 150, 255), 'bald', 'cleaver', tall=72)
+enemy('BELM', 'dzwonnik', (74, 60, 44, 255), (150, 130, 110, 255), 'hood', 'none', tall=112)
+enemy('MAYO', 'burmistrz', (36, 30, 40, 255), (190, 176, 160, 255), 'bowler', 'gun', tall=88)
 enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
 
 # ---------- cmentarz: ozdoby, ręce, klucze ----------
@@ -747,7 +767,7 @@ def intro(n):
         d.ellipse((290, 262, 350, 322), fill=(130, 14, 14, 255)); d.ellipse((306, 278, 334, 306), outline=(220, 180, 100, 255), width=4)
         d.polygon([(260, 220), (290, 90), (320, 40), (350, 90), (380, 220)], fill=(10, 4, 10, 255))
     im.save(f'pk3/graphics/intro{n}.png')
-for n in (1, 2, 3, 4, 5, 6, 7): intro(n)
+for n in (1, 2, 3, 4, 5, 6, 7, 8): intro(n)
 
 # ---------- dźwięki ----------
 def snd(name, dur, freq, noisy, decay):

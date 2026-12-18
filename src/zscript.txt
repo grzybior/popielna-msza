@@ -595,6 +595,190 @@ class PMStationmaster : PMCultist
     XDeath: Goto Death;
     }
 }
+// ===== Rozdział II =====
+// Płaczka: krzyk rzuca graczem i boli z daleka.
+class PMWailer : PMCultist
+{
+    Default { Health 60; Speed 6; Radius 18; Height 56; MaxTargetRange 520; PainChance 140; Obituary "%o ogłuchł na zawsze."; }
+    action void PM_Scream()
+    {
+        A_StartSound("pm/see", CHAN_VOICE, CHANF_OVERLAP, 1.0, ATTN_NONE);
+        A_QuakeEx(3, 3, 0, 25, 0, 600, "", QF_RELATIVE | QF_SCALEDOWN);
+        if (target && CheckSight(target) && Distance2D(target) < 520)
+        {
+            target.DamageMobj(self, self, 9, "Normal");
+            double a = AngleTo(target);
+            target.Thrust(14, a);
+        }
+    }
+    States
+    {
+    Spawn: WAIL AB 10 A_Look; Loop;
+    See: WAIL AABBCCDD 5 A_Chase; Loop;
+    Melee: WAIL E 10 A_FaceTarget; WAIL F 6 A_CustomMeleeAttack(random(2, 4) * 3, "pm/stab"); WAIL E 10; Goto See;
+    Missile: WAIL E 22 A_FaceTarget; WAIL F 14 PM_Scream(); WAIL E 26; Goto See;
+    Pain: WAIL G 4; WAIL G 4 A_Pain; Goto See;
+    Death: WAIL H 6 A_Scream; WAIL I 6 A_NoBlocking; WAIL J -1 PM_Drop(); Stop;
+    XDeath: WAIL K 5 A_StartSound("pm/gib"); WAIL L 5 A_NoBlocking; WAIL M -1 PM_Drop(); Stop;
+    }
+}
+// Mimik: skrzynia, która gryzie.
+class PMMimic : PMCultist
+{
+    Default { Health 130; Speed 11; Radius 20; Height 36; MeleeRange 60; PainChance 100; +AMBUSH; Obituary "%o otworzył skrzynię."; }
+    States
+    {
+    Spawn: MIMI A 4 A_LookEx(LOF_NOSOUNDCHECK, 0, 140, 0, 360, "Wake"); Loop;
+    Wake: MIMI E 6 A_StartSound("pm/stab"); MIMI F 6 A_FaceTarget; Goto See;
+    See: MIMI BBCCDD 3 A_Chase; Loop;
+    Melee: MIMI E 6 A_FaceTarget; MIMI F 6 A_CustomMeleeAttack(random(3, 5) * 4, "pm/stab"); MIMI E 6; Goto See;
+    Missile:
+        MIMI E 8 A_FaceTarget;
+        MIMI F 12 { A_FaceTarget(); Thrust(15, angle); vel.z = 6; }
+        MIMI E 6 { if (target && Distance3D(target) < 80) target.DamageMobj(self, self, 14, "Normal"); }
+        Goto See;
+    Pain: MIMI G 3; MIMI G 3 A_Pain; Goto See;
+    Death: MIMI H 6 A_Scream; MIMI I 6 A_NoBlocking; MIMI J -1 PM_Drop(); Stop;
+    XDeath: MIMI K 5 A_StartSound("pm/gib"); MIMI L 5 A_NoBlocking; MIMI M -1 PM_Drop(); Stop;
+    }
+}
+// Cień: znika i uderza od tyłu.
+class PMShade : PMCultist
+{
+    Default { Health 55; Speed 9; Radius 16; Height 56; PainChance 90; RenderStyle "Translucent"; Alpha 0.65; MaxTargetRange 600; Obituary "%o nie zauważył cienia za sobą."; }
+    States
+    {
+    Spawn: SHAD AB 10 A_Look; Loop;
+    See: SHAD AABBCCDD 4 A_Chase; Loop;
+    Melee: SHAD E 6 A_FaceTarget; SHAD F 6 A_CustomMeleeAttack(random(3, 5) * 3, "pm/stab"); SHAD E 8; Goto See;
+    Missile:
+        SHAD E 12 { A_FaceTarget(); A_SetRenderStyle(0.15, STYLE_Translucent); A_StartSound("pm/cast", CHAN_BODY); }
+        SHAD E 6 { A_Warp(AAPTR_TARGET, -64, 0, 0, 180, WARPF_NOCHECKPOSITION); A_FaceTarget(); }
+        SHAD F 6 { A_SetRenderStyle(0.65, STYLE_Translucent); if (target && Distance3D(target) < 100) target.DamageMobj(self, self, 14, "Normal"); A_StartSound("pm/stab"); }
+        SHAD E 18;
+        Goto See;
+    Pain: SHAD G 4; SHAD G 4 A_Pain; Goto See;
+    Death: SHAD H 6 A_Scream; SHAD I 6 A_NoBlocking; SHAD J -1 PM_Drop(); Stop;
+    XDeath: SHAD K 5 A_StartSound("pm/gib"); SHAD L 5 A_NoBlocking; SHAD M -1 PM_Drop(); Stop;
+    }
+}
+class PMScalpel : PMCleaver
+{
+    Default { Speed 18; DamageFunction 11; +SEEKERMISSILE; }
+    States { Spawn: CLVR AB 2 A_SeekerMissile(8, 12); Loop; Death: CLVR A 6; Stop; }
+}
+// Hak chirurga: łapie i przyciąga gracza.
+class PMHook : PMCleaver
+{
+    Default { Speed 28; DamageFunction 6; }
+    override int DoSpecialDamage(Actor victim, int damage, Name damagetype)
+    {
+        if (target)
+        {
+            Vector2 d = (target.pos.xy - victim.pos.xy);
+            if (d.Length() > 1) victim.vel.xy = d / d.Length() * 34;
+        }
+        return damage;
+    }
+}
+// Chirurg: skalpele, hak, piła.
+class PMSurgeon : PMCultist
+{
+    Default { Health 120; Speed 8; Radius 20; Height 60; MeleeRange 84; PainChance 90; Obituary "%o poszedł pod nóż."; }
+    States
+    {
+    Spawn: SURG AB 10 A_Look; Loop;
+    See: SURG AABBCCDD 4 A_Chase; Loop;
+    Melee: SURG E 8 A_FaceTarget; SURG F 6 A_CustomMeleeAttack(random(4, 6) * 3, "pm/stab"); SURG E 8; Goto See;
+    Missile:
+        SURG E 12 A_FaceTarget;
+        SURG F 6 { if (random(0, 2) == 0) A_SpawnProjectile("PMHook", 40, 0, 0); else { A_SpawnProjectile("PMScalpel", 40, 0, -8); A_SpawnProjectile("PMScalpel", 40, 0, 8); } }
+        SURG E 24;
+        Goto See;
+    Pain: SURG G 4; SURG G 4 A_Pain; Goto See;
+    Death: SURG H 6 A_Scream; SURG I 6 A_NoBlocking; SURG J -1 PM_Drop(); Stop;
+    XDeath: SURG K 5 A_StartSound("pm/gib"); SURG L 5 A_NoBlocking; SURG M -1 PM_Drop(); Stop;
+    }
+}
+class PMShock : PMClod
+{
+    Default { Speed 12; DamageFunction 11; +FLOORHUGGER; }
+}
+// Bazowa klasa bossów rozdziału II.
+class PMBoss2 : PMCultist
+{
+    int phase;
+    Default { +BOSS; Radius 26; Height 92; PainChance 24; GibHealth 9000; Speed 8; MeleeRange 92; }
+    action void PM_Summon(String cls, int n)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            double a = angle + 360.0 / n * i + 30;
+            let m = Actor.Spawn(cls, pos + (cos(a) * 120, sin(a) * 120, 0));
+            if (!m) continue;
+            if (!m.TestMobjLocation()) { m.ClearCounters(); m.Destroy(); continue; }
+            Actor.Spawn("TeleportFog", m.pos);
+            m.target = target;
+            m.SetState(m.SeeState);
+        }
+        A_StartSound("pm/whistle", CHAN_AUTO, CHANF_OVERLAP, 0.9, ATTN_NONE);
+    }
+    action state PM_Phase()
+    {
+        if (health < invoker.SpawnHealth() * (3 - invoker.phase) / 4 && invoker.phase < 3) { invoker.phase++; return ResolveState("Summon"); }
+        return ResolveState(null);
+    }
+}
+// Dzwonnik: uderzenie w dzwon wysyła fale uderzeniowe dookoła.
+class PMBellman : PMBoss2
+{
+    Default { Health 1500; Height 100; Tag "Dzwonnik"; Obituary "%o ogłuchł od dzwonu."; }
+    action void PM_Slam()
+    {
+        A_StartSound("pm/amb_bell", CHAN_AUTO, CHANF_OVERLAP, 1.0, ATTN_NONE);
+        A_QuakeEx(4, 4, 0, 30, 0, 900, "", QF_RELATIVE | QF_SCALEDOWN);
+        for (int i = 0; i < 12; i++) A_SpawnProjectile("PMShock", 4, 0, i * 30);
+    }
+    States
+    {
+    Spawn: BELM AB 10 A_Look; Loop;
+    See: BELM AABBCCDD 4 A_Chase; Loop;
+    Melee: BELM E 12 A_FaceTarget; BELM F 8 A_CustomMeleeAttack(random(6, 9) * 5, "pm/stab"); BELM E 8; Goto See;
+    Missile:
+        BELM N 0 PM_Phase();
+        BELM E 22 A_FaceTarget;
+        BELM F 12 PM_Slam();
+        BELM E 26;
+        Goto See;
+    Summon: BELM N 14 A_FaceTarget; BELM O 16 PM_Summon("PMShade", 3); BELM P 14; Goto See;
+    Pain: BELM G 3; BELM G 3 A_Pain; Goto See;
+    Death: BELM H 12 A_Scream; BELM I 12 A_NoBlocking; BELM J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
+// Burmistrz: strzela z dubeltówki i woła kultystów.
+class PMMayor : PMBoss2
+{
+    Default { Health 1100; Tag "Burmistrz"; Obituary "%o został wezwany do ratusza."; }
+    States
+    {
+    Spawn: MAYO AB 10 A_Look; Loop;
+    See: MAYO AABBCCDD 3 A_Chase; Loop;
+    Melee: MAYO E 10 A_FaceTarget; MAYO F 8 A_CustomMeleeAttack(random(5, 8) * 5, "pm/stab"); MAYO E 8; Goto See;
+    Missile:
+        MAYO N 0 PM_Phase();
+        MAYO E 18 A_FaceTarget;
+        MAYO F 6 Bright { A_FaceTarget(); A_StartSound("pm/shot_shotgun", CHAN_WEAPON); A_CustomBulletAttack(14, 3, 7, 6); }
+        MAYO E 18;
+        MAYO F 6 Bright { A_FaceTarget(); A_StartSound("pm/shot_shotgun", CHAN_WEAPON); A_CustomBulletAttack(14, 3, 7, 6); }
+        MAYO E 20;
+        Goto See;
+    Summon: MAYO N 14 A_FaceTarget; MAYO O 16 PM_Summon("PMCultist", 3); MAYO P 14; Goto See;
+    Pain: MAYO G 3; MAYO G 3 A_Pain; Goto See;
+    Death: MAYO H 12 A_Scream; MAYO I 12 A_NoBlocking; MAYO J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
 // Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
 class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
 class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
@@ -742,6 +926,12 @@ class PMHandler : EventHandler
             if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
             else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
         }
+        else if (m ~== "MAP07")
+        {
+            if (id == 1) ShowText("Plakat przy bramie", "Obwieszczenie: od dnia mszy wszyscy mieszkańcy zobowiązani są do obecności. Nieobecność jest uznawana za śmierć. Burmistrz.");
+            else if (id == 2) ShowText("Recepta", "Dla pana Wilka: krople na sen, co noc, aż przestanie słyszeć dzwony. Jeśli dzwony nadal słychać, dawkę podwoić i zamknąć okiennice.");
+            else ShowText("Skrzynia z targu", "Nie otwierać skrzyń, które ruszają się po zmroku. Zdarza się, że sprzedawca zostaje w środku. Zamek nie służy do tego, żeby coś wpuścić.");
+        }
         else if (m ~== "MAP06")
         {
             if (id == 1) ShowText("Tablica przy brzegu", "Tory dalej toną. Kto widzi światło na wodzie, niech nie idzie za nim, bo to latarnia zwrotniczego, a zwrotniczy nikogo jeszcze nie wyprowadził.");
@@ -810,7 +1000,7 @@ class PMHandler : EventHandler
 
     void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
     {
-        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster" };
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor" };
         Array<Actor> spots;
         let it = ThinkerIterator.Create("PMSpot");
         Actor s;
@@ -825,7 +1015,7 @@ class PMHandler : EventHandler
             Actor.Spawn("TeleportFog", m.pos);
             if (who) { m.target = who; m.angle = m.AngleTo(who); m.SetState(m.SeeState); }
             if (closeTag > 0) arena.Push(m);
-            if (m is "PMConductor" || m is "PMGravedigger" || m is "PMButcher" || m is "PMStationmaster") bossMusic = true;
+            if (m.bBoss) bossMusic = true;
             spawned++;
             s.Destroy();
         }
@@ -857,7 +1047,7 @@ class PMHandler : EventHandler
         bells = 0; showSum = false; upgMode = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
-        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06") { page = 1; pages = 1; }
+        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07") { page = 1; pages = 1; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
 
@@ -1083,7 +1273,12 @@ class PMHandler : EventHandler
             level.ExecuteSpecial(11, null, null, false, 30, 16);
             Console.MidPrint(newsmallfont, "Zawiadowca zszedł z posterunku. Trzecia pieczęć jest wasza.");
         }
-        if (e.Thing is "PMButcher" || e.Thing is "PMGravedigger" || e.Thing is "PMConductor" || e.Thing is "PMStationmaster") EndBoss();
+        if (e.Thing is "PMBoss2")
+        {
+            level.ExecuteSpecial(11, null, null, false, 30, 16);
+            Console.MidPrint(newsmallfont, e.Thing.GetTag() .. " nie żyje. Droga wolna.");
+        }
+        if (e.Thing.bBoss) EndBoss();
         if (e.Thing is "PMConductor")
         {
             level.ExecuteSpecial(11, null, null, false, 30, 16);
@@ -1167,6 +1362,7 @@ class PMHandler : EventHandler
         }
         else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
         else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
+        else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu na gości, którzy przeżyli pociąg."; }
         else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć zatonęła razem z posterunkiem zwrotniczego. Woda stoi tu od 1923, a utopieni nadal czekają na pociąg. Nad semaforem pali się czerwone światło. Zawiadowca jeszcze nie skończył służby."; }
         else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Pieczęć grabarza ma wasze imię wyryte w metalu. Drugą trzyma właściciel zakładu pogrzebowego, który podobno nigdy nie pochował nikogo, kto nie chciał zostać. W oknach pali się światło."; }
         else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }

@@ -49,6 +49,12 @@ DoomEdNums
     15028 = PMButcher
     15035 = PMDrowned
     15036 = PMStationmaster
+    15037 = PMWailer
+    15038 = PMMimic
+    15039 = PMShade
+    15040 = PMSurgeon
+    15041 = PMBellman
+    15042 = PMMayor
     15029 = PMNote
     15030 = PMLedger
     15031 = PMPlate1
@@ -101,9 +107,17 @@ map MAP05 "Zakład Hollowaya"
     Music = "music/mus_dom.ogg"
     NoIntermission
 }
-map MAP06 "Mokradła"
+map MAP07 "Rynek Popiołów"
 {
     next = "MAP03"
+    sky1 = "PMSKY"
+    Fade = "18 14 12"
+    Music = "music/mus_rynek.ogg"
+    NoIntermission
+}
+map MAP06 "Mokradła"
+{
+    next = "MAP07"
     sky1 = "PMSKY"
     Fade = "14 20 16"
     Music = "music/mus_mokradla.ogg"
