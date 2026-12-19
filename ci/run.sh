@@ -20,6 +20,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         padkeys) EXTRA=(+map MAP01) ;;
         rynek) EXTRA=(+set playerclass Weteran +map MAP07) ;;
         wrogowie2) EXTRA=(+set playerclass Weteran +map MAP07) ;;
+        szpital) EXTRA=(+set playerclass Weteran +map MAP08) ;;
         dom) EXTRA=(+set playerclass Pustelnik +map MAP05) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;

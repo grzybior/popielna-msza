@@ -2,6 +2,7 @@
 KINDS = {  # podłoga, sufit, ściana, flat podłogi, flat sufitu
     'car':   (0, 88, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
     'room':  (0, 104, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
+    'ward':  (0, 112, 'PMTILE', 'PMTFLOOR', 'PMCEIL'),
     'plat':  (0, 200, 'PMBRICK', 'PMCOBBLE', 'F_SKY1'),
     'link':  (0, 80, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
     'door':  (0, 0, 'PMWOOD', 'PMFLOOR', 'PMCEIL'),
@@ -24,7 +25,7 @@ class Map:
     def __init__(self): self.sectors = []; self.rects = []; self.things = []; self.exit_x = None
     def area(self, x1, y1, x2, y2, kind, light=160, wall=None, floor=None, ceil=None, tag=0, secret=False, lock=1):
         f, c, w, ff, cf = KINDS[kind]
-        if kind == 'room': light = max(light, 140)
+        if kind in ('room', 'ward'): light = max(light, 140)
         if floor is not None:      # przesunięcie całego sektora w pionie
             c = floor + (c - f) if ceil is None else ceil; f = floor
         elif ceil is not None: c = ceil
@@ -228,5 +229,6 @@ exec(open('map_cmentarz.py', encoding='utf-8').read())
 exec(open('map_dom.py', encoding='utf-8').read())
 exec(open('map_mokradla.py', encoding='utf-8').read())
 exec(open('map_rynek.py', encoding='utf-8').read())
+exec(open('map_szpital.py', encoding='utf-8').read())
 
 m = Map(); m.area(0, 0, 256, 256, 'room', 64); m.add(1, 128, 128, 0); m.write('MAP03')

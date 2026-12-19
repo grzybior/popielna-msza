@@ -225,6 +225,17 @@ for c in (0, 1):
         d.ellipse((x+8, y+4, x+24, y+20), fill=(178, 168, 140))
         for ex in (x+11, x+18): d.ellipse((ex, y+9, ex+3, y+13), fill=(10, 6, 6))
 texture('PMCRYPT', cr, 128, 128, 'tex_krypta')
+ti = surf(128, 128, (176, 188, 176), 6, 8); d = ImageDraw.Draw(ti)
+for r in range(4):
+    for c in range(4): bevel(d, (c*32+1, r*32+1, c*32+30, r*32+30), (214, 224, 214), (96, 110, 98))
+for x, y, w2, h2 in ((20, 40, 8, 40), (70, 10, 6, 28), (96, 70, 10, 36)): d.rectangle((x, y, x+w2, y+h2), fill=(110, 30, 26))   # zacieki krwi
+d.rectangle((0, 100, 127, 108), fill=(54, 96, 84))
+texture('PMTILE', ti, 128, 128, 'tex_kafle')
+tf = surf(128, 128, (150, 160, 150), 6, 8); d = ImageDraw.Draw(tf)
+for r in range(4):
+    for c in range(4): d.rectangle((c*32, r*32, c*32+31, r*32+31), fill=(196, 204, 196) if (r+c) % 2 == 0 else (78, 96, 88))
+flat('PMTFLOOR', tf, 'tex_podloga_szpital')
+
 crk = brick(128, 128); d = ImageDraw.Draw(crk); pts = [(62, 4), (70, 26), (56, 44), (72, 66), (58, 88), (66, 122)]
 d.line(pts, fill=(6, 3, 3), width=6)
 for a_, b_ in (((56, 44), (30, 52)), ((72, 66), (100, 58)), ((58, 88), (38, 104)), ((70, 26), (92, 18))): d.line((a_, b_), fill=(6, 3, 3), width=3)
@@ -509,7 +520,7 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64, figure=None):
         for letter, f in zip('NOP', cells(gw, 3, 1)[0]):
             f = f.crop(f.getbbox()); f = f.resize((max(1, round(f.width*scale)), max(1, round(f.height*scale))), Image.LANCZOS)
             out(f'{prefix}{letter}0', f, k)
-    elif prefix in ('ZAWI', 'MAYO', 'BELM'):
+    elif prefix in ('ZAWI', 'MAYO', 'BELM', 'DOCT'):
         for letter in 'NOP':
             out(f'{prefix}{letter}0', shade(figure('E')).resize(size, Image.LANCZOS), 1)
 enemy('KULT', 'kultysta', ROBE, SKIN, 'hood', 'gun')
@@ -554,6 +565,7 @@ enemy('MIMI', 'mimik', (120, 78, 40, 255), SKIN, 'none', 'none', tall=40, figure
 enemy('SHAD', 'cien', (20, 20, 30, 255), (60, 60, 80, 255), 'hood', 'none', tall=68)
 enemy('SURG', 'chirurg', (210, 214, 206, 255), (200, 170, 150, 255), 'bald', 'cleaver', tall=72)
 enemy('BELM', 'dzwonnik', (74, 60, 44, 255), (150, 130, 110, 255), 'hood', 'none', tall=112)
+enemy('DOCT', 'doktor', (216, 218, 210, 255), (196, 170, 150, 255), 'bald', 'cleaver', tall=96)
 enemy('MAYO', 'burmistrz', (36, 30, 40, 255), (190, 176, 160, 255), 'bowler', 'gun', tall=88)
 enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
 
@@ -767,7 +779,7 @@ def intro(n):
         d.ellipse((290, 262, 350, 322), fill=(130, 14, 14, 255)); d.ellipse((306, 278, 334, 306), outline=(220, 180, 100, 255), width=4)
         d.polygon([(260, 220), (290, 90), (320, 40), (350, 90), (380, 220)], fill=(10, 4, 10, 255))
     im.save(f'pk3/graphics/intro{n}.png')
-for n in (1, 2, 3, 4, 5, 6, 7, 8): intro(n)
+for n in (1, 2, 3, 4, 5, 6, 7, 8, 9): intro(n)
 
 # ---------- dźwięki ----------
 def snd(name, dur, freq, noisy, decay):

@@ -779,6 +779,27 @@ class PMMayor : PMBoss2
     XDeath: Goto Death;
     }
 }
+// Doktor Łazarz: hak, skalpele i pomocnicy z sali operacyjnej.
+class PMDoctor : PMBoss2
+{
+    Default { Health 1300; Tag "Doktor Łazarz"; Obituary "%o nie przeżył zabiegu."; }
+    States
+    {
+    Spawn: DOCT AB 10 A_Look; Loop;
+    See: DOCT AABBCCDD 3 A_Chase; Loop;
+    Melee: DOCT E 10 A_FaceTarget; DOCT F 8 A_CustomMeleeAttack(random(6, 9) * 4, "pm/stab"); DOCT E 8; Goto See;
+    Missile:
+        DOCT N 0 PM_Phase();
+        DOCT E 16 A_FaceTarget;
+        DOCT F 6 { if (random(0, 2) == 0) A_SpawnProjectile("PMHook", 50, 0, 0); else { for (int i = -2; i <= 2; i++) A_SpawnProjectile("PMScalpel", 50, 0, i * 7); } }
+        DOCT E 26;
+        Goto See;
+    Summon: DOCT N 14 A_FaceTarget; DOCT O 16 PM_Summon("PMSurgeon", 2); DOCT P 14; Goto See;
+    Pain: DOCT G 3; DOCT G 3 A_Pain; Goto See;
+    Death: DOCT H 12 A_Scream; DOCT I 12 A_NoBlocking; DOCT J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
 // Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
 class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
 class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
@@ -926,6 +947,12 @@ class PMHandler : EventHandler
             if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
             else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
         }
+        else if (m ~== "MAP08")
+        {
+            if (id == 1) ShowText("Tablica przy recepcji", "Godziny odwiedzin: całą dobę. Godziny wypisów: brak. Prosimy nie odpowiadać na pytania pacjentów, którzy nie mają ust.");
+            else if (id == 2) ShowText("Karta pacjenta", "Pacjent 14 został pozszywany z pacjentem 15 w celu oszczędzenia łóżka. Obaj skarżą się teraz na te same bóle i mówią jednym głosem.");
+            else ShowText("Notatka doktora", "Śmierć jest tylko niedoborem szwów. Dziś udało mi się wskrzesić pana Wilka na dwie godziny. Płakał przez obie. Muszę poprawić technikę.");
+        }
         else if (m ~== "MAP07")
         {
             if (id == 1) ShowText("Plakat przy bramie", "Obwieszczenie: od dnia mszy wszyscy mieszkańcy zobowiązani są do obecności. Nieobecność jest uznawana za śmierć. Burmistrz.");
@@ -1000,7 +1027,7 @@ class PMHandler : EventHandler
 
     void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
     {
-        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor" };
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor", "PMDoctor" };
         Array<Actor> spots;
         let it = ThinkerIterator.Create("PMSpot");
         Actor s;
@@ -1047,7 +1074,7 @@ class PMHandler : EventHandler
         bells = 0; showSum = false; upgMode = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
-        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07") { page = 1; pages = 1; }
+        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08") { page = 1; pages = 1; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
 
@@ -1362,6 +1389,7 @@ class PMHandler : EventHandler
         }
         else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
         else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
+        else if (level.mapname ~== "MAP08") { img = "graphics/intro9.png"; title = "Szpital Świętego Łazarza"; body = "Burmistrz miał rację w jednym: ci, którzy przeżyli pociąg, nie przeżyją długo, jeśli ktoś ich nie złata. W szpitalu za ratuszem pali się światło w każdym oknie. Doktor Łazarz przyjmuje wszystkich i nikogo nie wypisuje."; }
         else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu na gości, którzy przeżyli pociąg."; }
         else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć zatonęła razem z posterunkiem zwrotniczego. Woda stoi tu od 1923, a utopieni nadal czekają na pociąg. Nad semaforem pali się czerwone światło. Zawiadowca jeszcze nie skończył służby."; }
         else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Pieczęć grabarza ma wasze imię wyryte w metalu. Drugą trzyma właściciel zakładu pogrzebowego, który podobno nigdy nie pochował nikogo, kto nie chciał zostać. W oknach pali się światło."; }
