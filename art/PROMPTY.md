@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 71 z 98. Brakuje: placzka_chod, placzka_atak, placzka_smierc, placzka_strzepy, mimik_chod, mimik_atak, mimik_smierc, mimik_strzepy, cien_chod, cien_atak, cien_smierc, cien_strzepy, chirurg_chod, chirurg_atak, chirurg_smierc, chirurg_strzepy, dzwonnik_chod, dzwonnik_atak, dzwonnik_smierc, dzwonnik_strzepy, burmistrz_chod, burmistrz_atak, burmistrz_smierc, burmistrz_strzepy, burmistrz_gwizdek, dzwonnik_gwizdek, intro8
+> Stan prac: zrealizowane 71 z 104. Brakuje: placzka_chod, placzka_atak, placzka_smierc, placzka_strzepy, mimik_chod, mimik_atak, mimik_smierc, mimik_strzepy, cien_chod, cien_atak, cien_smierc, cien_strzepy, chirurg_chod, chirurg_atak, chirurg_smierc, chirurg_strzepy, dzwonnik_chod, dzwonnik_atak, dzwonnik_smierc, dzwonnik_strzepy, doktor_chod, doktor_atak, doktor_smierc, doktor_strzepy, burmistrz_chod, burmistrz_atak, burmistrz_smierc, burmistrz_strzepy, burmistrz_gwizdek, dzwonnik_gwizdek, doktor_gwizdek, intro9, intro8
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -822,7 +822,39 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: the Bellringer, a boss enemy: an enormous hunched man in a rotten brown monk robe with a rope belt, a huge cracked bronze church bell fused to his back, thick arms wrapped in chains, bare scarred head, one eye sewn shut, carrying a heavy iron clapper like a mace, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 92. burmistrz_chod.png
+## 92. doktor_chod.png
+
+**Status: BRAK**
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: Doctor Lazarus, a boss enemy: a tall gaunt man in a blood-soaked white surgeon coat over a dark suit, a rubber apron covered with stitched-on patches of different skin, a surgeon head mirror, round bloodied glasses, long thin fingers with surgical thread hanging from them, a large steel hook on a chain in his right hand and a bandolier of scalpels across his chest, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 93. doktor_atak.png
+
+**Status: BRAK**
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: Doctor Lazarus, a boss enemy: a tall gaunt man in a blood-soaked white surgeon coat over a dark suit, a rubber apron covered with stitched-on patches of different skin, a surgeon head mirror, round bloodied glasses, long thin fingers with surgical thread hanging from them, a large steel hook on a chain in his right hand and a bandolier of scalpels across his chest, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 raising the hook, 2 throwing scalpels with his arm extended, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 94. doktor_smierc.png
+
+**Status: BRAK**
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: Doctor Lazarus, a boss enemy: a tall gaunt man in a blood-soaked white surgeon coat over a dark suit, a rubber apron covered with stitched-on patches of different skin, a surgeon head mirror, round bloodied glasses, long thin fingers with surgical thread hanging from them, a large steel hook on a chain in his right hand and a bandolier of scalpels across his chest, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 95. doktor_strzepy.png
+
+**Status: BRAK**
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: Doctor Lazarus, a boss enemy: a tall gaunt man in a blood-soaked white surgeon coat over a dark suit, a rubber apron covered with stitched-on patches of different skin, a surgeon head mirror, round bloodied glasses, long thin fingers with surgical thread hanging from them, a large steel hook on a chain in his right hand and a bandolier of scalpels across his chest, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 96. burmistrz_chod.png
 
 **Status: BRAK**
 
@@ -830,7 +862,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 5 equal rows, aspect ratio 4:5. Character: the Mayor, a boss enemy: a portly man in a black frock coat with a gold mayoral chain, a tall top hat, a grey waxy face with a grin that is too wide, white gloves and a double-barrel shotgun with brass engraving, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The 4 columns are a walk cycle and the leg positions must be clearly different in every column: column 1 left foot far forward and right foot far back, a wide stride; column 2 feet passing each other, right knee bent and lifted; column 3 right foot far forward and left foot far back, a wide stride; column 4 feet passing each other, left knee bent and lifted. The 5 rows are viewing directions: row 1 facing the viewer; row 2 turned 45 degrees towards the left side of the image; row 3 side profile facing the left side of the image; row 4 seen from behind, turned 45 degrees towards the left side of the image; row 5 seen directly from behind. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 93. burmistrz_atak.png
+## 97. burmistrz_atak.png
 
 **Status: BRAK**
 
@@ -838,7 +870,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Character: the Mayor, a boss enemy: a portly man in a black frock coat with a gold mayoral chain, a tall top hat, a grey waxy face with a grin that is too wide, white gloves and a double-barrel shotgun with brass engraving, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 aiming the shotgun, 2 firing with a muzzle flash, 3 hit and flinching, 4 staggering. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 94. burmistrz_smierc.png
+## 98. burmistrz_smierc.png
 
 **Status: BRAK**
 
@@ -846,7 +878,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 6 equal columns and 1 equal row, aspect ratio 21:9. Character: the Mayor, a boss enemy: a portly man in a black frock coat with a gold mayoral chain, a tall top hat, a grey waxy face with a grin that is too wide, white gloves and a double-barrel shotgun with brass engraving, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer, death animation. Columns from left to right: 1 struck, 2 starting to collapse, 3 falling, 4 hitting the floor, 5 lying, 6 lying still in a pool of blood. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 95. burmistrz_strzepy.png
+## 99. burmistrz_strzepy.png
 
 **Status: BRAK**
 
@@ -854,7 +886,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Character: the Mayor, a boss enemy: a portly man in a black frock coat with a gold mayoral chain, a tall top hat, a grey waxy face with a grin that is too wide, white gloves and a double-barrel shotgun with brass engraving, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. The character is blown apart, stylised retro video game gore. Columns from left to right: 1 body bursting, 2 limbs flying, 3 pieces falling, 4 pieces landing, 5 small pile of remains on the floor. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 96. burmistrz_gwizdek.png
+## 100. burmistrz_gwizdek.png
 
 **Status: BRAK**
 
@@ -862,7 +894,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 3 equal columns and 1 equal row, aspect ratio 16:9. Character: the Mayor, a boss enemy: a portly man in a black frock coat with a gold mayoral chain, a tall top hat, a grey waxy face with a grin that is too wide, white gloves and a double-barrel shotgun with brass engraving, imposing and much broader than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 raising an arm to the sky and calling out, 2 arms wide open summoning, 3 lowering the arms. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 97. dzwonnik_gwizdek.png
+## 101. dzwonnik_gwizdek.png
 
 **Status: BRAK**
 
@@ -870,7 +902,23 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 3 equal columns and 1 equal row, aspect ratio 16:9. Character: the Bellringer, a boss enemy: an enormous hunched man in a rotten brown monk robe with a rope belt, a huge cracked bronze church bell fused to his back, thick arms wrapped in chains, bare scarred head, one eye sewn shut, carrying a heavy iron clapper like a mace, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 raising an arm to the sky and calling out, 2 arms wide open summoning, 3 lowering the arms. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
 
-## 98. intro8.jpg
+## 102. doktor_gwizdek.png
+
+**Status: BRAK**
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 3 equal columns and 1 equal row, aspect ratio 16:9. Character: Doctor Lazarus, a boss enemy: a tall gaunt man in a blood-soaked white surgeon coat over a dark suit, a rubber apron covered with stitched-on patches of different skin, a surgeon head mirror, round bloodied glasses, long thin fingers with surgical thread hanging from them, a large steel hook on a chain in his right hand and a bandolier of scalpels across his chest, much broader and taller than an ordinary man. If a reference image of this character is attached, keep exactly the same face, costume, proportions and colours. Full body, centred, feet on the same baseline in every cell. Facing the viewer. Columns from left to right: 1 raising an arm to the sky and calling out, 2 arms wide open summoning, 3 lowering the arms. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+## 103. intro9.jpg
+
+**Status: BRAK**
+
+```text
+Full-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters. It may be a JPEG. Scene: the facade of an old 1920s hospital at night, every window glowing sickly green, a white cross sign flickering above the door, an ambulance with open doors in front, a line of pale patients in gowns waiting silently in the courtyard, drifting ash, long shadows.
+```
+
+## 104. intro8.jpg
 
 **Status: BRAK**
 
