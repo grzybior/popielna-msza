@@ -800,6 +800,62 @@ class PMDoctor : PMBoss2
     XDeath: Goto Death;
     }
 }
+// Kościotrup: ciska własną czaszką, która sama szuka celu.
+class PMBoneSkull : PMClod
+{
+    Default { Speed 11; DamageFunction 9; +SEEKERMISSILE; }
+    States { Spawn: CLOD A 2 A_SeekerMissile(6, 10); Loop; Death: CLOD A 6; Stop; }
+}
+class PMBoneShard : PMClod
+{
+    Default { Speed 20; DamageFunction 8; }
+}
+class PMBoneling : PMCultist
+{
+    Default { Health 70; Speed 8; Radius 18; Height 56; MeleeRange 70; PainChance 120; Obituary "%o rozsypał się wśród kości."; }
+    States
+    {
+    Spawn: BONE AB 10 A_Look; Loop;
+    See: BONE AABBCCDD 4 A_Chase; Loop;
+    Melee: BONE E 8 A_FaceTarget; BONE F 6 A_CustomMeleeAttack(random(3, 5) * 3, "pm/stab"); BONE E 8; Goto See;
+    Missile: BONE E 14 A_FaceTarget; BONE F 8 A_SpawnProjectile("PMBoneSkull", 42, 0, 0); BONE E 22; Goto See;
+    Pain: BONE G 4; BONE G 4 A_Pain; Goto See;
+    Death: BONE H 6 A_Scream; BONE I 6 A_NoBlocking; BONE J -1; Stop;
+    XDeath: BONE K 5 A_StartSound("pm/gib"); BONE L 5 A_NoBlocking; BONE M -1; Stop;
+    }
+}
+// Kościany Kolos: tarany z kości, salwa odłamków i fala uderzeniowa.
+class PMOssuary : PMBoss2
+{
+    Default { Health 1700; Height 104; Tag "Kościany Kolos"; Obituary "%o zasilił ossuarium."; }
+    action void PM_Volley()
+    {
+        A_StartSound("pm/shot_blunder", CHAN_WEAPON);
+        for (int i = -3; i <= 3; i++) A_SpawnProjectile("PMBoneShard", 50, 0, i * 8);
+    }
+    action void PM_Slam2()
+    {
+        A_StartSound("pm/boom", CHAN_AUTO, CHANF_OVERLAP, 0.9, ATTN_NONE);
+        A_QuakeEx(4, 4, 0, 30, 0, 900, "", QF_RELATIVE | QF_SCALEDOWN);
+        for (int i = 0; i < 12; i++) A_SpawnProjectile("PMShock", 4, 0, i * 30);
+    }
+    States
+    {
+    Spawn: OSSU AB 10 A_Look; Loop;
+    See: OSSU AABBCCDD 4 A_Chase; Loop;
+    Melee: OSSU E 12 A_FaceTarget; OSSU F 8 A_CustomMeleeAttack(random(6, 9) * 5, "pm/stab"); OSSU E 8; Goto See;
+    Missile:
+        OSSU N 0 PM_Phase();
+        OSSU E 16 A_FaceTarget;
+        OSSU F 6 { if (random(0, 1) == 0) PM_Volley(); else PM_Slam2(); }
+        OSSU E 26;
+        Goto See;
+    Summon: OSSU N 14 A_FaceTarget; OSSU O 16 PM_Summon("PMBoneling", 3); OSSU P 14; Goto See;
+    Pain: OSSU G 3; OSSU G 3 A_Pain; Goto See;
+    Death: OSSU H 12 A_Scream; OSSU I 12 A_NoBlocking; OSSU J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
 // Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
 class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
 class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
@@ -947,6 +1003,12 @@ class PMHandler : EventHandler
             if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
             else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
         }
+        else if (m ~== "MAP09")
+        {
+            if (id == 1) ShowText("Napis nad schodami", "Kto schodzi, ten liczy. Kto liczy, ten zostaje policzony. Kości są ułożone według roku przyjazdu, a niektóre z nich są jeszcze ciepłe.");
+            else if (id == 2) ShowText("Księga imion", "Na ostatniej stronie widnieją cztery imiona, a przy każdym jest data: dzisiejsza. Pod nimi dopisano ołówkiem: jeszcze nie.");
+            else ShowText("Dziennik grabarza", "Kolos powstał, bo nie było już miejsca na kości. Ułożyli go z tych, którzy nie chcieli leżeć w ziemi. Chodzi tylko wtedy, gdy ktoś liczy głośno.");
+        }
         else if (m ~== "MAP08")
         {
             if (id == 1) ShowText("Tablica przy recepcji", "Godziny odwiedzin: całą dobę. Godziny wypisów: brak. Prosimy nie odpowiadać na pytania pacjentów, którzy nie mają ust.");
@@ -1027,7 +1089,7 @@ class PMHandler : EventHandler
 
     void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
     {
-        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor", "PMDoctor" };
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor", "PMDoctor", "PMBoneling", "PMOssuary" };
         Array<Actor> spots;
         let it = ThinkerIterator.Create("PMSpot");
         Actor s;
@@ -1074,7 +1136,7 @@ class PMHandler : EventHandler
         bells = 0; showSum = false; upgMode = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
-        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08") { page = 1; pages = 1; }
+        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08" || level.mapname ~== "MAP09") { page = 1; pages = 1; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
 
@@ -1389,6 +1451,7 @@ class PMHandler : EventHandler
         }
         else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
         else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
+        else if (level.mapname ~== "MAP09") { img = "graphics/intro10.png"; title = "Katakumby pod katedrą"; body = "Pod szpitalem jest szyb windy, którego nie ma na żadnym planie. Zjeżdża głębiej, niż sięga fundament każdego domu. Tam, gdzie się kończy, są korytarze z kości, w których ktoś zapisuje imiona wszystkich, którzy tu przyjechali."; }
         else if (level.mapname ~== "MAP08") { img = "graphics/intro9.png"; title = "Szpital Świętego Łazarza"; body = "Burmistrz miał rację w jednym: ci, którzy przeżyli pociąg, nie przeżyją długo, jeśli ktoś ich nie złata. W szpitalu za ratuszem pali się światło w każdym oknie. Doktor Łazarz przyjmuje wszystkich i nikogo nie wypisuje."; }
         else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu na gości, którzy przeżyli pociąg."; }
         else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć zatonęła razem z posterunkiem zwrotniczego. Woda stoi tu od 1923, a utopieni nadal czekają na pociąg. Nad semaforem pali się czerwone światło. Zawiadowca jeszcze nie skończył służby."; }

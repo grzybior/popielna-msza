@@ -230,5 +230,6 @@ exec(open('map_dom.py', encoding='utf-8').read())
 exec(open('map_mokradla.py', encoding='utf-8').read())
 exec(open('map_rynek.py', encoding='utf-8').read())
 exec(open('map_szpital.py', encoding='utf-8').read())
+exec(open('map_katakumby.py', encoding='utf-8').read())
 
 m = Map(); m.area(0, 0, 256, 256, 'room', 64); m.add(1, 128, 128, 0); m.write('MAP03')
