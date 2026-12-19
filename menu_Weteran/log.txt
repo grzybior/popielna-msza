@@ -1,0 +1,78 @@
+ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+XIO:  fatal IO error 25 (Inappropriate ioctl for device) on X server ":9"
+      after 5573 requests (5573 known processed) with 0 events remaining.
+UZDoom version 5.0.4
+Build: SDL2,Release dated 2026-12-16T15:35:37-05:00
+OS: Ubuntu 26.04.1 LTS, Linux 7.0.0-1021-aws on x86_64
+M_LoadDefaults: Load system defaults.
+W_Init: Init WADfiles.
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/uzdoom.pk3, 734 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/game_support.pk3, 3310 lumps
+adding /home/runner/work/popielna-msza/popielna-msza/work/fd/freedoom-0.13.0/freedoom2.wad, 3610 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/lights.pk3, 7 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/brightmaps.pk3, 500 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/game_widescreen_gfx.pk3, 214 lumps
+adding /home/runner/work/popielna-msza/popielna-msza/out/popielna_msza.pk3, 578 lumps
+S_Init: Setting up sound.
+Using video driver x11
+Number of detected displays 1 .
+Creating window [1280x720] on adapter 0
+GL_VENDOR: Mesa
+GL_RENDERER: llvmpipe (LLVM 22.1.2, 256 bits)
+GL_VERSION: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 (Core profile)
+GL_SHADING_LANGUAGE_VERSION: 4.60
+
+Max. texture size: 16384
+Max. texture units: 32
+Max. varying: 128
+Max. combined shader storage blocks: 80
+Max. vertex shader storage blocks: 16
+Resolution: 640 x 480
+I_Init: Setting up machine state.
+CPU Vendor ID: GenuineIntel
+  Name: Intel(R) Xeon(R) 6975P-C
+  Family 6, Model 173, Stepping 1
+  Features: SSE2 SSE3 SSSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512 F16C FMA3 BMI1 BMI2 HyperThreading
+V_Init: allocate screen.
+Selecting OpenGL backend...
+ST_Init: Init startup screen.
+Checking cmd-line parameters...
+S_InitData: Load sound definitions.
+G_ParseMapInfo: Load map definitions.
+Texman.Init: Init texture manager.
+f 2
+ParseTeamInfo: Load team definitions.
+LoadActors: Load actor definitions.
+script parsing took 334.43 ms
+Key already bound to "pm_cast"
+Key already bound to "pm_ability"
+Key already bound to "invuse"
+Key already bound to "+use"
+Key already bound to "+reload"
+R_Init: Init Doom refresh subsystem.
+DecalLibrary: Load decals.
+Adding dehacked patch freedoom2.wad:DEHACKED
+Patch installed
+M_Init: Init menus.
+P_Init: Init Playloop state.
+ParseSBarInfo: Loading custom status bar definition.
+===========================================================================
+This is Freedoom, the free content first person shooter.
+
+Freedoom is freely redistributable under the terms of the modified BSD
+license. Check out the Freedoom website for more information:
+
+    https://freedoom.github.io/
+============================================================================
+D_CheckNetGame: Checking network game status.
+Init complete.
+
+----------------------------------------
+
+MAP01 - Nocny pociąg
+
+KLASA PMVeteran
+----------------------------------------
+Okopowy szał!
+----------------------------------------
+Received signal 15, shutting down

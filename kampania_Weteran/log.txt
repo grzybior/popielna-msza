@@ -1,0 +1,342 @@
+ALSA lib seq_hw.c:540:(snd_seq_hw_open) [error.sequencer] open /dev/snd/seq failed: No such file or directory
+UZDoom version 5.0.4
+Build: SDL2,Release dated 2026-12-16T15:35:37-05:00
+OS: Ubuntu 26.04.1 LTS, Linux 7.0.0-1021-aws on x86_64
+M_LoadDefaults: Load system defaults.
+W_Init: Init WADfiles.
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/uzdoom.pk3, 734 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/game_support.pk3, 3310 lumps
+adding /home/runner/work/popielna-msza/popielna-msza/work/fd/freedoom-0.13.0/freedoom2.wad, 3610 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/lights.pk3, 7 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/brightmaps.pk3, 500 lumps
+adding /tmp/appimage_extracted_0af89326272d9fc4b25d7c77141c117e/usr/share/games/uzdoom/game_widescreen_gfx.pk3, 214 lumps
+adding /home/runner/work/popielna-msza/popielna-msza/out/popielna_msza.pk3, 578 lumps
+S_Init: Setting up sound.
+Using video driver x11
+Number of detected displays 1 .
+Creating window [1280x720] on adapter 0
+GL_VENDOR: Mesa
+GL_RENDERER: llvmpipe (LLVM 22.1.2, 256 bits)
+GL_VERSION: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 (Core profile)
+GL_SHADING_LANGUAGE_VERSION: 4.60
+
+Max. texture size: 16384
+Max. texture units: 32
+Max. varying: 128
+Max. combined shader storage blocks: 80
+Max. vertex shader storage blocks: 16
+Resolution: 640 x 480
+I_Init: Setting up machine state.
+CPU Vendor ID: GenuineIntel
+  Name: Intel(R) Xeon(R) 6975P-C
+  Family 6, Model 173, Stepping 1
+  Features: SSE2 SSE3 SSSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512 F16C FMA3 BMI1 BMI2 HyperThreading
+V_Init: allocate screen.
+Selecting OpenGL backend...
+ST_Init: Init startup screen.
+Checking cmd-line parameters...
+S_InitData: Load sound definitions.
+G_ParseMapInfo: Load map definitions.
+Texman.Init: Init texture manager.
+f 2
+ParseTeamInfo: Load team definitions.
+LoadActors: Load actor definitions.
+script parsing took 335.79 ms
+Key already bound to "pm_cast"
+Key already bound to "pm_ability"
+Key already bound to "invuse"
+Key already bound to "+use"
+Key already bound to "+reload"
+R_Init: Init Doom refresh subsystem.
+DecalLibrary: Load decals.
+Adding dehacked patch freedoom2.wad:DEHACKED
+Patch installed
+M_Init: Init menus.
+P_Init: Init Playloop state.
+ParseSBarInfo: Loading custom status bar definition.
+===========================================================================
+This is Freedoom, the free content first person shooter.
+
+Freedoom is freely redistributable under the terms of the modified BSD
+license. Check out the Freedoom website for more information:
+
+    https://freedoom.github.io/
+============================================================================
+D_CheckNetGame: Checking network game status.
+Init complete.
+
+----------------------------------------
+
+MAP01 - Nocny pociąg
+
+KLASA PMVeteran
+God mode on.
+No Target: ON
+KAMP_START MAP01
+Captured Screenshot_Doom_20261219_215611.png
+FALA 1: 2 z 2
+FALA 2: 4 z 4
+FALA 3: 4 z 5
+FALA 4: 3 z 4
+FALA 5: 2 z 4
+FALA 9: 6 z 6
+Captured Screenshot_Doom_20261219_215618.png
+----------------------------------------
+Konduktor skasowany. Droga wolna.
+----------------------------------------
+51 monsters killed
+KAMP_BOSS_DOWN MAP01
+Captured Screenshot_Doom_20261219_215625.png
+Captured Screenshot_Doom_20261219_215625_01.png
+
+----------------------------------------
+
+MAP02 - Stacja bez nazwy
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP01
+KAMP_START MAP02
+Captured Screenshot_Doom_20261219_215630.png
+FALA 1: 5 z 5
+FALA 2: 2 z 4
+FALA 3: 3 z 5
+FALA 4: 4 z 5
+FALA 5: 4 z 5
+FALA 6: 6 z 6
+Captured Screenshot_Doom_20261219_215637.png
+----------------------------------------
+Konduktor skasowany. Droga wolna.
+----------------------------------------
+46 monsters killed
+KAMP_BOSS_DOWN MAP02
+Captured Screenshot_Doom_20261219_215644.png
+Captured Screenshot_Doom_20261219_215644_01.png
+
+----------------------------------------
+
+MAP04 - Cmentarz
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP02
+KAMP_START MAP04
+Captured Screenshot_Doom_20261219_215650.png
+FALA 1: 4 z 4
+FALA 2: 3 z 4
+FALA 3: 5 z 6
+FALA 4: 7 z 7
+FALA 5: 6 z 8
+FALA 15: 5 z 5
+Captured Screenshot_Doom_20261219_215657.png
+----------------------------------------
+Konduktor skasowany. Droga wolna.
+----------------------------------------
+----------------------------------------
+Konduktor skasowany. Droga wolna.
+----------------------------------------
+----------------------------------------
+Konduktor skasowany. Droga wolna.
+----------------------------------------
+----------------------------------------
+Grabarz leży. Pieczęć jest twoja.
+----------------------------------------
+93 monsters killed
+KAMP_BOSS_DOWN MAP04
+Captured Screenshot_Doom_20261219_215704.png
+Captured Screenshot_Doom_20261219_215704_01.png
+
+----------------------------------------
+
+MAP05 - Zakład Hollowaya
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP04
+KAMP_START MAP05
+Captured Screenshot_Doom_20261219_215709.png
+FALA 1: 1 z 5
+FALA 2: 5 z 6
+FALA 4: 3 z 3
+FALA 5: 6 z 6
+FALA 6: 5 z 5
+FALA 8: 6 z 6
+Captured Screenshot_Doom_20261219_215717.png
+----------------------------------------
+Rzeźnik leży. Droga wolna.
+----------------------------------------
+68 monsters killed
+KAMP_BOSS_DOWN MAP05
+----------------------------------------
+Znaleziono sekret!
+----------------------------------------
+Czaszka furii!
+Captured Screenshot_Doom_20261219_215723.png
+Captured Screenshot_Doom_20261219_215724.png
+
+----------------------------------------
+
+MAP06 - Mokradła
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP05
+KAMP_START MAP06
+Captured Screenshot_Doom_20261219_215729.png
+FALA 1: 4 z 4
+FALA 2: 3 z 5
+FALA 3: 5 z 5
+FALA 4: 5 z 7
+FALA 6: 7 z 7
+Captured Screenshot_Doom_20261219_215736.png
+----------------------------------------
+Zawiadowca zszedł z posterunku. Trzecia pieczęć jest wasza.
+----------------------------------------
+51 monsters killed
+KAMP_BOSS_DOWN MAP06
+Captured Screenshot_Doom_20261219_215743.png
+Captured Screenshot_Doom_20261219_215743_01.png
+
+----------------------------------------
+
+MAP07 - Rynek Popiołów
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP06
+KAMP_START MAP07
+Captured Screenshot_Doom_20261219_215748.png
+FALA 2: 4 z 5
+FALA 5: 5 z 5
+FALA 6: 4 z 4
+FALA 7: 6 z 6
+Captured Screenshot_Doom_20261219_215756.png
+----------------------------------------
+Burmistrz nie żyje. Droga wolna.
+----------------------------------------
+54 monsters killed
+KAMP_BOSS_DOWN MAP07
+Captured Screenshot_Doom_20261219_215802.png
+Captured Screenshot_Doom_20261219_215803.png
+
+----------------------------------------
+
+MAP08 - Szpital Świętego Łazarza
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP07
+KAMP_START MAP08
+Captured Screenshot_Doom_20261219_215808.png
+FALA 2: 2 z 3
+FALA 3: 3 z 5
+FALA 4: 4 z 5
+FALA 5: 6 z 8
+FALA 6: 4 z 4
+FALA 7: 7 z 7
+Captured Screenshot_Doom_20261219_215815.png
+----------------------------------------
+Doktor Łazarz nie żyje. Droga wolna.
+----------------------------------------
+61 monsters killed
+KAMP_BOSS_DOWN MAP08
+Captured Screenshot_Doom_20261219_215822.png
+Captured Screenshot_Doom_20261219_215822_01.png
+
+----------------------------------------
+
+MAP09 - Katakumby
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP08
+KAMP_START MAP09
+Captured Screenshot_Doom_20261219_215828.png
+FALA 1: 4 z 5
+FALA 3: 5 z 5
+FALA 6: 6 z 6
+Captured Screenshot_Doom_20261219_215834.png
+----------------------------------------
+Kościany Kolos nie żyje. Droga wolna.
+----------------------------------------
+38 monsters killed
+KAMP_BOSS_DOWN MAP09
+Captured Screenshot_Doom_20261219_215841.png
+Captured Screenshot_Doom_20261219_215842.png
+
+----------------------------------------
+
+MAP10 - Katedra
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP09
+KAMP_START MAP10
+Captured Screenshot_Doom_20261219_215847.png
+FALA 1: 8 z 9
+FALA 3: 5 z 5
+FALA 5: 4 z 4
+FALA 6: 5 z 6
+Captured Screenshot_Doom_20261219_215854.png
+60 monsters killed
+KAMP_BOSS_DOWN MAP10
+Captured Screenshot_Doom_20261219_215900.png
+Captured Screenshot_Doom_20261219_215901.png
+
+----------------------------------------
+
+MAP11 - Popielna Msza
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP10
+KAMP_START MAP11
+Captured Screenshot_Doom_20261219_215906.png
+FALA 1: 6 z 6
+FALA 2: 7 z 7
+Captured Screenshot_Doom_20261219_215910.png
+----------------------------------------
+Szary Pasterz nie żyje. Droga wolna.
+----------------------------------------
+20 monsters killed
+KAMP_BOSS_DOWN MAP11
+Captured Screenshot_Doom_20261219_215916.png
+Captured Screenshot_Doom_20261219_215917.png
+
+----------------------------------------
+
+MAP03 - Koniec
+
+KLASA PMVeteran
+Game saved.
+KAMP_DONE MAP11
+KAMP_END
+Captured Screenshot_Doom_20261219_215921.png
+Captured Screenshot_Doom_20261219_215921_01.png
+Captured Screenshot_Doom_20261219_215921_02.png
+                                                                                
+                                                                                
+  ::::::::::                                                      ::::    ::::  
+  :++:    :+                                                      :+++    +++:  
+   ##:                                                             ###:  :###   
+   #######:  #######: ###### ###### ######:   :######:  :######:   ####::####   
+   ++:       :++: :++ :++:   :++:   :++::++: :##:  :##::##:  :##:  ++:++++:++   
+   ::         :::::::  :::::  :::::  ::  ::: ##:    :####:    :##  :: :::: ::   
+  :++:       :++::+++ :++:   :++:   :++::++: :##:  :##::##:  :##: :++: :: :++:  
+  ####:      ####:##: ###### ###### ######:   :######:  :######:  ####:  :####  
+                                                                                
+ --------------------------+------------------------+-------------------------- 
+                           |   freedoom.github.io   |                           
+                           +------------------------+                           
+          +-----------------------------------------------------------+         
+          |   Freedoom is a free and libre game project for the Doom  |         
+          |   engine, made available under the BSD 3-clause licence.  |         
+          +-----------------------------------------------------------+         
+        +---------------------------------------------------------------+       
+        |   For the full terms of the licence, please see COPYING.txt.  |       
+        |   For the full list of contributors, please see CREDITS.txt.  |       
+        +---------------------------------------------------------------+       
+       +-----------------------------------------------------------------+      
+       | Development builds can be downloaded at freedoom.soulsphere.org.|      
+       +-----------------------------------------------------------------+      
+exit 0
