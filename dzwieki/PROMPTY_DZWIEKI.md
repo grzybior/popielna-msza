@@ -1,6 +1,6 @@
 # Dźwięki i muzyka: lista promptów
 
-> Stan prac: zrealizowane 1 z 29. Brakuje: strzal_obrzyn, strzal_samopal, strzal_tommy, strzal_wrog, wybuch_dynamit, cios_biala, magia_czar, dzwon_kaplicy, wrog_alarm, wrog_bol, wrog_smierc, rozczlonkowanie, gwizdek_zawiadowcy, amb_wiatr, amb_skrzypienie, amb_dzwon, amb_jek, amb_pukanie, amb_kapanie, amb_szepty, amb_lancuchy, amb_wrona, muzyka_pociag, muzyka_stacja, muzyka_cmentarz, muzyka_dom, muzyka_mokradla, muzyka_boss
+> Stan prac: zrealizowane 1 z 34. Brakuje: strzal_obrzyn, strzal_samopal, strzal_tommy, strzal_wrog, wybuch_dynamit, cios_biala, magia_czar, dzwon_kaplicy, wrog_alarm, wrog_bol, wrog_smierc, rozczlonkowanie, gwizdek_zawiadowcy, amb_wiatr, amb_skrzypienie, amb_dzwon, amb_jek, amb_pukanie, amb_kapanie, amb_szepty, amb_lancuchy, amb_wrona, muzyka_pociag, muzyka_stacja, muzyka_cmentarz, muzyka_dom, muzyka_mokradla, muzyka_boss, muzyka_rynek, muzyka_szpital, muzyka_katakumby, muzyka_katedra, muzyka_msza
 
 
 Pliki wrzucaj do katalogu `dzwieki/` w repozytorium (obok `art/`). Nazwa pliku ma być dokładnie taka jak na liście, rozszerzenie dowolne: `.wav`, `.ogg`, `.mp3` albo `.flac`.
@@ -417,3 +417,68 @@ Instrumental dark industrial horror combat music. Heavy slow pounding drums like
 ## Co dalej
 
 Po wgraniu plików uruchamia się nowa wersja (zrobię ją automatycznie). Napisz, które dźwięki Ci nie pasują, to zmienię prompt.
+### 30. muzyka_rynek
+
+**Status: BRAK**
+
+
+- **Poziom:** Poziom 7: Rynek Popiołów
+- **Długość:** 60-120 s, w pętli
+- **Format pliku:** `muzyka_rynek.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50-60%, Style Influence: 65-70%. Wygeneruj dwa warianty i wybierz spokojniejszy. Długość: około 2 minuty (jeśli krócej, użyj Extend). Zapis: WAV lub MP3. Zamiennik: **Udio**, tryb instrumental.
+
+```text
+Instrumental dark ambient abandoned town square at night. Slow detuned music box, distant clock ticking, soft wind, low cello drone, hollow footsteps echo. Eerie and empty, no vocals, no drums, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+```
+### 31. muzyka_szpital
+
+**Status: BRAK**
+
+
+- **Poziom:** Poziom 8: Szpital Świętego Łazarza
+- **Długość:** 60-120 s, w pętli
+- **Format pliku:** `muzyka_szpital.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50-60%, Style Influence: 65-70%. Wygeneruj dwa warianty i wybierz spokojniejszy. Długość: około 2 minuty (jeśli krócej, użyj Extend). Zapis: WAV lub MP3. Zamiennik: **Udio**, tryb instrumental.
+
+```text
+Instrumental dark ambient abandoned hospital. Flickering electrical hum, slow heartbeat-like pulse, thin high strings, metallic scrapes, muffled distant moaning pads. Clinical and sickening, no vocals, no melody, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+```
+### 32. muzyka_katakumby
+
+**Status: BRAK**
+
+
+- **Poziom:** Poziom 9: Katakumby
+- **Długość:** 60-120 s, w pętli
+- **Format pliku:** `muzyka_katakumby.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50-60%, Style Influence: 65-70%. Wygeneruj dwa warianty i wybierz spokojniejszy. Długość: około 2 minuty (jeśli krócej, użyj Extend). Zapis: WAV lub MP3. Zamiennik: **Udio**, tryb instrumental.
+
+```text
+Instrumental dark ambient catacombs. Deep cavernous drone, dripping water with long reverb, low bowed bass, faint whispering choir pads, rattling of bones. Claustrophobic, no vocals, no drums, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+```
+### 33. muzyka_katedra
+
+**Status: BRAK**
+
+
+- **Poziom:** Poziom 10: Katedra
+- **Długość:** 60-120 s, w pętli
+- **Format pliku:** `muzyka_katedra.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50-60%, Style Influence: 65-70%. Wygeneruj dwa warianty i wybierz spokojniejszy. Długość: około 2 minuty (jeśli krócej, użyj Extend). Zapis: WAV lub MP3. Zamiennik: **Udio**, tryb instrumental.
+
+```text
+Instrumental dark gothic ambient in an empty cathedral. Slow pipe organ chords, huge reverb, distant tolling bell, low choir drone, cold and solemn. Sacred but wrong, no vocals words, no drums, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+```
+### 34. muzyka_msza
+
+**Status: BRAK**
+
+
+- **Poziom:** Poziom 11: Popielna Msza (finał)
+- **Długość:** 60-120 s, w pętli
+- **Format pliku:** `muzyka_msza.mp3` (lub .wav / .ogg), stereo
+- **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50-60%, Style Influence: 65-70%. Wygeneruj dwa warianty i wybierz spokojniejszy. Długość: około 2 minuty (jeśli krócej, użyj Extend). Zapis: WAV lub MP3. Zamiennik: **Udio**, tryb instrumental.
+
+```text
+Instrumental epic dark gothic finale. Heavy slow pipe organ, tolling bell, low war drums building, dissonant choir swells, grinding strings. Apocalyptic ritual, no vocal words, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+```
