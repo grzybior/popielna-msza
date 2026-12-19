@@ -10,7 +10,7 @@ m.stairs_x(512, 192, 320, 0, F, 144, kind='chapel', wall='PMCRYPT')
 # ---- hub: sala schodów ----
 m.area(704, 64, 1280, 448, 'crypt', 150, ceil=64)
 for bx, by in ((800, 130), (800, 340), (1120, 130), (1120, 340)): m.block(bx, by, bx+48, by+48, 32, 'PMCRYPT', on='crypt')
-items(CANDLES, [(724, 84), (724, 428), (1260, 84), (1260, 428)]); items(MED, [(780, 256), (1220, 256)]); items(SHELLS, [(990, 90)]); items(ROUNDS, [(990, 420)])
+items(CANDLES, [(724, 84), (724, 428), (1260, 84), (1260, 428)]); items(MED, [(780, 256), (1220, 256)]); items(SHELLS, [(990, 90)]); items(ROUNDS, [(990, 420)]); items(KADZ, [(990, 256)]); items(OIL, [(900, 256), (1080, 256)])
 foes('n', [(900, 256), (1060, 256)]); foes('k', [(1000, 130)]); foes('s', [(1000, 380)], NORMAL)
 wave(1, (990, 256, 220), [('n', 740, 90), ('n', 740, 420), ('n', 1250, 90), ('n', 1250, 420), ('s', 990, 100, 0, NORMAL), ('l', 990, 400, 0, HARD)], sight=False)
 

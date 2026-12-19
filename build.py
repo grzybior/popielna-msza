@@ -386,6 +386,21 @@ def tommy(d, f):
         S(d, [(332+dx, 78+dy), (372+dx, 56+dy), (356+dx, 78+dy), (376+dx, 100+dy)], FIRE)
     hand(d, 196+dx, 146+dy)
 weapon('PTOM', 'bron_tommy', tommy)
+def kolk(d, f):
+    dx, dy = {'A':(0,0), 'B':(0,10), 'C':(0,16), 'D':(0,4)}[f]
+    L(d, (150, 190+dy), (210, 120+dy), WOOD, 16); L(d, (110, 122+dy), (250, 148+dy), IRON, 8); L(d, (180, 150+dy), (186, 70+dy), STEEL, 5)
+    if f in 'AD': L(d, (180, 148+dy), (184, 62+dy), (200, 180, 120, 255), 4)
+    if f == 'B': S(d, [(184, 60), (196, 30), (176, 40)], FIRE)
+    hand(d, 170, 170+dy)
+def kadz(d, f):
+    dx, dy = {'A':(0,0), 'B':(0,6), 'C':(0,10), 'D':(0,16)}[f]
+    L(d, (170, 196+dy), (214, 130+dy), BRASS, 18); d.ellipse((2*196, 2*(96+dy), 2*240, 2*(142+dy)), fill=BRASS, outline=(40, 30, 10, 255), width=3)
+    L(d, (216, 100+dy), (232, 50+dy), IRON, 8); d.line((2*130, 2*(160+dy), 2*190, 2*(150+dy)), fill=(60, 60, 60, 255), width=6)
+    if f in 'BC': S(d, [(224, 48+dy), (262, 20+dy), (250, 52+dy), (286, 56+dy), (240, 74+dy)], FIRE)
+    if f == 'D': S(d, [(224, 48), (250, -10), (290, 20), (270, 60)], FIRE)
+    hand(d, 178, 168+dy)
+weapon('PKOL', 'bron_kolkownica', kolk)
+weapon('PKAD', 'bron_kadzielnica', kadz)
 weapon('PDYN', 'bron_dynamit', dynamite)
 for pre, an, fn in (('PFRK','bron_widly',pitchfork), ('PBAY','bron_bagnet',bayonet), ('PSIC','bron_sierp',sickle),
                     ('PCRS','bron_krzyz',cross), ('PRVL','bron_rewolwer',revolver), ('POBR','bron_obrzyn',shotgun), ('PSAM','bron_samopal',blunder)):
@@ -607,9 +622,21 @@ for i, (nm, up) in enumerate((('REKAA0', 44), ('REKAB0', 0))):
         for x, y in ((18, 20), (36, 6), (54, 10), (72, 30)): d.line((44, 58+up, x, y+up), fill=(130, 142, 110, 255), width=9)
         d.ellipse((12, 110, 80, 127), fill=(54, 46, 36, 255))
     prop(nm, 40, 64, arm)
+def stakespr(d):
+    d.line((2, 4, 60, 4), fill=(210, 190, 140, 255), width=4); d.polygon([(60, 0), (72, 4), (60, 8)], fill=STEEL)
+prop('STAKA0', 36, 4, stakespr)
 def tompick(d):
     d.line((4, 20, 54, 8), fill=WOOD, width=8); d.line((30, 10, 62, 2), fill=IRON, width=5); d.ellipse((24, 12, 42, 30), fill=IRON)
 prop('PTOPA0', 32, 16, tompick)
+def kolkpick(d):
+    d.line((4, 24, 46, 8), fill=WOOD, width=7); d.line((14, 8, 40, 26), fill=IRON, width=4); d.line((10, 16, 58, 16), fill=STEEL, width=3)
+prop('PKOPA0', 32, 16, kolkpick)
+def kadzpick(d):
+    d.ellipse((14, 4, 44, 34), fill=BRASS, outline=(40, 30, 10, 255), width=2); d.line((29, 34, 29, 60), fill=IRON, width=4); d.ellipse((24, 56, 34, 64), fill=BRASS)
+prop('PKAPA0', 24, 24, kadzpick)
+def oilpick(d):
+    d.rectangle((8, 8, 36, 52), fill=(70, 60, 30, 255), outline=(20, 16, 6, 255), width=2); d.rectangle((14, 2, 30, 10), fill=(110, 100, 40, 255)); d.rectangle((12, 24, 32, 38), fill=(200, 150, 40, 255))
+prop('POILA0', 16, 20, oilpick)
 def cleaver(d):
     d.rectangle((14, 22, 20, 60), fill=WOOD); d.polygon([(2, 4), (30, 4), (32, 30), (6, 30)], fill=STEEL)
 prop('CLVRA0', 16, 16, cleaver)

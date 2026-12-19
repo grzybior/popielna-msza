@@ -28,3 +28,5 @@ def graves(x1, y1, x2, y2, dx, dy, base=0, skip=()):
             m.block(gx, gy, gx+56, gy+20, base + 36 + (gx*7+gy) % 3*10, 'PMSTONE', on='yard', light=128)
 
 def note(i, x, y): m.add(NOTE, x, y, 0, ALL, (i,))
+
+KOLK, KADZ, OIL = 15047, 15048, 15049

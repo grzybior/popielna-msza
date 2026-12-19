@@ -59,6 +59,9 @@ DoomEdNums
     15044 = PMBoneling
     15045 = PMOssuary
     15046 = PMShepherd
+    15047 = PMKolkownica
+    15048 = PMKadzielnica
+    15049 = PMOil
     15029 = PMNote
     15030 = PMLedger
     15031 = PMPlate1

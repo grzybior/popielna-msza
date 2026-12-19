@@ -352,6 +352,78 @@ class PMTommy : PMWeapon
     }
 }
 
+
+// ---------- bronie rozdziału II ----------
+class PMOil : Ammo
+{
+    Default { Inventory.Amount 20; Inventory.MaxAmount 200; Ammo.BackpackAmount 20; Ammo.BackpackMaxAmount 300; Inventory.PickupMessage "Olej do Kadzielnicy"; }
+    States { Spawn: POIL A -1; Stop; }
+}
+class PMStake : Actor
+{
+    Default { Projectile; Radius 6; Height 6; Speed 60; DamageFunction random(7, 10) * 10; +RIPPER; SeeSound "pm/stab"; DeathSound "pm/stab"; }
+    States { Spawn: STAK A 1; Loop; Death: TNT1 A 1; Stop; }
+}
+class PMKolkownica : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 6; Weapon.SelectionOrder 450; Tag "Kołkownica";
+        Weapon.AmmoType1 "PMRounds"; Weapon.AmmoUse1 2; Weapon.AmmoGive1 12;
+        Inventory.PickupMessage "Kołkownica! Kołki przebijają kilku wrogów naraz (klawisz 6)";
+    }
+    States
+    {
+    Ready: PKOL A 1 A_WeaponReady; Loop;
+    Select: PKOL A 1 A_Raise(12); Loop;
+    Deselect: PKOL A 1 A_Lower(12); Loop;
+    Fire:
+        PKOL B 4 { A_StartSound("pm/shot_shotgun", CHAN_WEAPON, 0, 0.8); A_FireProjectile("PMStake", 0, true, 0, 0, 0, 0); }
+        PKOL C 14; PKOL D 14; PKOL A 8; Goto Ready;
+    Spawn: PKOP A -1; Stop;
+    }
+}
+class PMNapalm : Actor
+{
+    Default { Projectile; Radius 10; Height 10; Speed 22; DamageFunction random(3, 5) * 2; RenderStyle "Add"; +BRIGHT; Scale 0.8; -NOGRAVITY; Gravity 0.15; ReactionTime 14; }
+    States
+    {
+    Spawn: HFIR A 1 { if (--reactiontime <= 0) SetStateLabel("Death"); } Loop;
+    Death: HFIR A 6; Stop;
+    }
+}
+class PMNapalmBlob : PMNapalm
+{
+    Default { Speed 16; DamageFunction 0; ReactionTime 30; Scale 1.4; }
+    States
+    {
+    Death: HFIR A 4 A_Explode(30, 110, 0); HFIR A 28 { A_Explode(5, 90, 0); } Stop;
+    }
+}
+class PMKadzielnica : PMWeapon
+{
+    Default
+    {
+        Weapon.SlotNumber 7; Weapon.SelectionOrder 350; Tag "Kadzielnica";
+        Weapon.AmmoType1 "PMOil"; Weapon.AmmoUse1 1; Weapon.AmmoGive1 40;
+        Weapon.AmmoType2 "PMOil"; Weapon.AmmoUse2 12;
+        Inventory.PickupMessage "Kadzielnica! Strumień ognia na LPM, lepki płomień na PPM (klawisz 7)";
+    }
+    States
+    {
+    Ready: PKAD A 1 A_WeaponReady; Loop;
+    Select: PKAD A 1 A_Raise(12); Loop;
+    Deselect: PKAD A 1 A_Lower(12); Loop;
+    Fire:
+        PKAD B 2 Bright { A_StartSound("pm/shot_blunder", CHAN_WEAPON, 0, 0.5); A_FireProjectile("PMNapalm", frandom(-3, 3), true, 0, 0, 0, frandom(-2, 2)); }
+        PKAD C 2 Bright { A_FireProjectile("PMNapalm", frandom(-3, 3), false, 0, 0, 0, frandom(-2, 2)); } PKAD A 1 A_ReFire; Goto Ready;
+    AltFire:
+        PKAD B 6 Bright { A_StartSound("pm/boom", CHAN_WEAPON, 0, 0.6); A_FireProjectile("PMNapalmBlob", 0, true, 0, 0, 0, 4); }
+        PKAD D 12; PKAD A 10; Goto Ready;
+    Spawn: PKAP A -1; Stop;
+    }
+}
+
 // ---------- pociski i efekty ----------
 class PMThrownFork : Actor
 {
