@@ -1,1 +1,2 @@
-kampania_Pustelnik
+kampania_Weteran
+kampania_Ksiadz
