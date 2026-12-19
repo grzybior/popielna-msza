@@ -8,7 +8,9 @@ class PMPlayer : PlayerPawn abstract
     virtual int SpellCost() { return 4; }
     virtual void CastSpell()
     {
-        for (int i = -1; i <= 1; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+        int a = CountInv("PMUpgArcana");
+        for (int i = -1 - a; i <= 1 + a; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+        if (a >= 3) SpawnPlayerMissile("PMHolyFire");
     }
 }
 
@@ -16,6 +18,7 @@ class PMPlayer : PlayerPawn abstract
 class PMUpgPoint : Inventory { Default { Inventory.MaxAmount 99; +INVENTORY.UNDROPPABLE; } }
 class PMUpgHP : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
 class PMUpgMana : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
+class PMUpgArcana : Inventory { Default { Inventory.MaxAmount 3; +INVENTORY.UNDROPPABLE; } }
 class PMUpgFocus : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
 class PMUpgDmg : Inventory
 {
@@ -57,7 +60,9 @@ class PMWitch : PMPlayer
     override int ManaMax() { return 150; }
     override void CastSpell()
     {
-        for (int i = -2; i <= 2; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+        int a = CountInv("PMUpgArcana");
+        for (int i = -2 - a; i <= 2 + a; i++) SpawnPlayerMissile("PMNeedle", angle + i * 3);
+        if (a >= 2) { SpawnPlayerMissile("PMNeedle", angle + 14); SpawnPlayerMissile("PMNeedle", angle - 14); }
     }
     States
     {
@@ -76,7 +81,12 @@ class PMPriest : PMPlayer
     }
     override int ManaMax() { return 100; }
     override int SpellCost() { return 8; }
-    override void CastSpell() { SpawnPlayerMissile("PMHolyFire"); }
+    override void CastSpell()
+    {
+        int a = CountInv("PMUpgArcana");
+        SpawnPlayerMissile("PMHolyFire");
+        for (int i = 1; i <= a; i++) { SpawnPlayerMissile("PMHolyFire", angle + i * 7); SpawnPlayerMissile("PMHolyFire", angle - i * 7); }
+    }
     States
     {
     Spawn: See: Missile: Melee: Pain: PMCC A -1; Stop;
@@ -1299,7 +1309,7 @@ class PMHandler : EventHandler
         if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola
         if (upgMode)
         {
-            if (e.KeyScan >= 2 && e.KeyScan <= 5) EventHandler.SendNetworkEvent("pm_upg", e.KeyScan - 2);
+            if (e.KeyScan >= 2 && e.KeyScan <= 6) EventHandler.SendNetworkEvent("pm_upg", e.KeyScan - 2);
             else if (e.KeyScan == 200) EventHandler.SendNetworkEvent("pm_upgsel", -1);
             else if (e.KeyScan == 208) EventHandler.SendNetworkEvent("pm_upgsel", 1);
             else if (e.KeyScan == 28 || e.KeyScan == 57 || e.KeyScan >= 0x108) EventHandler.SendNetworkEvent("pm_upg", -1);
@@ -1340,15 +1350,15 @@ class PMHandler : EventHandler
             if (page <= 0) { showSum = true; sumTic = gametic - 40; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
             return;
         }
-        if (e.Name == "pm_upgsel") { if (upgMode) upgSel = (upgSel + e.Args[0] + 4) % 4; return; }
+        if (e.Name == "pm_upgsel") { if (upgMode) upgSel = (upgSel + e.Args[0] + 5) % 5; return; }
         if (e.Name == "pm_upg")
         {
             let up = PMPlayer(players[e.Player].mo);
             if (!upgMode || !up || gametic - sumTic < 8) return;
             int i = e.Args[0] < 0 ? upgSel : e.Args[0];
             upgSel = i;
-            static const String cls[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus" };
-            if (up.CountInv(cls[i]) >= 5) return;
+            static const String cls[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus", "PMUpgArcana" };
+            if (up.CountInv(cls[i]) >= (i == 4 ? 3 : 5)) return;
             up.GiveInventory(cls[i], 1);
             up.TakeInventory("PMUpgPoint", 1);
             if (i == 0) up.GiveBody(15, up.GetMaxHealth(true));
@@ -1358,7 +1368,7 @@ class PMHandler : EventHandler
                 if (mn) { mn.MaxAmount = up.ManaMax() + 20 * up.CountInv("PMUpgMana"); up.GiveInventory("PMMana", 20); }
             }
             up.A_StartSound("pm/cast", CHAN_BODY);
-            if (up.CountInv("PMUpgPoint") <= 0 || (up.CountInv("PMUpgHP") >= 5 && up.CountInv("PMUpgMana") >= 5 && up.CountInv("PMUpgDmg") >= 5 && up.CountInv("PMUpgFocus") >= 5))
+            if (up.CountInv("PMUpgPoint") <= 0 || (up.CountInv("PMUpgHP") >= 5 && up.CountInv("PMUpgMana") >= 5 && up.CountInv("PMUpgDmg") >= 5 && up.CountInv("PMUpgFocus") >= 5 && up.CountInv("PMUpgArcana") >= 3))
             {
                 leaving = true; showSum = false; upgMode = false; page = 0; Freeze(false);
                 level.ExecuteSpecial(243, up, null, false);
@@ -1543,15 +1553,15 @@ class PMHandler : EventHandler
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
         int pts = pl ? pl.CountInv("PMUpgPoint") : 0;
         Text(newsmallfont, Font.CR_GOLD, 110, String.Format("Punkty do wydania: %d  (nagroda za poziom: +%d)", pts, upgGot));
-        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10% obrażeń", "Skupienie: zdolność ładuje się o 4 s krócej" };
-        static const String cl[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus" };
-        for (int i = 0; i < 4; i++)
+        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10% obrażeń", "Skupienie: zdolność ładuje się o 4 s krócej", "Arkana: potężniejsze zaklęcie (więcej pocisków)" };
+        static const String cl[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus", "PMUpgArcana" };
+        for (int i = 0; i < 5; i++)
         {
             int lv = pl ? pl.CountInv(cl[i]) : 0;
-            String line = String.Format("%d. %s  [%d/5]", i + 1, nm[i], lv);
+            String line = String.Format("%d. %s  [%d/%d]", i + 1, nm[i], lv, i == 4 ? 3 : 5);
             Text(newsmallfont, i == upgSel ? Font.CR_GOLD : Font.CR_WHITE, 160 + i * 26, (i == upgSel ? "> " : "  ") .. line);
         }
-        Text(newsmallfont, Font.CR_DARKGRAY, 310, "1-4 lub strzałki i Enter / spacja: wybierz");
+        Text(newsmallfont, Font.CR_DARKGRAY, 330, "1-5 lub strzałki i Enter / spacja: wybierz");
     }
     ui void Summary()
     {
