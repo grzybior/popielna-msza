@@ -27,7 +27,7 @@ m.area(1160, 480, 1480, 800, 'ward', 150)
 for bx, by in ((1190, 510), (1190, 640), (1350, 510), (1350, 640)): m.block(bx, by, bx+60, by+40, 26, 'PMWOOD', on='ward')
 items(BONEKEY, [(1320, 780)]); items(CANDLES, [(1180, 490), (1460, 780)]); items(MED, [(1300, 500), (1440, 650)]); items(SHELLS, [(1250, 780)]); items(ROUNDS, [(1170, 700)])
 foes('h', [(1260, 700)]); foes('l', [(1400, 560)]); foes('s', [(1200, 780)], NORMAL); foes('m', [(1440, 770)], HARD)
-wave(3, (1320, 680, 160), [('h', 1180, 500), ('s', 1460, 500), ('s', 1180, 780), ('l', 1440, 780), ('h', 1320, 520, 0, NORMAL)], sight=False)
+wave(3, (1320, 680, 160), [('h', 1280, 500), ('s', 1460, 500), ('s', 1200, 780), ('l', 1440, 780), ('h', 1320, 520, 0, NORMAL)], sight=False)
 m.door_y(400, 1664, 1728, wall='PMTILE')
 m.area(1560, 480, 1840, 800, 'ward', 150)
 items(CANDLES, [(1580, 500), (1820, 780)]); items(MED, [(1650, 520)]); items(SHELLS, [(1750, 560)]); items(DYNA, [(1700, 780)]); items(TOMMY, [(1700, 640)], HARD)
@@ -38,10 +38,10 @@ items(MED, [(1690, -100), (1790, -100)]); items(DYNAMITE, [(1740, 20)]); items(D
 # sala operacyjna na północ
 m.door_y(160, 1264, 1328, wall='PMTILE')
 m.area(1000, -240, 1560, 160, 'ward', 160, ceil=160)
-m.block(1210, -90, 1350, 10, 34, 'PMWOOD', on='ward'); m.block(1030, -210, 1090, -170, 40, 'PMCRATE', on='ward'); m.block(1470, 90, 1530, 130, 40, 'PMCRATE', on='ward')
+m.block(1210, -90, 1350, 10, 34, 'PMWOOD', on='ward'); m.block(1080, -210, 1140, -170, 40, 'PMCRATE', on='ward'); m.block(1470, 90, 1530, 130, 40, 'PMCRATE', on='ward')
 items(CANDLES, [(1020, -220), (1540, -220), (1020, 140), (1540, 140)]); items(MED, [(1120, 80), (1440, -150)]); items(SHELLS, [(1280, 120)]); items(ROUNDS, [(1280, -180)]); note(3, 1290, -200)
 foes('h', [(1130, -120), (1450, -120)]); foes('s', [(1280, -200)]); foes('l', [(1400, 80)], NORMAL)
-wave(4, (1280, -140, 200), [('h', 1020, -220), ('h', 1540, -220), ('s', 1020, 140), ('s', 1540, 140), ('l', 1280, -200, 0, NORMAL), ('y', 1280, 130, 0, HARD)], sight=False)
+wave(4, (1280, -140, 200), [('h', 1070, -110), ('h', 1500, -200), ('s', 1070, 100), ('s', 1520, 40), ('l', 1280, -200, 0, NORMAL), ('y', 1280, 130, 0, HARD)], sight=False)
 
 # ---- atrium i ordynatornia ----
 m.door_x(1840, 288, 352, wall='PMTILE')
