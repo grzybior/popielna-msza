@@ -21,8 +21,14 @@ def cmds(name):
     for i in (0, 2, 4, 1, 3, 0, 2): c += [f'netevent pm_upg {i}', 'wait 10']
     c += ['wait 20', f'echo KAMP_DONE {name}']
     return c
+import os
+R = '/home/runner/work/popielna-msza/popielna-msza/ci/seg'
+os.makedirs('ci/seg', exist_ok=True)
+for k, n in enumerate(ORDER):
+    c = cmds(n)
+    nxt = f'exec {R}/{ORDER[k+1]}.cfg' if k + 1 < len(ORDER) else f'exec {R}/END.cfg'
+    open(f'ci/seg/{n}.cfg', 'w').write('; '.join(c + [nxt]) + '\n')
+end = ['echo KAMP_END', 'wait 40'] + ['netevent pm_next', 'wait 8', 'screenshot'] * 3 + ['quit']
+open('ci/seg/END.cfg', 'w').write('; '.join(end) + '\n')
 for cls in ('Weteran', 'Wiedzma', 'Ksiadz', 'Pustelnik'):
-    c = ['god', 'notarget', 'wait 600']
-    for n in ORDER: c += cmds(n)
-    c += ['echo KAMP_END', 'wait 40'] + ['netevent pm_next', 'wait 8', 'screenshot'] * 3 + ['quit']
-    open(f'ci/scen/kampania_{cls}.cfg', 'w').write('; '.join(c) + '\n')
+    open(f'ci/scen/kampania_{cls}.cfg', 'w').write(f'god; notarget; wait 600; exec {R}/{ORDER[0]}.cfg\n')
