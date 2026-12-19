@@ -25,4 +25,4 @@ for cls in ('Weteran', 'Wiedzma', 'Ksiadz', 'Pustelnik'):
     c = ['god', 'notarget', 'wait 600']
     for n in ORDER: c += cmds(n)
     c += ['echo KAMP_END', 'wait 40'] + ['netevent pm_next', 'wait 8', 'screenshot'] * 3 + ['quit']
-    open(f'ci/scen/kampania_{cls}.cfg', 'w').write('\n'.join(c) + '\n')
+    open(f'ci/scen/kampania_{cls}.cfg', 'w').write('; '.join(c) + '\n')
