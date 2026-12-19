@@ -520,7 +520,7 @@ def enemy(prefix, artname, coat, head, hat, item, tall=64, figure=None):
         for letter, f in zip('NOP', cells(gw, 3, 1)[0]):
             f = f.crop(f.getbbox()); f = f.resize((max(1, round(f.width*scale)), max(1, round(f.height*scale))), Image.LANCZOS)
             out(f'{prefix}{letter}0', f, k)
-    elif prefix in ('ZAWI', 'MAYO', 'BELM', 'DOCT', 'OSSU'):
+    elif prefix in ('ZAWI', 'MAYO', 'BELM', 'DOCT', 'OSSU', 'PAST'):
         for letter in 'NOP':
             out(f'{prefix}{letter}0', shade(figure('E')).resize(size, Image.LANCZOS), 1)
 enemy('KULT', 'kultysta', ROBE, SKIN, 'hood', 'gun')
@@ -567,6 +567,7 @@ enemy('SURG', 'chirurg', (210, 214, 206, 255), (200, 170, 150, 255), 'bald', 'cl
 enemy('BELM', 'dzwonnik', (74, 60, 44, 255), (150, 130, 110, 255), 'hood', 'none', tall=112)
 enemy('BONE', 'kosciotrup', (190, 184, 164, 255), (222, 216, 196, 255), 'none', 'none', tall=64)
 enemy('OSSU', 'kolos', (176, 170, 150, 255), (214, 208, 186, 255), 'none', 'none', tall=112)
+enemy('PAST', 'pasterz', (96, 96, 100, 255), (190, 186, 176, 255), 'hood', 'none', tall=116)
 enemy('DOCT', 'doktor', (216, 218, 210, 255), (196, 170, 150, 255), 'bald', 'cleaver', tall=96)
 enemy('MAYO', 'burmistrz', (36, 30, 40, 255), (190, 176, 160, 255), 'bowler', 'gun', tall=88)
 enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
@@ -781,7 +782,7 @@ def intro(n):
         d.ellipse((290, 262, 350, 322), fill=(130, 14, 14, 255)); d.ellipse((306, 278, 334, 306), outline=(220, 180, 100, 255), width=4)
         d.polygon([(260, 220), (290, 90), (320, 40), (350, 90), (380, 220)], fill=(10, 4, 10, 255))
     im.save(f'pk3/graphics/intro{n}.png')
-for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10): intro(n)
+for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12): intro(n)
 
 # ---------- dźwięki ----------
 def snd(name, dur, freq, noisy, decay):

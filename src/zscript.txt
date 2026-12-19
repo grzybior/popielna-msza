@@ -856,6 +856,50 @@ class PMOssuary : PMBoss2
     XDeath: Goto Death;
     }
 }
+// Szary Pasterz: finałowy boss. Wachlarz kości, fala uderzeniowa, teleport za plecy gracza i przywoływanie sług.
+class PMShepherd : PMBoss2
+{
+    Default { Health 3200; Height 112; Tag "Szary Pasterz"; Obituary "%o dołączył do stada."; }
+    action void PM_Fan()
+    {
+        A_StartSound("pm/shot_blunder", CHAN_WEAPON);
+        for (int i = -5; i <= 5; i++) A_SpawnProjectile("PMBoneShard", 56, 0, i * 9);
+    }
+    action void PM_Ring()
+    {
+        A_StartSound("pm/boom", CHAN_AUTO, CHANF_OVERLAP, 0.9, ATTN_NONE);
+        A_QuakeEx(5, 5, 0, 35, 0, 1200, "", QF_RELATIVE | QF_SCALEDOWN);
+        for (int i = 0; i < 16; i++) A_SpawnProjectile("PMShock", 4, 0, i * 22.5);
+    }
+    action void PM_Blink()
+    {
+        if (!target) return;
+        Actor.Spawn("TeleportFog", pos);
+        A_Warp(AAPTR_TARGET, -110, 0, 0, 180, WARPF_NOCHECKPOSITION | WARPF_STOP);
+        Actor.Spawn("TeleportFog", pos);
+        A_StartSound("pm/whistle", CHAN_AUTO, CHANF_OVERLAP, 0.7, ATTN_NONE);
+    }
+    action void PM_Skulls()
+    {
+        for (int i = -1; i <= 1; i++) A_SpawnProjectile("PMBoneSkull", 60, 0, i * 25);
+    }
+    States
+    {
+    Spawn: PAST AB 10 A_Look; Loop;
+    See: PAST AABBCCDD 3 A_Chase; Loop;
+    Melee: PAST E 10 A_FaceTarget; PAST F 8 A_CustomMeleeAttack(random(8, 12) * 5, "pm/stab"); PAST E 8; Goto See;
+    Missile:
+        PAST N 0 PM_Phase();
+        PAST E 14 A_FaceTarget;
+        PAST F 6 { int r = random(0, 3); if (r == 0) PM_Fan(); else if (r == 1) PM_Ring(); else if (r == 2) PM_Skulls(); else PM_Blink(); }
+        PAST E 22;
+        Goto See;
+    Summon: PAST N 14 A_FaceTarget; PAST O 16 { if (invoker.phase == 2) PM_Summon("PMBoneling", 4); else PM_Summon("PMShade", 3); PM_Summon("PMCultist", 2); } PAST P 14; Goto See;
+    Pain: PAST G 3; PAST G 3 A_Pain; Goto See;
+    Death: PAST H 14 A_Scream; PAST I 14 A_NoBlocking; PAST J -1; Stop;
+    XDeath: Goto Death;
+    }
+}
 // Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
 class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
 class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
@@ -1003,6 +1047,17 @@ class PMHandler : EventHandler
             if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
             else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
         }
+        else if (m ~== "MAP11")
+        {
+            if (id == 1) ShowText("Kartka na ołtarzu", "Pasterz nie zabija. Pasterz liczy. Brakuje jednej owcy, a on pamięta każdą, która kiedykolwiek wysiadła z pociągu.");
+            else ShowText("Ostatni wpis", "Msza zacznie się, gdy ostatni z przybyłych uklęknie. Nie klękajcie.");
+        }
+        else if (m ~== "MAP10")
+        {
+            if (id == 1) ShowText("Ogłoszenia parafialne", "W niedzielę msza o każdej godzinie. Kto nie może przyjść, zostanie przyniesiony. Dzwonnik prosi o niezabieranie świec sprzed ołtarza, bo ich nie wolno gasić.");
+            else if (id == 2) ShowText("Księga intencji", "Tysiące wpisów tą samą ręką: żeby pociąg odjechał. Ostatni wpis jest świeży i brzmi: żeby nikt już nie przyjechał.");
+            else ShowText("Kartka na drzwiach wieży", "Nie wchodzić na górę bez klucza kościanego. Dzwonnik nie jest zły. Dzwonnik jest głuchy, i dlatego uderza coraz mocniej.");
+        }
         else if (m ~== "MAP09")
         {
             if (id == 1) ShowText("Napis nad schodami", "Kto schodzi, ten liczy. Kto liczy, ten zostaje policzony. Kości są ułożone według roku przyjazdu, a niektóre z nich są jeszcze ciepłe.");
@@ -1089,7 +1144,7 @@ class PMHandler : EventHandler
 
     void FireWave(int id, Actor who, int closeTag = 0, int openTag = 0)
     {
-        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor", "PMDoctor", "PMBoneling", "PMOssuary" };
+        static const String kinds[] = { "PMCultist", "PMPassenger", "PMConductor", "PMHanged", "PMDog", "PMGravedigger", "PMButcher", "PMDrowned", "PMStationmaster", "PMWailer", "PMMimic", "PMShade", "PMSurgeon", "PMBellman", "PMMayor", "PMDoctor", "PMBoneling", "PMOssuary", "PMShepherd" };
         Array<Actor> spots;
         let it = ThinkerIterator.Create("PMSpot");
         Actor s;
@@ -1136,7 +1191,7 @@ class PMHandler : EventHandler
         bells = 0; showSum = false; upgMode = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
-        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08" || level.mapname ~== "MAP09") { page = 1; pages = 1; }
+        if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08" || level.mapname ~== "MAP09" || level.mapname ~== "MAP10" || level.mapname ~== "MAP11") { page = 1; pages = 1; }
         if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
     }
 
@@ -1446,11 +1501,13 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Druga pieczęć"; body = "Wszystkie trzy pieczęcie leżą w waszych rękach. Cmentarz, zakład i bagno milczą po raz pierwszy od lat, a przed wami otwiera się katedra."; }
-            else { title = "Koniec rozdziału pierwszego"; body = "Trzy pieczęcie zostały złamane, a tory drgnęły po raz pierwszy od pięciu lat. Gdzieś za katedrą ktoś gwiżdże na odjazd. Ciąg dalszy: rozdział drugi. Naciśnij Esc, aby wrócić do menu."; }
+            if (page == 1) { title = "Cisza po mszy"; body = "Szary Pasterz rozsypał się w popiół, a dzwon w wieży milknie po raz pierwszy od dziesięciu lat. Ławki w katedrze są puste. Ludzie, którzy czekali, po prostu wstali i wyszli, jakby ktoś w końcu pozwolił im wrócić do domów."; }
+            else { title = "Koniec rozdziału drugiego"; body = "Na peronie stoi pociąg z zapalonymi światłami. Konduktor, którego nikt nie pamięta, trzyma zegarek i czeka. Czworo obcych wsiada do ostatniego wagonu, a za oknem miasto, którego nie ma na mapach, znika we mgle. Ale gwizdek, który słychać z oddali, nie należy do waszego pociągu. Naciśnij Esc, aby wrócić do menu."; }
         }
         else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
         else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
+        else if (level.mapname ~== "MAP11") { img = "graphics/intro12.png"; title = "Popielna Msza"; body = "Za ołtarzem schody prowadzą w dół, do kaplicy, której nie ma na żadnym planie. Na środku stoi Szary Pasterz, a wokół niego stado, które przez dziesięć lat czekało na swoją mszę. Trzy pieczęcie są złamane. Zostało jedno: on."; }
+        else if (level.mapname ~== "MAP10") { img = "graphics/intro11.png"; title = "Katedra Popielna"; body = "Schody z katakumb wychodzą wprost do nawy. Ławki są pełne ludzi, którzy czekają na mszę od dziesięciu lat. Nad wszystkim wisi dzwon, a ten, kto go rozkołysze, odprawi wszystkich za jednym razem."; }
         else if (level.mapname ~== "MAP09") { img = "graphics/intro10.png"; title = "Katakumby pod katedrą"; body = "Pod szpitalem jest szyb windy, którego nie ma na żadnym planie. Zjeżdża głębiej, niż sięga fundament każdego domu. Tam, gdzie się kończy, są korytarze z kości, w których ktoś zapisuje imiona wszystkich, którzy tu przyjechali."; }
         else if (level.mapname ~== "MAP08") { img = "graphics/intro9.png"; title = "Szpital Świętego Łazarza"; body = "Burmistrz miał rację w jednym: ci, którzy przeżyli pociąg, nie przeżyją długo, jeśli ktoś ich nie złata. W szpitalu za ratuszem pali się światło w każdym oknie. Doktor Łazarz przyjmuje wszystkich i nikogo nie wypisuje."; }
         else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu na gości, którzy przeżyli pociąg."; }

@@ -58,6 +58,7 @@ DoomEdNums
     15043 = PMDoctor
     15044 = PMBoneling
     15045 = PMOssuary
+    15046 = PMShepherd
     15029 = PMNote
     15030 = PMLedger
     15031 = PMPlate1
@@ -110,9 +111,25 @@ map MAP05 "Zakład Hollowaya"
     Music = "music/mus_dom.ogg"
     NoIntermission
 }
-map MAP09 "Katakumby"
+map MAP11 "Popielna Msza"
 {
     next = "MAP03"
+    sky1 = "PMSKY"
+    Fade = "12 8 12"
+    Music = "music/mus_msza.ogg"
+    NoIntermission
+}
+map MAP10 "Katedra"
+{
+    next = "MAP11"
+    sky1 = "PMSKY"
+    Fade = "16 12 14"
+    Music = "music/mus_katedra.ogg"
+    NoIntermission
+}
+map MAP09 "Katakumby"
+{
+    next = "MAP10"
     sky1 = "PMSKY"
     Fade = "14 10 10"
     Music = "music/mus_katakumby.ogg"

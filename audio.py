@@ -101,7 +101,7 @@ def sfx(name, y):
 def envl(n, a, r): e = np.ones(n); i = int(a*n); j = int(r*n); e[:i] = np.linspace(0, 1, i); e[n-j:] = np.linspace(1, 0, j); return e
 
 os.makedirs('pk3/music', exist_ok=True)
-for nm, T, fn in (('pociag', 60, pociag), ('stacja', 64, stacja), ('cmentarz', 60, cmentarz), ('dom', 60, dom), ('boss', 60, boss), ('mokradla', 60, cmentarz), ('rynek', 60, stacja), ('szpital', 60, dom), ('katakumby', 60, cmentarz)):
+for nm, T, fn in (('pociag', 60, pociag), ('stacja', 64, stacja), ('cmentarz', 60, cmentarz), ('dom', 60, dom), ('boss', 60, boss), ('mokradla', 60, cmentarz), ('rynek', 60, stacja), ('szpital', 60, dom), ('katakumby', 60, cmentarz), ('katedra', 60, cmentarz), ('msza', 60, boss)):
     track('mus_'+nm, T, fn)
 
 def one(dur): return np.arange(int(SR*dur))/SR
@@ -142,7 +142,7 @@ SND = [('strzal_rewolwer', 'shot_revolver', 'shot'), ('strzal_obrzyn', 'shot_sho
 FIX = [('cios_biala', 'pmstab'), ('magia_czar', 'pmcast'), ('dzwon_kaplicy', 'pmbell'), ('wrog_alarm', 'pmsee'), ('wrog_bol', 'pmpain'), ('wrog_smierc', 'pmdie'), ('rozczlonkowanie', 'pmgib'),
        ('amb_wiatr', 'amb_wind'), ('amb_skrzypienie', 'amb_creak'), ('amb_dzwon', 'amb_bell'), ('amb_jek', 'amb_groan'), ('amb_pukanie', 'amb_knock'),
        ('amb_kapanie', 'amb_drip'), ('amb_szepty', 'amb_whisper'), ('amb_lancuchy', 'amb_chains'), ('amb_wrona', 'amb_crow')]
-MUS = [('muzyka_pociag', 'pociag'), ('muzyka_stacja', 'stacja'), ('muzyka_cmentarz', 'cmentarz'), ('muzyka_dom', 'dom'), ('muzyka_mokradla', 'mokradla'), ('muzyka_rynek', 'rynek'), ('muzyka_szpital', 'szpital'), ('muzyka_katakumby', 'katakumby'), ('muzyka_boss', 'boss')]
+MUS = [('muzyka_pociag', 'pociag'), ('muzyka_stacja', 'stacja'), ('muzyka_cmentarz', 'cmentarz'), ('muzyka_dom', 'dom'), ('muzyka_mokradla', 'mokradla'), ('muzyka_rynek', 'rynek'), ('muzyka_szpital', 'szpital'), ('muzyka_katakumby', 'katakumby'), ('muzyka_katedra', 'katedra'), ('muzyka_msza', 'msza'), ('muzyka_boss', 'boss')]
 used = []
 for fn, gid in FIX:
     p = find_snd(fn)

@@ -22,6 +22,8 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         wrogowie2) EXTRA=(+set playerclass Weteran +map MAP07) ;;
         szpital) EXTRA=(+set playerclass Weteran +map MAP08) ;;
         katakumby) EXTRA=(+set playerclass Weteran +map MAP09) ;;
+        katedra) EXTRA=(+set playerclass Weteran +map MAP10) ;;
+        msza) EXTRA=(+set playerclass Weteran +map MAP11) ;;
         dom) EXTRA=(+set playerclass Pustelnik +map MAP05) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;
