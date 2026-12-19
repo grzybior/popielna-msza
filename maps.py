@@ -89,6 +89,12 @@ class Map:
 
     def write(self, name):
         S, R = self.sectors, self.rects
+        import json, os
+        ex = [r for r in R if self.exit_x is not None and r[2] == self.exit_x]
+        try: D = json.load(open('tmp_mapdata.json'))
+        except Exception: D = {}
+        D[name] = dict(things=[list(t[:5]) + [list(t[5])] for t in self.things], exit=[self.exit_x - 48, (ex[0][1] + ex[0][3]) // 2] if ex else None)
+        json.dump(D, open('tmp_mapdata.json', 'w'))
         xs = sorted({v for r in R for v in (r[0], r[2])}); ys = sorted({v for r in R for v in (r[1], r[3])})
         def cell(i, j):
             if i < 0 or j < 0 or i >= len(xs)-1 or j >= len(ys)-1: return None

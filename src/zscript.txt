@@ -1274,7 +1274,7 @@ class PMHandler : EventHandler
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
         if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08" || level.mapname ~== "MAP09" || level.mapname ~== "MAP10" || level.mapname ~== "MAP11") { page = 1; pages = 1; }
-        if (level.mapname ~== "MAP03") { page = 1; pages = 2; }
+        if (level.mapname ~== "MAP03") { page = 1; pages = 3; }
     }
 
     void Freeze(bool on)
@@ -1345,6 +1345,7 @@ class PMHandler : EventHandler
             }
             return;
         }
+        if (e.Name == "pm_dbg_east") { let dp = players[e.Player].mo; if (dp) dp.A_SetAngle(0); return; }
         if (e.Name == "pm_dbg_upg")
         {
             if (page <= 0) { showSum = true; sumTic = gametic - 40; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
@@ -1583,21 +1584,29 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Cisza po mszy"; body = "Szary Pasterz rozsypał się w popiół, a dzwon w wieży milknie po raz pierwszy od dziesięciu lat. Ławki w katedrze są puste. Ludzie, którzy czekali, po prostu wstali i wyszli, jakby ktoś w końcu pozwolił im wrócić do domów."; }
-            else { title = "Koniec rozdziału drugiego"; body = "Na peronie stoi pociąg z zapalonymi światłami. Konduktor, którego nikt nie pamięta, trzyma zegarek i czeka. Czworo obcych wsiada do ostatniego wagonu, a za oknem miasto, którego nie ma na mapach, znika we mgle. Ale gwizdek, który słychać z oddali, nie należy do waszego pociągu. Naciśnij Esc, aby wrócić do menu."; }
+            if (page == 1) { title = "Cisza po mszy"; body = "Szary Pasterz rozsypał się w popiół, a dzwon milknie po raz pierwszy od dziesięciu lat. W 1918 obiecał miastu, że jego zmarli wrócą z frontu, jeśli co noc dostanie jedną duszę z pociągu. Wasz przyjazd miał być ostatnią i jedyną potrzebną. Ławki w katedrze są puste: ludzie po prostu wstali i poszli do domów."; }
+            else if (page == 2)
+            {
+                title = "Epilog";
+                if (pl is "PMVeteran") body = "WETERAN. Wśród popiołu znajduje swój stary numer z plakietki, który Pasterz liczył od dziesięciu lat. Brakowało go w jego księdze. Teraz po raz pierwszy od wojny nie słyszy w głowie rozkazów. Siada przy oknie i patrzy, jak miasto znika we mgle."; 
+                else if (pl is "PMWitch") body = "WIEDŹMA. Pusty grób z jej imieniem na cmentarzu jest teraz zasypany. Babka, która uczyła ją igieł, odeszła spokojnie razem ze stadem. Wiedźma zabiera z katedry jedną świecę, która pali się zieloną flamą, i nie mówi nikomu, co z nią zrobi."; 
+                else if (pl is "PMPriest") body = "KSIĄDZ HERETYK. Pasterz był kiedyś jego biskupem i to on go wyklął za herezję. Teraz ksiądz klęka w pustej nawie i po raz pierwszy od lat odmawia modlitwę za zmarłych, nie za żywych. Nikt mu nie odpowiada, ale dzwon nie bije."; 
+                else body = "SZALONY PUSTELNIK. Żył na bagnach, bo tylko tam nie słyszał dzwonu. Teraz, gdy jest cicho, pierwszy raz od lat śmieje się głośno. Zabiera z ratusza zegar, którego tarcza idzie do tyłu, i wraca w trzciny. Mówi, że jeszcze się przyda.";
+            }
+            else { title = "Koniec rozdziału drugiego"; body = "Na peronie stoi pociąg z zapalonymi światłami. W oknie ostatniego wagonu siedzi ktoś w mundurze konduktora, choć konduktora zabiliście pierwszej nocy. Unosi zegarek i uśmiecha się. Gdzieś daleko ktoś gwiżdże, ale to nie jest wasz pociąg. Naciśnij Esc, aby wrócić do menu."; }
         }
         else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
         else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
-        else if (level.mapname ~== "MAP11") { img = "graphics/intro12.png"; title = "Popielna Msza"; body = "Za ołtarzem schody prowadzą w dół, do kaplicy, której nie ma na żadnym planie. Na środku stoi Szary Pasterz, a wokół niego stado, które przez dziesięć lat czekało na swoją mszę. Trzy pieczęcie są złamane. Zostało jedno: on."; }
-        else if (level.mapname ~== "MAP10") { img = "graphics/intro11.png"; title = "Katedra Popielna"; body = "Schody z katakumb wychodzą wprost do nawy. Ławki są pełne ludzi, którzy czekają na mszę od dziesięciu lat. Nad wszystkim wisi dzwon, a ten, kto go rozkołysze, odprawi wszystkich za jednym razem."; }
-        else if (level.mapname ~== "MAP09") { img = "graphics/intro10.png"; title = "Katakumby pod katedrą"; body = "Pod szpitalem jest szyb windy, którego nie ma na żadnym planie. Zjeżdża głębiej, niż sięga fundament każdego domu. Tam, gdzie się kończy, są korytarze z kości, w których ktoś zapisuje imiona wszystkich, którzy tu przyjechali."; }
+        else if (level.mapname ~== "MAP11") { img = "graphics/intro12.png"; title = "Popielna Msza"; body = "Za ołtarzem schody prowadzą w dół, do kaplicy, której nie ma na żadnym planie. Na środku stoi Szary Pasterz, a wokół niego stado, które przez dziesięć lat czekało na swoją mszę. Pasterz liczy owce, a wy jesteście ostatnimi, których mu brakowało. Trzy pieczęcie są złamane, więc tory są wolne, ale msza trwa, dopóki on stoi."; }
+        else if (level.mapname ~== "MAP10") { img = "graphics/intro11.png"; title = "Katedra Popielna"; body = "Schody z katakumb wychodzą wprost do nawy. Ławki są pełne ludzi, którzy czekają na mszę od dziesięciu lat. Pasterz był tu kiedyś proboszczem. Nad wszystkim wisi dzwon, a ten, kto go rozkołysze, rozpocznie Popielną Mszę."; }
+        else if (level.mapname ~== "MAP09") { img = "graphics/intro10.png"; title = "Katakumby pod katedrą"; body = "Pod szpitalem jest szyb windy, którego nie ma na żadnym planie. Zjeżdża głębiej, niż sięga fundament każdego domu. Tam, gdzie się kończy, są korytarze z kości, w których ktoś zapisuje imiona wszystkich, którzy tu przyjechali. Przy waszych stoi już data."; }
         else if (level.mapname ~== "MAP08") { img = "graphics/intro9.png"; title = "Szpital Świętego Łazarza"; body = "Burmistrz miał rację w jednym: ci, którzy przeżyli pociąg, nie przeżyją długo, jeśli ktoś ich nie złata. W szpitalu za ratuszem pali się światło w każdym oknie. Doktor Łazarz przyjmuje wszystkich i nikogo nie wypisuje."; }
-        else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu na gości, którzy przeżyli pociąg."; }
+        else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu. W 1918 podpisał ugodę z Pasterzem: miasto dostanie swoich zmarłych z frontu, jeśli co noc przyjedzie ktoś z pociągu. Teraz tych ludzi nazywa gośćmi."; }
         else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć zatonęła razem z posterunkiem zwrotniczego. Woda stoi tu od 1923, a utopieni nadal czekają na pociąg. Nad semaforem pali się czerwone światło. Zawiadowca jeszcze nie skończył służby."; }
         else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Pieczęć grabarza ma wasze imię wyryte w metalu. Drugą trzyma właściciel zakładu pogrzebowego, który podobno nigdy nie pochował nikogo, kto nie chciał zostać. W oknach pali się światło."; }
         else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
         else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Pociąg stoi w miasteczku, którego nie ma na żadnej mapie. Pozostali pasażerowie idą w procesji z pochodniami w stronę katedry. Niektórzy wrócili. Inni."; }
-        else if (page == 3) { img = "graphics/intro3.png"; title = "Popielna Msza"; body = "Kult Szarego Pasterza zamknął tory pieczęciami. Dopóki żyją ci, którzy ich strzegą, żaden pociąg stąd nie odjedzie. Przejdź przez wagony i dostań się do nastawni na stacji."; }
+        else if (page == 3) { img = "graphics/intro3.png"; title = "Popielna Msza"; body = "Kult Szarego Pasterza zamknął tory trzema pieczęciami, żeby żaden pociąg nie odjechał. Ten stanął dziś, bo jedziecie nim wy: czworo z biletami wystawionymi dziesięć lat temu, których nikt nigdy nie skasował. Przejdź przez wagony i dostań się do nastawni."; }
         else
         {
             title = "Twoja postać";
