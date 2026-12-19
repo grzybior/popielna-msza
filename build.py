@@ -781,15 +781,23 @@ def scene():
     procession(d, 16, 570, 420, 700)
     for y in (512, 540): d.line((0, y-14, 420, y), fill=(120, 110, 110, 255), width=3)
     return im
-a = art('tytul')
+a = art('tytul_napis')
+if a:
+    h = round(a.width*9/16); title = a.crop((0, (a.height-h)//2, a.width, (a.height+h)//2)).resize((1280, 600), Image.LANCZOS)
+    title.convert('RGB').save('pk3/graphics/TITLEPIC.png')
+    m = logo('POPIELNA MSZA', 22); m.save('pk3/graphics/M_DOOM.png')
+    a = None
+else:
+    a = art('tytul')
 if a:
     h = round(a.width*9/16); title = a.crop((0, (a.height-h)//2, a.width, (a.height+h)//2)).resize((1280, 720), Image.LANCZOS)
     t = logo('POPIELNA MSZA', 92); title.alpha_composite(t, ((1280-t.width)//2, 14))
     title = title.resize((1280, 600), Image.LANCZOS)
 else:
     title = scene(); t = logo('POPIELNA MSZA', 84); title.alpha_composite(t, ((960-t.width)//2, 36))
-title.convert('RGB').save('pk3/graphics/TITLEPIC.png')
-m = logo('POPIELNA MSZA', 22); m.save('pk3/graphics/M_DOOM.png')
+if not art('tytul_napis'):
+    title.convert('RGB').save('pk3/graphics/TITLEPIC.png')
+    m = logo('POPIELNA MSZA', 22); m.save('pk3/graphics/M_DOOM.png')
 def intro(n):
     a = art(f'intro{n}')
     if a: im = a.resize((640, 360), Image.LANCZOS)

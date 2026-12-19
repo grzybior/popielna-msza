@@ -45,5 +45,17 @@ n += 1
 out.append(f'\n## {n}. intro11.jpg\n\n```text\nFull-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters. It may be a JPEG. Scene: the interior of a huge abandoned cathedral at night, a long nave with rows of pews full of motionless pale people facing the altar, a giant bronze bell hanging from the vaulted ceiling above, shafts of cold moonlight through broken stained glass, candles that burn with a faint green flame, drifting ash.\n```\n')
 n += 1
 out.append(f'\n## {n}. intro12.jpg\n\n```text\nFull-screen 16:9 illustration for a retro horror video game story screen, painterly dark fantasy, strong atmosphere, limited palette, no text, no letters. It may be a JPEG. Scene: a hidden stone chapel below a cathedral altar, a vast circular crypt hall, a tall grey hooded shepherd figure standing in the centre holding a crook of bones, hundreds of silent pale people kneeling in rings around him, a ring of candles on the floor, ash falling from the dark ceiling, an ominous red glow behind him.\n```\n')
+
+tp = re.search(r'## \d+\. bron_tommy\.png.*?```text\n(.*?)\n```', s, re.S).group(1)
+def weapon_prompt(nm, desc, cols):
+    global n
+    n += 1
+    t = re.sub(r'of a weathered right hand and left hand holding a 1920s Thompson submachine gun with a round drum magazine and a wooden foregrip', 'of a weathered right hand and left hand holding ' + desc, tp)
+    t = re.sub(r'Columns from left to right:.*?(?= Export as)', cols, t, flags=re.S)
+    out.append(f'\n## {n}. {nm}.png\n\n```text\n{t}\n```\n')
+weapon_prompt('bron_kolkownica', 'an original 1920s occult crossbow called the Stake Caster: a short heavy wooden crossbow with riveted iron limbs, a brass-fitted stock, a sharpened wooden stake loaded in the groove and a cranked winding mechanism', 'Columns from left to right: 1 idle with a stake loaded, 2 firing with the stake just leaving the groove and the string snapped forward, 3 recoil with the weapon lowered and the empty groove visible, 4 reloading with a fresh stake being slid in.')
+weapon_prompt('bron_kadzielnica', 'an original occult flamethrower called the Censer: a brass church censer on a short iron pole with a chain, fused to a small oil tank strapped on the forearm and a nozzle pointing forward through the pierced lid', 'Columns from left to right: 1 idle with a faint pilot flame, 2 firing a long jet of fire from the nozzle, 3 firing a larger jet with sparks and smoke, 4 firing a heavy sticky fireball that is just being thrown forward.')
+n += 1
+out.append(f'\n## {n}. tytul_napis.png\n\n```text\nTitle screen of a retro occult horror video game, aspect ratio 16:9, painterly dark fantasy, strong atmosphere. Scene: a black steam train stopped at a nameless station at night, a torch procession walking towards a huge gothic cathedral under a red moon, drifting ash. In the upper third of the image, centred, place the game title lettering that reads exactly POPIELNA MSZA in two words, in large hand-carved gothic capital letters made of weathered grey stone and dried-blood red, with cracks, ash dust and a faint ember glow, a thin ornamental line under the title. Spell the title exactly as POPIELNA MSZA, letter by letter: P-O-P-I-E-L-N-A  M-S-Z-A. No other text anywhere. Fills the whole image edge to edge, no border, no watermark. It may be a JPEG.\n```\n')
 open(P, 'w', encoding='utf-8').write(s.rstrip('\n') + '\n' + ''.join(out))
 print('dodano do', n)
