@@ -10,7 +10,7 @@ Brakujący plik oznacza, że gra używa mojego zastępczego dźwięku, więc mo�
 
 **Efekty (cz. 1 i 2):**
 - format: WAV 16 bit, 44,1 albo 48 kHz (MP3 i OGG też przejdą), mono albo stereo (gra i tak zrobi mono, żeby dźwięk był przestrzenny)
-- bez ciszy na początku (każdy prompt ma teraz dopisek Technical requirements: dźwięk zaczyna się natychmiast, ma dokładną długość i nie ma echa ani powtórzeń): dźwięk ma zaczynać się od razu, bo inaczej strzał będzie opóźniony (ciszę na początku obcinam automatycznie)
+- bez ciszy na początku (prompty są krótkie, bo okno ElevenLabs mieści ok. 450 znaków; każdy zawiera "starts instantly, no silence before it" i orientacyjną długość, a dokładną długość ustaw też w polu Duration): dźwięk ma zaczynać się od razu, bo inaczej strzał będzie opóźniony (ciszę na początku obcinam automatycznie)
 - jedno zdarzenie w jednym pliku (jeden strzał, jedno uderzenie), bez muzyki i bez słów
 - głośność: nie przejmuj się, normalizuję do tej samej wartości szczytowej
 - długość: podana przy każdym pliku (to maksimum, dłuższe mnie nie interesuje)
@@ -43,7 +43,7 @@ Format poniżej to `nazwa pliku - pełny prompt`, zgodnie z Twoją prośbą: kop
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A single shot from a heavy 1920s six-shot revolver, sharp crack with a short metallic ring and a very short room tail, close and punchy, dry, no echo, no voice, no music, one shot only. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 0.7 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. The loudest point must be within the first 10 milliseconds, bright sharp crack on top of a tight low thump.
+Single shot of a heavy 1920s revolver: sharp bright crack over a tight low thump, short metallic ring. Close, dry, punchy. Starts instantly at full volume, no silence before it, about 0.7 seconds, fast decay, no echo, no reverb tail, one shot only, no voice, no music.
 ```
 ### 2. strzal_obrzyn
 
@@ -56,7 +56,7 @@ A single shot from a heavy 1920s six-shot revolver, sharp crack with a short met
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Jeśli brzmi cienko, dopisz deep bass; jeśli ogon jest za długi, skróć go w edytorze. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A single blast from a sawn-off double-barrel shotgun, deep thunderous boom with a crunchy mid-range crack and a short rattling tail, close, dry, powerful, no voice, no music, one shot only. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 1.2 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. Very loud deep boom with a sharp crack at the very start.
+Single blast of a sawn-off double-barrel shotgun: deep thunderous boom with a crunchy crack and a short rattling tail. Close, dry, powerful. Starts instantly at full volume, no silence before it, about 1.2 seconds, one shot only, no echo, no voice, no music.
 ```
 ### 3. strzal_samopal
 
@@ -69,7 +69,7 @@ A single blast from a sawn-off double-barrel shotgun, deep thunderous boom with 
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60-70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Ma brzmieć inaczej niż obrzyn: bardziej dziko i tępo. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A single shot from a crude homemade smoothbore gun, a dull wide boom with a wooden rattle and a puff of burning powder hiss, rough and unpolished, close, dry, no voice, no music, one shot only. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 1.0 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. Dull wide boom, slightly slower attack than a modern gun.
+Single shot of a crude homemade smoothbore gun: dull wide boom, wooden rattle, hiss of burning powder. Rough, close, dry. Starts instantly at full volume, no silence before it, about 1 second, one shot only, no echo, no voice, no music.
 ```
 ### 4. strzal_tommy
 
@@ -82,7 +82,7 @@ A single shot from a crude homemade smoothbore gun, a dull wide boom with a wood
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Sprawdź, czy w pliku jest tylko jeden strzał; jeśli są dwa, utnij po pierwszym. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A single round from a Thompson submachine gun, a tight sharp crack with a short metallic clack of the bolt, very short decay with no tail, dry, one shot only, so it can be repeated rapidly without muddying. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 0.3 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. Extremely short, so it can be fired repeatedly 10 times per second.
+Single round of a Thompson submachine gun: tight sharp crack with a short metallic clack of the bolt. Dry, no tail, so it can repeat rapidly. Starts instantly at full volume, no silence before it, about 0.3 seconds, one shot only, no echo, no voice, no music.
 ```
 ### 5. strzal_wrog
 
@@ -95,7 +95,7 @@ A single round from a Thompson submachine gun, a tight sharp crack with a short 
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,8 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A single rifle or pistol shot from a distance of a few metres, flatter and thinner than a player weapon, a sharp crack and a short echo in a stone room, one shot only, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 0.6 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Single rifle or pistol shot from a few metres away: flat, thin sharp crack with a short echo in a stone room. Starts instantly at full volume, no silence before it, about 0.7 seconds, one shot only, no voice, no music.
 ```
 ### 6. wybuch_dynamit
 
@@ -108,7 +108,7 @@ A single rifle or pistol shot from a distance of a few metres, flatter and thinn
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 3 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60-70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A stick of dynamite exploding, a heavy low boom with a crack at the start, falling debris and dirt, a short rumbling tail, close and dramatic, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 2.5 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. The blast hits at the very first millisecond, followed by rumbling debris.
+A stick of dynamite exploding: heavy low boom with a sharp crack at the start, falling debris and dirt, short rumbling tail. Close and dramatic. Starts instantly at full volume, no silence before it, about 2.5 seconds, one explosion only, no voice, no music.
 ```
 ### 7. cios_biala
 
@@ -121,7 +121,7 @@ A stick of dynamite exploding, a heavy low boom with a crack at the start, falli
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A heavy melee hit, a fast whoosh followed by a wet fleshy impact with a slight metallic scrape, brutal and short, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 0.4 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. The impact happens within the first 150 milliseconds.
+Heavy melee hit: fast whoosh followed by a wet fleshy impact with a slight metallic scrape. Brutal and short, dry. Starts instantly, no silence before it, about 0.4 seconds, one hit only, no echo, no voice, no music.
 ```
 ### 8. magia_czar
 
@@ -134,7 +134,7 @@ A heavy melee hit, a fast whoosh followed by a wet fleshy impact with a slight m
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 50-60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Tu możesz dać modelowi więcej swobody, bo to dźwięk magiczny. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A dark magic spell being cast, a quick rising whoosh with a whispery crackle and a low ominous pulse, occult and eerie, short, no melody, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 0.8 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Dark magic spell being cast: quick rising whoosh, whispery crackle, low ominous pulse. Occult and eerie, no melody. Starts instantly, no silence before it, about 0.8 seconds, no echo, no voice, no music.
 ```
 ### 9. dzwon_kaplicy
 
@@ -147,7 +147,7 @@ A dark magic spell being cast, a quick rising whoosh with a whispery crackle and
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 6 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A single strike of a large old church bell, deep and heavy, a long ringing decay with a slightly out-of-tune metallic shimmer, eerie, close, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 5 seconds, long natural ringing decay, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording. The strike is at the very start, then a long ringing decay.
+Single strike of a large old church bell: deep and heavy, long ringing decay with a slightly out-of-tune metallic shimmer. Eerie, close. Starts instantly with the strike, no silence before it, about 5 seconds, one strike only, no voice, no music.
 ```
 ### 10. wrog_alarm
 
@@ -160,7 +160,7 @@ A single strike of a large old church bell, deep and heavy, a long ringing decay
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Jeśli model zrobi słowa, zamień w prompcie man na creature. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A short guttural hostile growl and rasp of a zombie-like man noticing someone, aggressive, dry, no words, horror game creature sound. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 1.0 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Short guttural hostile growl and rasp of a zombie-like man noticing someone. Aggressive, dry, no words, horror creature sound. Starts instantly, no silence before it, about 1 second, no echo, no music.
 ```
 ### 11. wrog_bol
 
@@ -173,7 +173,7 @@ A short guttural hostile growl and rasp of a zombie-like man noticing someone, a
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,6 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A short pained grunt of a zombie-like man being hit, a sharp grunt and a wet breath, dry, no words, horror game creature sound. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 0.5 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Short pained grunt of a zombie-like man being hit: sharp grunt and a wet breath. Dry, no words, horror creature sound. Starts instantly, no silence before it, about 0.5 seconds, no echo, no music.
 ```
 ### 12. wrog_smierc
 
@@ -186,7 +186,7 @@ A short pained grunt of a zombie-like man being hit, a sharp grunt and a wet bre
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A zombie-like man dying, a long rattling groan fading into a last wet gasp and a body slumping, dry, no words, horror game creature sound. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 1.3 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Zombie-like man dying: long rattling groan fading into a last wet gasp and a body slumping. Dry, no words, horror creature sound. Starts instantly, no silence before it, about 1.5 seconds, no echo, no music.
 ```
 ### 13. rozczlonkowanie
 
@@ -199,7 +199,7 @@ A zombie-like man dying, a long rattling groan fading into a last wet gasp and a
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 1,2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 60-70% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A gory body bursting apart, a heavy wet splat with crunching bone and flesh pieces landing, brutal, over-the-top retro shooter gore, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 1.0 seconds, fast natural decay, no echo, no reverb tail, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Gory body bursting apart: heavy wet splat with crunching bone and pieces of flesh landing. Brutal, over-the-top retro shooter gore. Starts instantly, no silence before it, about 1 second, no echo, no voice, no music.
 ```
 ### 14. gwizdek_zawiadowcy
 
@@ -212,7 +212,7 @@ A gory body bursting apart, a heavy wet splat with crunching bone and flesh piec
 - **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 2 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 70-80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-A loud shrill railway station master whistle, two sharp blasts with a slightly sinister reverb, 1920s brass whistle, no voice, no music. Technical requirements: exactly one single event, the sound starts at the very first millisecond with an instant sharp attack, no silence and no fade-in at the start, total length about 1.8 seconds, natural decay, no rattling, no repeated hits, no background noise, no music, no voice, dry close-mic recording.
+Loud shrill 1920s railway station master brass whistle: two sharp blasts with slightly sinister reverb. Starts instantly, no silence before it, about 1.2 seconds, no voice, no music.
 ```
 
 ## Część 2: dźwięki tła (odtwarzane losowo co kilka sekund)
@@ -346,7 +346,7 @@ Two harsh caws of a crow on a quiet night, slightly distant, with some echo, no 
 - **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 40-50%, Style Influence: 70-80%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Rytm kół ma być cichy i równy, bez perkusji. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
-Instrumental dark ambient, slow and tense. Deep drone, steady rhythmic clatter of train wheels on rails as a soft pulse, distant church bell now and then, low strings. 1920s horror atmosphere, no vocals, no drums, no melody that stands out, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+Instrumental dark ambient, slow and tense. Deep drone, steady rhythmic clatter of train wheels on rails as a soft pulse, distant church bell now and then, low strings. 1920s horror atmosphere, no vocals, no drums, no melody that stands out, seamless loop. Technical requirements: instrumental only, no vocals, steady intensity throughout, no big finale, final 3 seconds fade out, about 2 minutes.
 ```
 ### 25. muzyka_stacja
 
@@ -411,7 +411,7 @@ Instrumental dark ambient swamp at night. Deep underwater drone, slow dripping w
 - **Narzędzie i ustawienia:** **Suno** (najnowszy model), tryb Custom. Włącz **Instrumental**, tekst piosenki zostaw pusty, prompt wklej do pola Style of Music. Weirdness: 50%, Style Influence: 80%. Wygeneruj dwa warianty i wybierz spokojniejszy, bez wyraźnej melodii. Ten utwór ma być głośniejszy i wolno miażdżący, ale nadal bez wokalu. Tempo ok. 90 BPM. Długość: poproś o około 2 minuty (jeśli utwór jest krótszy, użyj Extend). Zapis: WAV, jeśli plan na to pozwala, inaczej MP3. Zamiennik: **Udio**, tryb instrumental, długość maksymalna.
 
 ```text
-Instrumental dark industrial horror combat music. Heavy slow pounding drums like a steam hammer, distorted low brass and strings, tense ostinato, metallic hits, a menacing church organ underneath. Aggressive and relentless, 90 bpm, no vocals, seamless loop. Technical requirements: instrumental only, no vocals, starts immediately with no silent intro, steady intensity throughout, no big finale, final 3 seconds fade out so it can loop, about 2 minutes.
+Instrumental dark industrial horror combat music. Heavy slow pounding drums like a steam hammer, distorted low brass and strings, tense ostinato, metallic hits, a menacing church organ underneath. Aggressive and relentless, 90 bpm, no vocals, seamless loop. Technical requirements: instrumental only, no vocals, steady intensity throughout, no big finale, final 3 seconds fade out, about 2 minutes.
 ```
 
 ## Co dalej
