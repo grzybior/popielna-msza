@@ -279,7 +279,7 @@ def feather_hard(f):
     arr = np.array(f).astype(np.float32); al = arr[..., 3]; ys, xs = np.where(al > 8)
     if len(xs) == 0: return f
     x0, y0, x1 = xs.min(), ys.min(), xs.max()
-    R = 90
+    R = 300
     row = al[y0, x0:x1+1]; col = al[y0:, x0]
     if (row > 200).sum() > 120 and (row > 200).mean() > .25:           # twarda górna krawędź
         ramp = np.clip((np.arange(al.shape[0]) - y0) / R, 0, 1)[:, None]; al = al * np.where(np.arange(al.shape[0])[:, None] >= y0, ramp, 1)
@@ -292,7 +292,7 @@ def weapon(prefix, artname, draw):
     a = art(artname)
     if a:
         fr = [feather_hard(c) for c in cells(a, 4, 1)[0]] if prefix in ('PKAD', 'PKOL') else cells(a, 4, 1)[0]; boxes = [f.getbbox() for f in fr]
-        bottom = max(bb[3] for bb in boxes); k = 132/(bottom - min(bb[1] for bb in boxes))
+        bottom = max(bb[3] for bb in boxes); k = 132/(bottom - (boxes[0][1] if prefix in ('PKAD', 'PKOL') else min(bb[1] for bb in boxes)))
         for letter, f in zip('ABCD', fr):
             mid = f.width/2; f = extrude(f); bb = f.getbbox(); f = f.crop(bb)
             f = f.resize((max(1, round(f.width*k*3)), max(1, round(f.height*k*3))), Image.LANCZOS)
