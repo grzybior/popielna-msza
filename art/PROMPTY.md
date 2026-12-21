@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 91 z 124. Brakuje: placzka_chod, mimik_chod, cien_chod, chirurg_chod, chirurg_atak, chirurg_smierc, chirurg_strzepy, dzwonnik_chod, dzwonnik_atak, dzwonnik_smierc, dzwonnik_strzepy, doktor_chod, doktor_atak, doktor_smierc, doktor_strzepy, kosciotrup_chod, kosciotrup_atak, kosciotrup_smierc, kosciotrup_strzepy, kolos_atak, kolos_smierc, kolos_strzepy, burmistrz_atak, burmistrz_smierc, burmistrz_strzepy, pasterz_atak, pasterz_smierc, pasterz_strzepy, burmistrz_gwizdek, dzwonnik_gwizdek, doktor_gwizdek, kolos_gwizdek, pasterz_gwizdek
+> Stan prac: zrealizowane 124 z 124. Brakuje: nic
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -664,7 +664,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 72. placzka_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -700,7 +700,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 76. mimik_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -736,7 +736,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 80. cien_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -772,7 +772,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 84. chirurg_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -781,7 +781,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 85. chirurg_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -790,7 +790,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 86. chirurg_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -799,7 +799,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 87. chirurg_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -808,7 +808,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 88. dzwonnik_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -817,7 +817,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 89. dzwonnik_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -826,7 +826,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 90. dzwonnik_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -835,7 +835,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 91. dzwonnik_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -844,7 +844,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 92. doktor_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -853,7 +853,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 93. doktor_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -862,7 +862,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 94. doktor_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -871,7 +871,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 95. doktor_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -880,7 +880,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 96. kosciotrup_chod.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -889,7 +889,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 97. kosciotrup_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -898,7 +898,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 98. kosciotrup_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -907,7 +907,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 99. kosciotrup_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -925,7 +925,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 101. kolos_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -934,7 +934,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 102. kolos_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -943,7 +943,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 103. kolos_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -961,7 +961,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 105. burmistrz_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -970,7 +970,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 106. burmistrz_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -979,7 +979,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 107. burmistrz_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -997,7 +997,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 109. pasterz_atak.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1006,7 +1006,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 110. pasterz_smierc.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1015,7 +1015,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 111. pasterz_strzepy.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1024,7 +1024,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 112. burmistrz_gwizdek.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1033,7 +1033,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 113. dzwonnik_gwizdek.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1042,7 +1042,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 114. doktor_gwizdek.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1051,7 +1051,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 115. kolos_gwizdek.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1060,7 +1060,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 116. pasterz_gwizdek.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
