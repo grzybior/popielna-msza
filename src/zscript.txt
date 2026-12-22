@@ -1307,12 +1307,16 @@ class PMHandler : EventHandler
         if (page <= 0 && e.Type == InputEvent.Type_KeyDown && e.KeyScan == InputEvent.Key_Pad_Y) { EventHandler.SendNetworkEvent("pm_cast"); return true; }
         if (page <= 0 || e.Type != InputEvent.Type_KeyDown) return false;
         if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola
+        // Drążki analogowe generują zdarzenia klawiszy (szum, drift): ignorujemy je w menu.
+        if (e.KeyScan == InputEvent.Key_Pad_LThumb_Up || e.KeyScan == InputEvent.Key_Pad_LThumb_Down || e.KeyScan == InputEvent.Key_Pad_LThumb_Left || e.KeyScan == InputEvent.Key_Pad_LThumb_Right
+            || e.KeyScan == InputEvent.Key_Pad_RThumb_Up || e.KeyScan == InputEvent.Key_Pad_RThumb_Down || e.KeyScan == InputEvent.Key_Pad_RThumb_Left || e.KeyScan == InputEvent.Key_Pad_RThumb_Right
+            || e.KeyScan == InputEvent.Key_Pad_LTrigger || e.KeyScan == InputEvent.Key_Pad_RTrigger) return true;
         if (upgMode)
         {
             if (e.KeyScan >= 2 && e.KeyScan <= 6) EventHandler.SendNetworkEvent("pm_upg", e.KeyScan - 2);
-            else if (e.KeyScan == 200) EventHandler.SendNetworkEvent("pm_upgsel", -1);
-            else if (e.KeyScan == 208) EventHandler.SendNetworkEvent("pm_upgsel", 1);
-            else if (e.KeyScan == 28 || e.KeyScan == 57 || e.KeyScan >= 0x108) EventHandler.SendNetworkEvent("pm_upg", -1);
+            else if (e.KeyScan == 200 || e.KeyScan == InputEvent.Key_Pad_DPad_Up) EventHandler.SendNetworkEvent("pm_upgsel", -1);
+            else if (e.KeyScan == 208 || e.KeyScan == InputEvent.Key_Pad_DPad_Down) EventHandler.SendNetworkEvent("pm_upgsel", 1);
+            else if (e.KeyScan == 28 || e.KeyScan == 57 || e.KeyScan == InputEvent.Key_Pad_A) EventHandler.SendNetworkEvent("pm_upg", -1);
             return true;
         }
         EventHandler.SendNetworkEvent("pm_next");
@@ -1356,13 +1360,14 @@ class PMHandler : EventHandler
         if (e.Name == "pm_upg")
         {
             let up = PMPlayer(players[e.Player].mo);
-            if (!upgMode || !up || gametic - sumTic < 8) return;
+            if (!upgMode || !up || gametic - sumTic < 12) return;
             int i = e.Args[0] < 0 ? upgSel : e.Args[0];
             upgSel = i;
             static const String cls[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus", "PMUpgArcana" };
             if (up.CountInv(cls[i]) >= (i == 4 ? 3 : 5)) return;
             up.GiveInventory(cls[i], 1);
             up.TakeInventory("PMUpgPoint", 1);
+            sumTic = gametic;
             if (i == 0) up.GiveBody(15, up.GetMaxHealth(true));
             if (i == 1)
             {
