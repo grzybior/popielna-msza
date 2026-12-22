@@ -30,8 +30,8 @@ m.door_y(16, 1104, 1168, wall='PMWOOD')
 m.area(880, -448, 1456, 16, 'room', 150, ceil=176)
 for by in (-380, -300, -220, -140, -60):
     m.block(928, by, 1040, by+28, 28, 'PMSEAT', on='room'); m.block(1296, by, 1408, by+28, 28, 'PMSEAT', on='room')
-m.block(1104, -440, 1232, -400, 40, 'PMSTONE', on='room')
-m.add(PLATE2, 1168, -420, 0, ALL)
+m.block(1104, -396, 1232, -356, 40, 'PMSTONE', on='room')      # ołtarz: 52 jednostki od ściany, da się przejść za nim
+m.add(PLATE2, 1168, -376, 0, ALL)
 items(CANDLES, [(900, -420), (1436, -420), (900, -20), (1436, -20)]); items(MED, [(1070, -30), (1270, -30)]); items(SHELLS, [(1170, -200)]); items(ROUNDS, [(900, -230), (1436, -230)])
 foes('k', [(980, -420), (1356, -420)]); foes('p', [(1170, -250), (1170, -120)]); foes('k', [(980, -100)], NORMAL); foes('w', [(1360, -100)], HARD)
 wave(3, (1168, -220, 210), [('w', 980, -340, 0), ('w', 1356, -340, 0), ('w', 980, -180, 0), ('k', 1170, -20), ('k', 900, -60), ('p', 1436, -60, 0, NORMAL)], sight=False)

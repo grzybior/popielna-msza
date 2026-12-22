@@ -12,7 +12,7 @@ m.door_x(640, 288, 352, wall='PMBRICK')
 
 # ---- ulica główna ----
 m.area(720, 160, 1840, 480, 'yard', 150)
-for bx in (800, 1040, 1280, 1520):
+for bx in (800, 1040, 1360, 1560):      # kramy nie zastawiają drzwi sekretu (x 1264..1328)
     m.block(bx, 190, bx+96, 238, 30, 'PMWOOD', on='yard', light=150); m.block(bx, 410, bx+96, 458, 30, 'PMWOOD', on='yard', light=150)
 items(LANTERN, [(900, 320), (1180, 320), (1460, 320), (1720, 320)]); items(CANDLES, [(740, 180), (1820, 460)])
 items(MED, [(760, 320), (1700, 200)]); items(ROUNDS, [(1000, 330), (1600, 330)]); items(SHELLS, [(1340, 330)])

@@ -49,7 +49,7 @@ items(CANDLES, [(x+400, 290)]); items(MED, [(x+600, 300)]); items(SHELLS, [(x+40
 
 # ---- wagon 4: restauracyjny; klucz w kuchni, spiżarnia z sekretem ----
 x = X(3)
-for bx, y in ((160, 24), (160, 132), (304, 76), (448, 24), (448, 132), (576, 76)):
+for bx, y in ((160, 24), (160, 132), (304, 76), (536, 24), (448, 132), (600, 76)):    # skrzynie nie zastawiają drzwi sekretu (x+450..514, północ)
     m.block(x+bx, y, x+bx+36, y+36, 28, 'PMCRATE')
 foes('p', [(x+256, 96), (x+400, 40), (x+400, 152)]); foes('k', [(x+528, 96), (x+660, 40), (x+660, 152)])
 items(ROUNDS, [(x+320, 160)]); items(MED, [(x+320, 32)])

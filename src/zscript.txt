@@ -1346,6 +1346,7 @@ class PMHandler : EventHandler
             return;
         }
         if (e.Name == "pm_dbg_east") { let dp = players[e.Player].mo; if (dp) dp.A_SetAngle(0); return; }
+        if (e.Name == "pm_dbg_ang") { let dp = players[e.Player].mo; if (dp) dp.A_SetAngle(e.Args[0]); return; }
         if (e.Name == "pm_dbg_upg")
         {
             if (page <= 0) { showSum = true; sumTic = gametic - 40; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }

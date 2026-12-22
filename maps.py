@@ -37,12 +37,31 @@ class Map:
         self.sectors.append(dict(floor=height, ceil=c, light=light, kind=on, wall=w, ff='PMCRATET' if tex == 'PMCRATE' else 'PMFLOOR', cf=cf, side=tex,
                                  tag=0, secret=False, lock=1))
         self.rects.append((x1, y1, x2, y2, len(self.sectors)-1))
+    def _outside(self, a, b, fa, fb):
+        # po której stronie 80-jednostkowego przejścia leży istniejące pomieszczenie (ściana, w której siedzą drzwi)
+        def solid(p):
+            s = self.sector_at(*p); return bool(s) and s['kind'] not in DOORS
+        return solid(fa) and not solid(fb), solid(fb) and not solid(fa)
     def door_x(self, x, y1, y2, kind='door', light=128, floor=0, wall=None, tag=0, lock=1):   # przejście w poziomie, 80 jednostek
         k = dict(light=light, floor=floor, wall=wall)
+        if kind == 'secret':       # sekret: drzwi równo z powierzchnią ściany, bez wnęki
+            ym = (y1+y2)//2; lo, hi = self._outside(0, 0, (x-8, ym), (x+88, ym))
+            if hi:
+                self.area(x+64, y1, x+80, y2, kind, ceil=floor, tag=tag, lock=lock, **k); self.area(x, y1, x+64, y2, 'link', ceil=floor+80, **k)
+            else:
+                self.area(x, y1, x+16, y2, kind, ceil=floor, tag=tag, lock=lock, **k); self.area(x+16, y1, x+80, y2, 'link', ceil=floor+80, **k)
+            return
         self.area(x, y1, x+32, y2, 'link', ceil=floor+80, **k); self.area(x+32, y1, x+48, y2, kind, ceil=floor, tag=tag, lock=lock, **k)
         self.area(x+48, y1, x+80, y2, 'link', ceil=floor+80, **k)
     def door_y(self, y, x1, x2, kind='door', light=128, floor=0, wall=None, tag=0, lock=1):   # przejście w pionie
         k = dict(light=light, floor=floor, wall=wall)
+        if kind == 'secret':
+            xm = (x1+x2)//2; lo, hi = self._outside(0, 0, (xm, y-8), (xm, y+88))
+            if hi:
+                self.area(x1, y+64, x2, y+80, kind, ceil=floor, tag=tag, lock=lock, **k); self.area(x1, y, x2, y+64, 'link', ceil=floor+80, **k)
+            else:
+                self.area(x1, y, x2, y+16, kind, ceil=floor, tag=tag, lock=lock, **k); self.area(x1, y+16, x2, y+80, 'link', ceil=floor+80, **k)
+            return
         self.area(x1, y, x2, y+32, 'link', ceil=floor+80, **k); self.area(x1, y+32, x2, y+48, kind, ceil=floor, tag=tag, lock=lock, **k)
         self.area(x1, y+48, x2, y+80, 'link', ceil=floor+80, **k)
     def stairs_x(self, x, y1, y2, f0, f1, ceil, kind='yard', light=128, step=32, wall=None):   # schody rosnące/malejące w stronę +x
@@ -62,6 +81,35 @@ class Map:
         for r in self.rects:
             if r[0] < x < r[2] and r[1] < y < r[3]: hit = self.sectors[r[4]]
         return hit
+
+    def clear_report(self, name):
+        """Ostrzega o przedmiotach, do których gracz (promień 16) nie dojdzie: przejście węższe niż 32 jednostki."""
+        G = 8; R = 2
+        start = next(t for t in self.things if t[2] == 1); cache = {}
+        def cell(i, j):
+            if (i, j) not in cache:
+                s = self.sector_at(i*G+3.3, j*G+3.3)
+                if s is None: v = None
+                elif s['kind'] in DOORS and s['side'] is None: v = (s['floor'], s['floor']+80)
+                else: v = (s['floor'], s['ceil'])
+                cache[(i, j)] = v
+            return cache[(i, j)]
+        def free(i, j, f):
+            for di in range(-R, R+1):
+                for dj in range(-R, R+1):
+                    if di*di+dj*dj > R*R+1: continue
+                    v = cell(i+di, j+dj)
+                    if not v or abs(v[0]-f) > 24 or v[1]-v[0] < 56: return False
+            return True
+        i0, j0 = start[0]//G, start[1]//G; seen = {(i0, j0)}; todo = [(i0, j0)]
+        while todo:
+            i, j = todo.pop(); f = cell(i, j)[0]
+            for n in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):
+                if n in seen: continue
+                v = cell(*n)
+                if v and abs(v[0]-f) <= 24 and free(n[0], n[1], v[0]): seen.add(n); todo.append(n)
+        bad = [(t[2], t[0], t[1]) for t in self.things if t[2] not in (1, 15012, 15013) and (t[0]//G, t[1]//G) not in seen]
+        if bad: print('UWAGA nieosiagalne dla gracza', name, bad[:12])
 
     def check_reach(self, name, keys=()):
         """Zalewanie siatki od startu: drzwi otwarte, o ile mamy klucz; schody do 24 jednostek."""
@@ -137,7 +185,7 @@ class Map:
                     upper = {'gate': 'PMBARS', 'bars': 'PMBARS', 'lock': 'PMLOCK', 'crack': 'PMCRACK',
                              'secret': S[right]['wall']}.get(S[left]['kind'], 'PMDOOR')
                 for s in (right, left):
-                    sides.append(dict(sector=s, texturetop=upper, texturebottom=lower, offsetx=0 if isdoor(left) else off))
+                    sides.append(dict(sector=s, texturetop=upper, texturebottom=lower, offsetx=0 if (isdoor(left) and S[left]['kind'] != 'secret') else off))
                 L.update(sidefront=len(sides)-2, sideback=len(sides)-1, twosided=True)
                 if isdoor(left) and S[left]['kind'] in ('door', 'lock', 'secret'):
                     kind = S[left]['kind']; locked = kind == 'lock'
@@ -218,6 +266,7 @@ class Map:
             for i, a in enumerate(args): d[f'arg{i}'] = a
             t += thing_block('thing', d)
         assert not BAD, (name, 'zle punkty', BAD)
+        self.clear_report(name)
         lumps = [(name, b''), ('TEXTMAP', t.encode()), ('ENDMAP', b'')]
         body = b''; dirb = b''
         for n, data in lumps:
