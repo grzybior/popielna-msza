@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 129 z 132. Brakuje: przedmioty_bronie, przedmioty_amunicja, przedmioty_rekwizyty
+> Stan prac: zrealizowane 129 z 133. Brakuje: przedmioty_bronie, przedmioty_amunicja, przedmioty_rekwizyty, ikona_uzyj
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1216,4 +1216,14 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate items, each centred in its cell, same scale. Columns from left to right: 1 a folded old paper note with handwritten brown scribbles (unreadable, no real letters), slightly curled, stained; 2 a thick red leather ledger book with brass corners and a ribbon, closed; 3 a butcher's meat cleaver with a wooden handle, blade up, side view; 4 a clod of dark wet earth with roots; 5 a three-pronged iron pitchfork head with a short wooden shaft, side view. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+
+## 133. ikona_uzyj.png
+
+**Status: BRAK**
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 2 equal columns and 1 equal row, aspect ratio 2:1. A small floating interaction marker icon, each centred in its cell, same scale. Column 1: an open pale hand with the palm facing the viewer and a thin glowing gold outline. Column 2: the same hand, slightly larger and brighter, with a soft golden glow around it. Simple readable silhouette that is clear even at 24 pixels. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
