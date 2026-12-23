@@ -167,9 +167,9 @@ def door_frames(name, n=8):
 anim = ''
 for nm in ('PMDOOR', 'PMLOCK'):
     fr = door_frames(nm)
-    anim += f'animateddoor "{nm}" opensound PMDoorOpen closesound PMDoorClose ' + ' '.join(f'pic "{p}"' for p in fr) + '\n'
-pass
-pass
+    anim += f'animateddoor {nm} ' + ' '.join(f'pic {p}' for p in fr) + '\n'
+open('pk3/animdefs.txt', 'w').write(anim)
+pass  # ':PMDoorOpen\n    play doors/dr1_open\n    nostopcutoff\n    end\n:PMDoorClose\n    play doors/dr1_close\n    nostopcutoff\n    end\n')
 sw = surf(64, 88, (44, 36, 30), 6); d = ImageDraw.Draw(sw)
 bevel(d, (4, 20, 59, 87), (110, 86, 60), (20, 14, 10), 3)
 for x in range(8, 58, 10): d.line((x, 24, x, 86), fill=(58, 40, 28), width=1); d.line((x+1, 24, x+1, 86), fill=(120, 92, 62))
