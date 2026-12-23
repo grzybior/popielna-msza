@@ -168,8 +168,8 @@ anim = ''
 for nm in ('PMDOOR', 'PMLOCK'):
     fr = door_frames(nm)
     anim += f'animateddoor "{nm}" opensound PMDoorOpen closesound PMDoorClose ' + ' '.join(f'pic "{p}"' for p in fr) + '\n'
-open('pk3/animdefs.txt', 'w').write(anim)
-open('pk3/sndseq.txt', 'w').write(':PMDoorOpen\n    play doors/dr1_open\n    nostopcutoff\n    end\n:PMDoorClose\n    play doors/dr1_close\n    nostopcutoff\n    end\n')
+pass
+pass
 sw = surf(64, 88, (44, 36, 30), 6); d = ImageDraw.Draw(sw)
 bevel(d, (4, 20, 59, 87), (110, 86, 60), (20, 14, 10), 3)
 for x in range(8, 58, 10): d.line((x, 24, x, 86), fill=(58, 40, 28), width=1); d.line((x+1, 24, x+1, 86), fill=(120, 92, 62))
@@ -629,10 +629,12 @@ enemy('MAYO', 'burmistrz', (36, 30, 40, 255), (190, 176, 160, 255), 'bowler', 'g
 enemy('PIES', 'pies', (150, 46, 40, 255), SKIN, 'none', 'none', tall=46, figure=dog)
 
 # ---------- cmentarz: ozdoby, ręce, klucze ----------
-def prop(name, w, h, draw, artname=None, idx=0, cols=1, height=None):
+def prop(name, w, h, draw, artname=None, idx=0, cols=1, height=None, center=False, rot=0):
     a = art(artname) if artname else None
     if a:
-        f = fit(cells(a, cols, 1)[0][idx], (height or h)*4); hires('sprite', name, f, 4, (f.width//2, f.height-2)); return
+        c = cells(a, cols, 1)[0][idx]
+        if rot: c = c.rotate(rot, expand=True)
+        f = fit(c, (height or h)*4); hires('sprite', name, f, 4, (f.width//2, f.height//2 if center else f.height-2)); return
     im, d = canvas(w*2, h*2); draw(d); png(f'pk3/sprites/{name}.png', shade(im).resize((w, h), Image.LANCZOS), (w//2, h-1))
 BARK=(62,48,42,255); ASH=(150,148,152,255)
 def tree(d):
@@ -668,28 +670,28 @@ def stakespr(d):
 prop('STAKA0', 36, 4, stakespr)
 def tompick(d):
     d.line((4, 20, 54, 8), fill=WOOD, width=8); d.line((30, 10, 62, 2), fill=IRON, width=5); d.ellipse((24, 12, 42, 30), fill=IRON)
-prop('PTOPA0', 32, 16, tompick)
+prop('PTOPA0', 32, 16, tompick, 'przedmioty_bronie', 0, 5, 16)
 def kolkpick(d):
     d.line((4, 24, 46, 8), fill=WOOD, width=7); d.line((14, 8, 40, 26), fill=IRON, width=4); d.line((10, 16, 58, 16), fill=STEEL, width=3)
-prop('PKOPA0', 32, 16, kolkpick)
+prop('PKOPA0', 32, 16, kolkpick, 'przedmioty_bronie', 1, 5, 16)
 def kadzpick(d):
     d.ellipse((14, 4, 44, 34), fill=BRASS, outline=(40, 30, 10, 255), width=2); d.line((29, 34, 29, 60), fill=IRON, width=4); d.ellipse((24, 56, 34, 64), fill=BRASS)
-prop('PKAPA0', 24, 24, kadzpick)
+prop('PKAPA0', 24, 24, kadzpick, 'przedmioty_bronie', 2, 5, 24)
 def oilpick(d):
     d.rectangle((8, 8, 36, 52), fill=(70, 60, 30, 255), outline=(20, 16, 6, 255), width=2); d.rectangle((14, 2, 30, 10), fill=(110, 100, 40, 255)); d.rectangle((12, 24, 32, 38), fill=(200, 150, 40, 255))
-prop('POILA0', 16, 20, oilpick)
+prop('POILA0', 16, 20, oilpick, 'przedmioty_amunicja', 1, 5, 20)
 def cleaver(d):
     d.rectangle((14, 22, 20, 60), fill=WOOD); d.polygon([(2, 4), (30, 4), (32, 30), (6, 30)], fill=STEEL)
-prop('CLVRA0', 16, 16, cleaver)
+prop('CLVRA0', 16, 16, cleaver, 'przedmioty_rekwizyty', 2, 5, 16, center=True)
 def cleaver2(d):
     d.rectangle((4, 14, 42, 20), fill=WOOD); d.polygon([(40, 2), (62, 6), (60, 32), (38, 30)], fill=STEEL)
-prop('CLVRB0', 16, 16, cleaver2)
+prop('CLVRB0', 16, 16, cleaver2, 'przedmioty_rekwizyty', 2, 5, 16, center=True, rot=90)
 def notesprite(d):
     d.polygon([(8, 4), (56, 8), (52, 56), (4, 52)], fill=(222, 208, 170, 255), outline=(90, 70, 40, 255)); [d.line((12, 14+i*9, 46, 16+i*9), fill=(60, 44, 30, 255), width=2) for i in range(4)]
-prop('NOTEA0', 24, 20, notesprite)
+prop('NOTEA0', 24, 20, notesprite, 'przedmioty_rekwizyty', 0, 5, 20)
 def booksprite(d):
     d.rectangle((6, 14, 58, 52), fill=(70, 14, 14, 255), outline=(190, 160, 70, 255), width=3); d.rectangle((14, 22, 50, 32), fill=(190, 160, 70, 255)); d.line((32, 14, 32, 52), fill=(30, 6, 6, 255), width=3)
-prop('BOOKA0', 28, 20, booksprite)
+prop('BOOKA0', 28, 20, booksprite, 'przedmioty_rekwizyty', 1, 5, 20)
 def plate(name):
     def f(d):
         d.rectangle((2, 4, 125, 59), fill=(150, 118, 60, 255), outline=(60, 40, 14, 255), width=4)
@@ -704,22 +706,22 @@ for i, nm in enumerate(('Anna Brzoza', 'Marta Wilk', 'Jan Kowal')): prop(f'PLT{i
 def bonekey(d):
     d.ellipse((2, 2, 24, 26), fill=PALE); d.ellipse((7, 9, 12, 15), fill=(12, 8, 8, 255)); d.ellipse((15, 9, 20, 15), fill=(12, 8, 8, 255))
     d.rectangle((22, 11, 46, 17), fill=PALE); d.rectangle((38, 16, 46, 26), fill=PALE)
-prop('PMKBA0', 24, 15, bonekey)
+prop('PMKBA0', 24, 15, bonekey, 'przedmioty_amunicja', 3, 5, 15)
 def sgun(d):
     d.line((4, 14, 46, 8), fill=IRON, width=7); d.line((4, 20, 46, 14), fill=IRON, width=7); d.polygon([(42, 6), (62, 14), (58, 28), (40, 20)], fill=WOOD)
-prop('PSGPA0', 32, 16, sgun)
+prop('PSGPA0', 32, 16, sgun, 'przedmioty_bronie', 3, 5, 16)
 def dpick(d):
     for i in range(3): d.rectangle((6+i*10, 8, 14+i*10, 34), fill=(160, 30, 22, 255))
     d.rectangle((4, 18, 36, 24), fill=WOOD); d.line((20, 8, 26, 0), fill=(230, 220, 190, 255), width=2)
-prop('PDYPA0', 20, 18, dpick)
+prop('PDYPA0', 20, 18, dpick, 'przedmioty_amunicja', 2, 5, 18, center=True)
 def skull(d):
     d.ellipse((6, 2, 42, 34), fill=(226, 214, 180, 255)); d.rectangle((16, 28, 32, 44), fill=(226, 214, 180, 255))
     for x in (13, 27): d.ellipse((x, 13, x+9, 23), fill=(220, 30, 16, 255))
     for x in (19, 24, 29): d.line((x, 36, x, 44), fill=(30, 14, 10, 255), width=2)
-prop('PFURA0', 24, 24, skull)
+prop('PFURA0', 24, 24, skull, 'przedmioty_amunicja', 4, 5, 24)
 def clod(d):
     d.ellipse((4, 6, 28, 28), fill=(74, 56, 38, 255)); d.ellipse((2, 2, 14, 14), fill=(96, 74, 50, 255)); d.ellipse((20, 4, 30, 14), fill=(52, 40, 28, 255))
-prop('CLODA0', 16, 16, clod)
+prop('CLODA0', 16, 16, clod, 'przedmioty_rekwizyty', 3, 5, 16, center=True)
 
 # ---------- przedmioty i pociski ----------
 def item(name, w, h, draw, off=None, artidx=None, shaded=True):
@@ -738,14 +740,14 @@ def ammobox(d):
 item('PMAMA0', 20, 14, ammobox, artidx=1)
 def shells(d):
     for x in range(2, 36, 9): d.rectangle((x, 2, x+7, 18), fill=(160, 30, 24, 255)); d.rectangle((x, 16, x+7, 24), fill=BRASS)
-item('PMSHA0', 20, 13, shells)
+prop('PMSHA0', 20, 13, shells, 'przedmioty_amunicja', 0, 5, 13)
 def key(d):
     d.ellipse((2, 4, 22, 24), fill=BRASS); d.ellipse((8, 10, 16, 18), fill=(0, 0, 0, 0)); d.rectangle((20, 11, 46, 17), fill=BRASS)
     for x in (34, 42): d.rectangle((x, 16, x+4, 26), fill=BRASS)
 item('PMKYA0', 24, 15, key, artidx=2)
 def revp(d):
     d.rectangle((2, 4, 36, 11), fill=STEEL); d.ellipse((22, 2, 36, 18), fill=IRON); d.polygon([(32, 8), (46, 26), (36, 30), (26, 16)], fill=WOOD)
-item('PRVPA0', 24, 16, revp)
+prop('PRVPA0', 24, 16, revp, 'przedmioty_bronie', 4, 5, 16)
 def needle(d):
     d.line((2, 16, 30, 16), fill=(190, 255, 225, 255), width=4); d.ellipse((10, 9, 22, 23), fill=(80, 220, 170, 255))
 item('NEDLA0', 16, 16, needle, off=(8, 8), artidx=3, shaded=False)
@@ -756,7 +758,7 @@ item('HFIRA0', 24, 24, holy, off=(12, 12), artidx=4, shaded=False)
 def tfork(d):
     for x in (16, 32, 48): d.line((x, 4, x, 28), fill=STEEL, width=4)
     d.line((16, 28, 48, 28), fill=STEEL, width=6); d.line((32, 28, 32, 62), fill=WOOD, width=8)
-item('THFKA0', 32, 32, tfork, off=(16, 16))
+prop('THFKA0', 32, 32, tfork, 'przedmioty_rekwizyty', 4, 5, 32, center=True)
 
 # ---------- postacie (podgląd w menu i karty) ----------
 def hero(i):

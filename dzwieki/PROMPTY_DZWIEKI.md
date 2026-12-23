@@ -1,6 +1,6 @@
 # Dźwięki i muzyka: lista promptów
 
-> Stan prac: zrealizowane 1 z 34. Brakuje: strzal_obrzyn, strzal_samopal, strzal_tommy, strzal_wrog, wybuch_dynamit, cios_biala, magia_czar, dzwon_kaplicy, wrog_alarm, wrog_bol, wrog_smierc, rozczlonkowanie, gwizdek_zawiadowcy, amb_wiatr, amb_skrzypienie, amb_dzwon, amb_jek, amb_pukanie, amb_kapanie, amb_szepty, amb_lancuchy, amb_wrona, muzyka_pociag, muzyka_stacja, muzyka_cmentarz, muzyka_dom, muzyka_mokradla, muzyka_boss, muzyka_rynek, muzyka_szpital, muzyka_katakumby, muzyka_katedra, muzyka_msza
+> Stan prac: zrealizowane 30 z 34. Brakuje: muzyka_rynek, muzyka_katakumby, muzyka_katedra, muzyka_msza
 
 
 Pliki wrzucaj do katalogu `dzwieki/` w repozytorium (obok `art/`). Nazwa pliku ma być dokładnie taka jak na liście, rozszerzenie dowolne: `.wav`, `.ogg`, `.mp3` albo `.flac`.
@@ -47,7 +47,7 @@ Single shot of a heavy 1920s revolver: sharp bright crack over a tight low thump
 ```
 ### 2. strzal_obrzyn
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Strzał z obrzyna (shotgun), mocny
@@ -60,7 +60,7 @@ Single blast of a sawn-off double-barrel shotgun: deep thunderous boom with a cr
 ```
 ### 3. strzal_samopal
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Strzał z samopału Pustelnika (prymitywna, głośna broń)
@@ -73,7 +73,7 @@ Single shot of a crude homemade smoothbore gun: dull wide boom, wooden rattle, h
 ```
 ### 4. strzal_tommy
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Pojedynczy strzał tommy guna (będzie odtwarzany w serii)
@@ -86,7 +86,7 @@ Single round of a Thompson submachine gun: tight sharp crack with a short metall
 ```
 ### 5. strzal_wrog
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Strzał z broni przeciwników (kultysta, konduktor, zawiadowca)
@@ -99,7 +99,7 @@ Single rifle or pistol shot from a few metres away: flat, thin sharp crack with 
 ```
 ### 6. wybuch_dynamit
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Eksplozja dynamitu
@@ -112,7 +112,7 @@ A stick of dynamite exploding: heavy low boom with a sharp crack at the start, f
 ```
 ### 7. cios_biala
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Cios bronią białą (widły, bagnet, sierp, krzyż), także ataki wrogów w zwarciu
@@ -125,7 +125,7 @@ Heavy melee hit: fast whoosh followed by a wet fleshy impact with a slight metal
 ```
 ### 8. magia_czar
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Rzucenie czaru lewą ręką (też dźwięk wyboru ulepszenia)
@@ -138,7 +138,7 @@ Dark magic spell being cast: quick rising whoosh, whispery crackle, low ominous 
 ```
 ### 9. dzwon_kaplicy
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Dzwon w kaplicy na cmentarzu (gracz w niego uderza)
@@ -151,7 +151,7 @@ Single strike of a large old church bell: deep and heavy, long ringing decay wit
 ```
 ### 10. wrog_alarm
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Wróg zauważył gracza (kultyści, pasażerowie, topielcy, psy)
@@ -164,7 +164,7 @@ Short guttural hostile growl and rasp of a zombie-like man noticing someone. Agg
 ```
 ### 11. wrog_bol
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Wróg trafiony
@@ -177,7 +177,7 @@ Short pained grunt of a zombie-like man being hit: sharp grunt and a wet breath.
 ```
 ### 12. wrog_smierc
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Śmierć wroga
@@ -190,7 +190,7 @@ Zombie-like man dying: long rattling groan fading into a last wet gasp and a bod
 ```
 ### 13. rozczlonkowanie
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Rozerwanie ciała na strzępy
@@ -203,7 +203,7 @@ Gory body bursting apart: heavy wet splat with crunching bone and pieces of fles
 ```
 ### 14. gwizdek_zawiadowcy
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Gwizdek zawiadowcy stacji (przywołuje topielców)
@@ -218,7 +218,7 @@ Loud shrill 1920s railway station master brass whistle: two sharp blasts with sl
 ## Część 2: dźwięki tła (odtwarzane losowo co kilka sekund)
 ### 15. amb_wiatr
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Wiatr (losowo w tle poziomów)
@@ -231,7 +231,7 @@ Cold wind howling through a ruined place at night, slow gusts rising and falling
 ```
 ### 16. amb_skrzypienie
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Skrzypiące drewno lub zawias
@@ -244,7 +244,7 @@ A slow creak of an old wooden door or beam under strain, long and drawn out, eer
 ```
 ### 17. amb_dzwon
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Odległy dzwon
@@ -257,7 +257,7 @@ A single distant church bell tolling slowly, heard from far away across fog, lon
 ```
 ### 18. amb_jek
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Odległy jęk
@@ -270,7 +270,7 @@ A distant low unsettling groan from somewhere deep underground, inhuman and slow
 ```
 ### 19. amb_pukanie
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Pukanie w drewno od środka
@@ -283,7 +283,7 @@ Three slow muffled knocks on a wooden coffin lid from the inside, hollow, spaced
 ```
 ### 20. amb_kapanie
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Kapiąca woda
@@ -296,7 +296,7 @@ A single water drop falling into a puddle in a stone cellar, clear with a short 
 ```
 ### 21. amb_szepty
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Szepty
@@ -309,7 +309,7 @@ Several indistinct whispering voices overlapping, breathy and sinister, no clear
 ```
 ### 22. amb_lancuchy
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Poruszane łańcuchy
@@ -322,7 +322,7 @@ Heavy rusty chains dragging and clinking on a stone floor, slow, metallic, no vo
 ```
 ### 23. amb_wrona
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Co to jest:** Krakanie wrony
@@ -337,7 +337,7 @@ Two harsh caws of a crow on a quiet night, slightly distant, with some echo, no 
 ## Część 3: muzyka
 ### 24. muzyka_pociag
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Poziom 1: nocny pociąg
@@ -350,7 +350,7 @@ Instrumental dark ambient, slow and tense. Deep drone, steady rhythmic clatter o
 ```
 ### 25. muzyka_stacja
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Poziom 2: stacja bez nazwy
@@ -363,7 +363,7 @@ Instrumental dark ambient, empty railway station at night. Howling wind, a lonel
 ```
 ### 26. muzyka_cmentarz
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Poziom 3: cmentarz przy torach
@@ -376,7 +376,7 @@ Instrumental dark gothic ambient. Slow church organ chords, distant tolling bell
 ```
 ### 27. muzyka_dom
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Poziom 4: zakład pogrzebowy
@@ -389,7 +389,7 @@ Instrumental dark ambient with a funeral parlour feel. Slow detuned piano notes,
 ```
 ### 28. muzyka_mokradla
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Poziom 5: mokradła
@@ -402,7 +402,7 @@ Instrumental dark ambient swamp at night. Deep underwater drone, slow dripping w
 ```
 ### 29. muzyka_boss
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Walka z bossem (wszystkie poziomy)
@@ -432,7 +432,7 @@ Instrumental dark ambient abandoned town square at night. Slow detuned music box
 ```
 ### 31. muzyka_szpital
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 - **Poziom:** Poziom 8: Szpital Świętego Łazarza

@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 129 z 129. Brakuje: nic
+> Stan prac: zrealizowane 129 z 132. Brakuje: przedmioty_bronie, przedmioty_amunicja, przedmioty_rekwizyty
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1186,4 +1186,34 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 2 equal columns and 1 equal row, aspect ratio 16:9. A decayed undead hand reaching out of graveyard soil, front view, the bottom of each figure sits on the same baseline in a mound of dark disturbed earth with grass and small stones. Column 1: only the fingers and the wrist just breaking through the soil, fingers spread. Column 2: the whole grey-green rotting arm up to the elbow thrust upwards with the claw-like fingers clenched, grabbing, torn sleeve scrap and dirt falling from it. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+
+## 130. przedmioty_bronie.png
+
+**Status: BRAK**
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate weapon pickups lying on the ground seen from a slightly raised front angle, each centred in its cell, all drawn at the same scale. Columns from left to right: 1 a 1920s drum-magazine submachine gun with wooden stock; 2 a stake launcher: a short heavy brass-and-iron crossbow-like gun loaded with a sharpened wooden stake; 3 an ornate brass censer on a chain that spits fire, smoking; 4 a double-barrelled sawn-off shotgun with a worn wooden grip; 5 a six-shot revolver with a wooden grip. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+
+## 131. przedmioty_amunicja.png
+
+**Status: BRAK**
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate pickup items, each centred in its cell, same scale. Columns from left to right: 1 four red shotgun shells with brass bases standing upright side by side; 2 a dented metal oil can with a spout and a yellow label without text; 3 a bundle of three red dynamite sticks tied with rope, a short fuse with a small burning spark on top; 4 an old key made of yellowed bone with a skull-shaped head; 5 a pale human skull with glowing red eyes and a faint red aura, floating. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+
+## 132. przedmioty_rekwizyty.png
+
+**Status: BRAK**
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 5 equal columns and 1 equal row, aspect ratio 21:9. Five separate items, each centred in its cell, same scale. Columns from left to right: 1 a folded old paper note with handwritten brown scribbles (unreadable, no real letters), slightly curled, stained; 2 a thick red leather ledger book with brass corners and a ribbon, closed; 3 a butcher's meat cleaver with a wooden handle, blade up, side view; 4 a clod of dark wet earth with roots; 5 a three-pronged iron pitchfork head with a short wooden shaft, side view. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
 ```
