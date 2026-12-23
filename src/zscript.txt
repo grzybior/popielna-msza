@@ -983,7 +983,32 @@ class PMShepherd : PMBoss2
     }
 }
 // Przedmioty do przeczytania i wciśnięcia (klawisz użycia, patrz PMHandler.TryUse).
-class PMUsable : Actor { Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; } }
+class PMUseIcon : Actor
+{
+    Default { +NOGRAVITY; +NOBLOCKMAP; +NOINTERACTION; +BRIGHT; RenderStyle "Translucent"; Alpha 0.0; Radius 2; Height 2; }
+    double baseZ; int ph;
+    override void Tick()
+    {
+        Super.Tick();
+        if (baseZ == 0) baseZ = pos.z;
+        ph++;
+        bool near = false;
+        for (int i = 0; i < MAXPLAYERS; i++)
+            if (playeringame[i] && players[i].mo && Distance2D(players[i].mo) < 150 && abs(players[i].mo.pos.z - baseZ) < 80) near = true;
+        A_SetRenderStyle(near ? 1.0 : 0.0, STYLE_Translucent);
+        SetOrigin((pos.x, pos.y, baseZ + 2.0 * sin(ph * 6)), true);
+    }
+    States { Spawn: USEI A 12 Bright; USEI B 12 Bright; Loop; }
+}
+class PMUsable : Actor
+{
+    Default { +NOGRAVITY; +NOBLOCKMAP; Radius 8; Height 32; }
+    override void PostBeginPlay()
+    {
+        Super.PostBeginPlay();
+        Actor.Spawn("PMUseIcon", (pos.x, pos.y, pos.z + 30));
+    }
+}
 class PMNote : PMUsable { States { Spawn: NOTE A -1 Bright; Stop; } }
 class PMLedger : PMUsable { States { Spawn: BOOK A -1 Bright; Stop; } }
 class PMPlate1 : PMUsable { States { Spawn: PLT1 A -1 Bright; Stop; } }
@@ -1070,7 +1095,9 @@ class PMStatusBar : BaseStatusBar
         int ky = 8;
         if (CPlayer.mo.FindInventory("PMKey")) { DrawString(big, "KLUCZ", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GREEN); ky += 14; }
         if (CPlayer.mo.FindInventory("PMBoneKey")) { DrawString(big, "KLUCZ KOŚCIANY", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_WHITE); ky += 14; }
-        if (CPlayer.mo.FindInventory("PMBrassKey")) DrawString(big, "KLUCZ DZWONNIKA", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD);
+        if (CPlayer.mo.FindInventory("PMBrassKey")) { DrawString(big, "KLUCZ DZWONNIKA", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD); ky += 14; }
+        let fury = Powerup(CPlayer.mo.FindInventory("PMFuryPower"));
+        if (fury) DrawString(big, String.Format("FURIA %d s", (fury.EffectTics + 34) / 35), (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_RED);
     }
 }
 
@@ -1085,6 +1112,7 @@ class PMHandler : EventHandler
     Actor charmed;
     int charmEnd;
     int lockMsg;
+    int stDealt, stTaken; String lastHit, statLine; int stDeaths;       // statystyki poziomu
     int bells;
     bool upgMode;
     int upgSel;
@@ -1259,7 +1287,7 @@ class PMHandler : EventHandler
         if (e.ActivatedLine && e.ActivatedLine.special == 243 && !leaving && e.Thing && e.Thing.player)
         {
             e.ShouldActivate = false;
-            if (page <= 0) { showSum = true; sumTic = gametic; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
+            if (page <= 0) { showSum = true; sumTic = gametic; page = 1; pages = 1; summaryAt = level.time; LogFinish(); Freeze(true); }
             return;
         }
         if (!e.ActivatedLine || e.ActivatedLine.special != 13 || !e.Thing || e.Thing.CountInv("PMKey")) return;
@@ -1271,6 +1299,7 @@ class PMHandler : EventHandler
     {
         if (e.IsSaveGame || e.IsReopen) return;
         bells = 0; showSum = false; upgMode = false; leaving = false; arenaTag = 0; calledB = false; arena.Clear();
+        stDealt = 0; stTaken = 0; lastHit = "";
         bossMusic = false; inBoss = false; platePos = 0; noteTitle = ""; noteBody = ""; nextAmb = level.time + 35 * 8;
         if (level.mapname ~== "MAP01") { page = 1; pages = 4; }
         if (level.mapname ~== "MAP02" || level.mapname ~== "MAP04" || level.mapname ~== "MAP05" || level.mapname ~== "MAP06" || level.mapname ~== "MAP07" || level.mapname ~== "MAP08" || level.mapname ~== "MAP09" || level.mapname ~== "MAP10" || level.mapname ~== "MAP11") { page = 1; pages = 1; }
@@ -1353,7 +1382,7 @@ class PMHandler : EventHandler
         if (e.Name == "pm_dbg_ang") { let dp = players[e.Player].mo; if (dp) dp.A_SetAngle(e.Args[0]); return; }
         if (e.Name == "pm_dbg_upg")
         {
-            if (page <= 0) { showSum = true; sumTic = gametic - 40; page = 1; pages = 1; summaryAt = level.time; Freeze(true); }
+            if (page <= 0) { showSum = true; sumTic = gametic - 40; page = 1; pages = 1; summaryAt = level.time; LogFinish(); Freeze(true); }
             return;
         }
         if (e.Name == "pm_upgsel") { if (upgMode) upgSel = (upgSel + e.Args[0] + 5) % 5; return; }
@@ -1492,6 +1521,46 @@ class PMHandler : EventHandler
     }
 
     // Zabójstwa oddają manę, wręcz najwięcej.
+    // ---------- statystyki do balansu: wpis w logu konsoli i w zapisywanej zmiennej pm_statlog ----------
+    void AddLog(String line)
+    {
+        Console.Printf("PMSTAT %s", line);
+        let c = CVar.GetCVar("pm_statlog", players[consoleplayer]);
+        if (!c) return;
+        String t = c.GetString() .. line .. "~";
+        if (t.Length() > 3000) t = t.Mid(t.Length() - 3000);
+        c.SetString(t);
+    }
+    String StatHead()
+    {
+        let pl = players[consoleplayer].mo;
+        let sk = CVar.FindCVar("skill");
+        return String.Format("%s %s skill=%d", level.mapname, pl ? pl.GetClassName() : "?", sk ? sk.GetInt() : -1);
+    }
+    override void WorldThingDamaged(WorldEvent e)
+    {
+        if (!e.Thing || e.Damage <= 0) return;
+        if (e.Thing.player) { stTaken += e.Damage; lastHit = e.DamageSource ? String(e.DamageSource.GetClassName()) : "otoczenie"; }
+        else if (e.DamageSource && e.DamageSource.player) stDealt += e.Damage;
+    }
+    override void PlayerDied(PlayerEvent e)
+    {
+        let dc = CVar.GetCVar("pm_deaths", players[consoleplayer]);
+        if (dc) dc.SetInt(dc.GetInt() + 1);
+        AddLog(String.Format("ZGON %s czas=%ds zabity_przez=%s kills=%d/%d", StatHead(), level.time / 35, lastHit, level.killed_monsters, level.total_monsters));
+    }
+    void LogFinish()
+    {
+        let pl = players[consoleplayer].mo;
+        let dc = CVar.GetCVar("pm_deaths", players[consoleplayer]);
+        int deaths = dc ? dc.GetInt() : 0; stDeaths = deaths;
+        statLine = String.Format("%s czas=%ds kills=%d/%d sekrety=%d/%d zgony=%d dmg_in=%d dmg_out=%d hp=%d mana=%d",
+            StatHead(), level.time / 35, level.killed_monsters, level.total_monsters, level.found_secrets, level.total_secrets,
+            deaths, stTaken, stDealt, pl ? pl.health : 0, pl ? pl.CountInv("PMMana") : 0);
+        AddLog("KONIEC " .. statLine);
+        if (dc) dc.SetInt(0);
+    }
+
     override void WorldThingDied(WorldEvent e)
     {
         if (e.Thing is "PMBell") { RingBell(e.Thing); return; }
@@ -1579,6 +1648,7 @@ class PMHandler : EventHandler
         Text(newsmallfont, Font.CR_WHITE, 160, String.Format("Czas: %d min %02d s", sec / 60, sec % 60));
         Text(newsmallfont, Font.CR_WHITE, 182, String.Format("Zabici wrogowie: %d z %d", level.killed_monsters, level.total_monsters));
         Text(newsmallfont, Font.CR_GOLD, 204, String.Format("Znalezione sekrety: %d z %d", level.found_secrets, level.total_secrets));
+        Text(newsmallfont, Font.CR_WHITE, 226, String.Format("Zgony: %d    Otrzymane obrażenia: %d    Zadane: %d", stDeaths, stTaken, stDealt));
         Text(newsmallfont, Font.CR_DARKGRAY, 300, "Dowolny przycisk: dalej");
     }
 

@@ -692,6 +692,10 @@ prop('NOTEA0', 24, 20, notesprite, 'przedmioty_rekwizyty', 0, 5, 20)
 def booksprite(d):
     d.rectangle((6, 14, 58, 52), fill=(70, 14, 14, 255), outline=(190, 160, 70, 255), width=3); d.rectangle((14, 22, 50, 32), fill=(190, 160, 70, 255)); d.line((32, 14, 32, 52), fill=(30, 6, 6, 255), width=3)
 prop('BOOKA0', 28, 20, booksprite, 'przedmioty_rekwizyty', 1, 5, 20)
+def handicon(d):
+    d.polygon([(20, 60), (14, 30), (22, 8), (30, 28), (34, 4), (42, 28), (48, 10), (52, 34), (60, 20), (50, 60)], fill=(214, 190, 150, 255), outline=(200, 150, 40, 255))
+prop('USEIA0', 24, 24, handicon, 'ikona_uzyj', 0, 2, 18, center=True)
+prop('USEIB0', 24, 24, handicon, 'ikona_uzyj', 1, 2, 22, center=True)
 def plate(name):
     def f(d):
         d.rectangle((2, 4, 125, 59), fill=(150, 118, 60, 255), outline=(60, 40, 14, 255), width=4)

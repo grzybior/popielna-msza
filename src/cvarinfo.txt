@@ -1,0 +1,2 @@
+user string pm_statlog = "";
+user int pm_deaths = 0;
