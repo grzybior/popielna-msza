@@ -1038,7 +1038,7 @@ class PMTrigger : Actor
             return;
         }
     }
-    States { Spawn: TNT1 A 4 NoDelay { Check(); } Loop; }
+    States { Spawn: TNT1 A 2 NoDelay { Check(); } Loop; }
 }
 class PMDecor : Actor abstract { Default { +SOLID; Radius 16; Height 64; } }
 class PMTree : PMDecor { Default { Height 128; } States { Spawn: DTRE A -1; Stop; } }

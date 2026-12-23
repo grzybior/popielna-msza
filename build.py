@@ -152,6 +152,23 @@ texture('PMDOOR', door, 64, 80, 'tex_drzwi')
 lock = door.copy(); d = ImageDraw.Draw(lock)
 d.rectangle((22, 40, 40, 56), fill=(120, 20, 16)); d.ellipse((28, 43, 34, 49), fill=(10, 0, 0)); d.line((31, 48, 31, 53), fill=(10, 0, 0), width=2)
 texture('PMLOCK', lock, 64, 80, 'tex_drzwi_zamek')
+# drzwi rozsuwane na boki (Door_Animated): klatki, w których dwie połówki odsuwają się od środka
+def door_frames(name, n=8):
+    hp = f'pk3/hires/{name}.png'
+    if os.path.exists(hp): src = Image.open(hp).convert('RGBA'); sc = 4
+    else: src = Image.open(f'pk3/textures/{name}.png').convert('RGBA'); sc = 1
+    w, h = src.size; half = w // 2; names = [name]
+    for k in range(1, n + 1):
+        sh = int(half * k / n * 1.02); fr = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        fr.alpha_composite(src.crop((0, 0, half, h)), (-sh, 0)); fr.alpha_composite(src.crop((half, 0, w, h)), (half + sh, 0))
+        # cień w szczelinie, żeby drzwi nie wyglądały na wyciętą kartkę
+        nm = f'{name}{k}'; hires('texture', nm, fr, sc); names.append(nm)
+    return names
+anim = ''
+for nm in ('PMDOOR', 'PMLOCK'):
+    fr = door_frames(nm)
+    anim += f'animateddoor "{nm}"\n{{\n    opensound "doors/dr1_open"\n    closesound "doors/dr1_close"\n' + ''.join(f'    pic "{p}" tics {6 if i == 0 else 3}\n' for i, p in enumerate(fr)) + '}\n'
+open('pk3/animdefs.txt', 'w').write(anim)
 sw = surf(64, 88, (44, 36, 30), 6); d = ImageDraw.Draw(sw)
 bevel(d, (4, 20, 59, 87), (110, 86, 60), (20, 14, 10), 3)
 for x in range(8, 58, 10): d.line((x, 24, x, 86), fill=(58, 40, 28), width=1); d.line((x+1, 24, x+1, 86), fill=(120, 92, 62))
