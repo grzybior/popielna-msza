@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 124 z 129. Brakuje: tex_skrzynia, tex_skrzynia_gora, tex_drzwi_zamek, tex_wyjscie, reka_z_grobu
+> Stan prac: zrealizowane 129 z 129. Brakuje: nic
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1141,7 +1141,8 @@ Title screen of a retro occult horror video game, aspect ratio 16:9, painterly d
 
 ## 125. tex_skrzynia.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Side face of an old heavy wooden shipping crate from the 1920s: dark weathered planks running vertically, iron corner brackets, iron straps with rivets, a few dried-blood stains, scuffs and nail heads, a rope handle. One crate side fills the whole image. Square 1:1. Seamless tileable texture. Flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -1150,7 +1151,8 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 126. tex_skrzynia_gora.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Lid of an old heavy wooden shipping crate seen from directly above: dark weathered planks laid side by side, rows of nail heads, two iron straps across it, scratches and a few dried-blood stains. Square 1:1. Seamless tileable texture. Flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -1159,7 +1161,8 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 127. tex_drzwi_zamek.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. The same riveted steel train carriage door as in the attached reference image tex_drzwi (keep its shape, size, colours and rivets exactly), but locked: no window and no handle, instead a large brass lock plate at mid height with red enamel, a big black keyhole and a heavy iron bolt across it, red wax seal. The door fills the whole image, it is one object and does not tile. Portrait 4:5. Flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -1168,7 +1171,8 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 128. tex_wyjscie.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. A heavy iron-barred exit gate of a 1920s train carriage: thick vertical black iron bars with two riveted iron cross-straps and a big brass padlock chain hanging at the middle, dark gap behind the bars. The top 22% of the image is a plain flat dark rectangular sign plate with a riveted frame, completely empty, no letters. The gate fills the whole image and does not tile. Portrait 3:4. Flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
@@ -1177,7 +1181,8 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 129. reka_z_grobu.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
+
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 2 equal columns and 1 equal row, aspect ratio 16:9. A decayed undead hand reaching out of graveyard soil, front view, the bottom of each figure sits on the same baseline in a mound of dark disturbed earth with grass and small stones. Column 1: only the fingers and the wrist just breaking through the soil, fingers spread. Column 2: the whole grey-green rotting arm up to the elbow thrust upwards with the claw-like fingers clenched, grabbing, torn sleeve scrap and dirt falling from it. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
