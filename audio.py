@@ -127,7 +127,7 @@ def find_snd(name):
             if os.path.exists(f'{d}/{name}{e}'): return f'{d}/{name}{e}'
     return None
 def conv(src, dst, music, rms_db=None):
-    if music: cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', 'loudnorm=I=-23:TP=-2', '-c:a', 'libvorbis', '-q:a', '4', dst]
+    if music: cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vn', '-map', '0:a:0', '-ar', '44100', '-ac', '2', '-af', 'loudnorm=I=-23:TP=-2', '-c:a', 'libvorbis', '-q:a', '4', dst]
     else:
         tmp = dst + '.tmp.wav'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', '44100', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB', '-c:a', 'pcm_s16le', tmp], check=True)
@@ -160,8 +160,10 @@ for fn, gid, fb in SND:
     if p: conv(p, f'pk3/sounds/{gid}.wav', False); sl += f'pm/{gid} sounds/{gid}.wav\n'; used.append(fn)
     else: sl += f'$alias pm/{gid} pm/{fb}\n'
 open('pk3/sndinfo.txt', 'a').write(sl)
+# dopóki brak własnego utworu, poziom dostaje najbardziej pasujący opisem z już wgranych
+MUS_FALLBACK = {'muzyka_rynek': 'muzyka_stacja', 'muzyka_katakumby': 'muzyka_mokradla', 'muzyka_katedra': 'muzyka_cmentarz', 'muzyka_msza': 'muzyka_boss'}
 for fn, gid in MUS:
-    p = find_snd(fn)
+    p = find_snd(fn) or (find_snd(MUS_FALLBACK[fn]) if fn in MUS_FALLBACK else None)
     if p: conv(p, f'pk3/music/mus_{gid}.ogg', True); used.append(fn)
 print('wlasne dzwieki:', used)
 print('audio ok', sorted(os.listdir('pk3/music')))
