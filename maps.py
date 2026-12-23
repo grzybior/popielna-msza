@@ -192,7 +192,7 @@ class Map:
                     if kind == 'secret':
                         L.update(special=12, arg0=0, arg1=24, arg2=200, arg3=0, playeruse=True, playerpush=True, repeatspecial=True)
                     else:     # drzwi rozsuwane na boki (Door_Animated), z kluczem dla 'lock'
-                        L.update(special=14, arg0=0, arg1=32, arg2=170, arg3=S[left]['lock'] if locked else 0,
+                        L.update(special=14, arg0=0, arg1=3, arg2=170, arg3=S[left]['lock'] if locked else 0,
                                  playeruse=True, playerpush=True, repeatspecial=True)
                     if kind == 'door': L.update(monsteruse=True)
                     if kind == 'secret': L.update(secret=True)
