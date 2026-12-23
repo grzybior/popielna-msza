@@ -1535,12 +1535,14 @@ class PMHandler : EventHandler
     {
         let pl = players[consoleplayer].mo;
         let sk = CVar.FindCVar("skill");
-        return String.Format("%s %s skill=%d", level.mapname, pl ? pl.GetClassName() : "?", sk ? sk.GetInt() : -1);
+        String cn = "?"; if (pl) cn = pl.GetClassName();
+        int skv = -1; if (sk) skv = sk.GetInt();
+        return String.Format("%s %s skill=%d", level.mapname, cn, skv);
     }
     override void WorldThingDamaged(WorldEvent e)
     {
         if (!e.Thing || e.Damage <= 0) return;
-        if (e.Thing.player) { stTaken += e.Damage; lastHit = e.DamageSource ? String(e.DamageSource.GetClassName()) : "otoczenie"; }
+        if (e.Thing.player) { stTaken += e.Damage; lastHit = "otoczenie"; if (e.DamageSource) lastHit = e.DamageSource.GetClassName(); }
         else if (e.DamageSource && e.DamageSource.player) stDealt += e.Damage;
     }
     override void PlayerDied(PlayerEvent e)
