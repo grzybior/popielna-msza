@@ -126,14 +126,19 @@ def find_snd(name):
         for e in ('.wav', '.ogg', '.mp3', '.flac'):
             if os.path.exists(f'{d}/{name}{e}'): return f'{d}/{name}{e}'
     return None
-def conv(src, dst, music):
-    if music: cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', 'loudnorm=I=-20:TP=-2', '-c:a', 'libvorbis', '-q:a', '4', dst]
+def conv(src, dst, music, rms_db=None):
+    if music: cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', 'loudnorm=I=-23:TP=-2', '-c:a', 'libvorbis', '-q:a', '4', dst]
     else:
         tmp = dst + '.tmp.wav'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', '44100', '-af', 'silenceremove=start_periods=1:start_threshold=-50dB', '-c:a', 'pcm_s16le', tmp], check=True)
         w = wave.open(tmp, 'rb'); raw = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(float); w.close(); os.remove(tmp)
         if len(raw) == 0: raise SystemExit('pusty dzwiek: ' + src)
-        raw = raw / max(1, np.abs(raw).max()) * 0.9 * 32767
+        pk = max(1, np.abs(raw).max())
+        g = 0.9 * 32767 / pk
+        if rms_db is not None:                       # ambienty: celujemy w stałą głośność RMS, ale bez przesterowania
+            act = raw[np.abs(raw) > pk * 0.02]; rms = np.sqrt(np.mean(act.astype(float) ** 2)) if len(act) else pk
+            g = min(g, 10 ** (rms_db / 20) * 32767 / max(1, rms))
+        raw = raw * g
         w = wave.open(dst, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(raw.astype(np.int16).tobytes()); w.close(); return
     subprocess.run(cmd, check=True)
 # (plik użytkownika, id w grze, id zapasowe gdy brak pliku)
@@ -143,10 +148,12 @@ FIX = [('cios_biala', 'pmstab'), ('magia_czar', 'pmcast'), ('dzwon_kaplicy', 'pm
        ('amb_wiatr', 'amb_wind'), ('amb_skrzypienie', 'amb_creak'), ('amb_dzwon', 'amb_bell'), ('amb_jek', 'amb_groan'), ('amb_pukanie', 'amb_knock'),
        ('amb_kapanie', 'amb_drip'), ('amb_szepty', 'amb_whisper'), ('amb_lancuchy', 'amb_chains'), ('amb_wrona', 'amb_crow')]
 MUS = [('muzyka_pociag', 'pociag'), ('muzyka_stacja', 'stacja'), ('muzyka_cmentarz', 'cmentarz'), ('muzyka_dom', 'dom'), ('muzyka_mokradla', 'mokradla'), ('muzyka_rynek', 'rynek'), ('muzyka_szpital', 'szpital'), ('muzyka_katakumby', 'katakumby'), ('muzyka_katedra', 'katedra'), ('muzyka_msza', 'msza'), ('muzyka_boss', 'boss')]
+# poziom RMS (dBFS) ambientów: tło ma być cichsze niż strzały i głosy
+AMBDB = {'amb_wind': -28, 'amb_creak': -26, 'amb_bell': -24, 'amb_groan': -26, 'amb_knock': -22, 'amb_drip': -26, 'amb_whisper': -30, 'amb_chains': -26, 'amb_crow': -28}
 used = []
 for fn, gid in FIX:
     p = find_snd(fn)
-    if p: conv(p, f'pk3/sounds/{gid}.wav', False); used.append(fn)
+    if p: conv(p, f'pk3/sounds/{gid}.wav', False, AMBDB.get(gid)); used.append(fn)
 sl = ''
 for fn, gid, fb in SND:
     p = find_snd(fn)
