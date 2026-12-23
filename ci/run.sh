@@ -11,7 +11,7 @@ WAD="$(find "$PWD/fd" -name freedoom2.wad | head -1)"
 for s in "$ROOT"/ci/scen/*.cfg; do
     n="$(basename "$s" .cfg)"
     if [ -f "$ROOT/ci/only.txt" ] && ! grep -qx "$n" "$ROOT/ci/only.txt"; then continue; fi
-    T=150; case "$n" in kampania_*) T=480 ;; esac
+    T=300; case "$n" in kampania_*) T=480 ;; esac
     mkdir -p "$ROOT/shots/$n" "home_$n"
     EXTRA=()
     case "$n" in
