@@ -41,5 +41,7 @@ try {
 } catch { Write-Host "Brak polaczenia z serwerem - uruchamiam zainstalowana wersje." }
 Remove-Item version.tmp, "$pk3.new" -ErrorAction SilentlyContinue
 if ((Test-Path uzdoom.exe) -and (Test-Path freedoom2.wad) -and (Test-Path $pk3)) {
-    Start-Process .\uzdoom.exe -ArgumentList (@('-iwad','freedoom2.wad','-file','popielna_msza.pk3') + $Extra)
+    $args2 = @('-iwad','freedoom2.wad','-file','popielna_msza.pk3')
+    foreach ($x in @($Extra)) { if ($x) { $args2 += [string]$x } }
+    Start-Process .\uzdoom.exe -ArgumentList $args2
 } else { Write-Host "Brakuje uzdoom.exe, freedoom2.wad lub pliku gry."; Read-Host "Enter" }
