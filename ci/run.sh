@@ -18,6 +18,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         kampania_*) EXTRA=(+set playerclass "${n#kampania_}" +map MAP01) ;;
         gra_*) EXTRA=(+set playerclass "${n#gra_}" +map MAP01) ;;
         nowe_ik) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
+        drzwi2) EXTRA=(+set playerclass Weteran +map MAP02) ;;
         drzwi) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
         sekrety_wagony) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;
         sekrety_rynek) EXTRA=(+set playerclass Weteran +map MAP07) ;;
