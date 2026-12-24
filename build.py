@@ -324,10 +324,18 @@ def feather_hard(f):
     arr[..., 3] = al
     return Image.fromarray(arr.astype(np.uint8), 'RGBA')
 
+def soften_sides(f, frac=0.06):
+    """Ramiona sięgające krawędzi pola są ucięte prostą linią - zamieniamy ją na miękkie zanikanie."""
+    arr = np.array(f).astype(np.float32); w = arr.shape[1]; R = max(2, int(w*frac))
+    ramp = np.ones(w, np.float32); ramp[:R] = np.linspace(0, 1, R); ramp[-R:] = np.linspace(1, 0, R)
+    arr[..., 3] *= ramp[None, :]
+    return Image.fromarray(arr.astype(np.uint8), 'RGBA')
+
 def weapon(prefix, artname, draw):
     a = art(artname)
     if a:
-        fr = [feather_hard(c) for c in cells(a, 4, 1)[0]] if prefix in ('PKAD', 'PKOL') else cells(a, 4, 1)[0]; boxes = [f.getbbox() for f in fr]
+        fr = [feather_hard(c) for c in cells(a, 4, 1)[0]] if prefix in ('PKAD', 'PKOL') else cells(a, 4, 1)[0]
+        fr = [soften_sides(c) for c in fr]; boxes = [f.getbbox() for f in fr]
         bottom = max(bb[3] for bb in boxes); k = 132/(bottom - (boxes[0][1] if prefix in ('PKAD', 'PKOL') else min(bb[1] for bb in boxes)))
         for letter, f in zip('ABCD', fr):
             mid = f.width/2; f = extrude(f); bb = f.getbbox(); f = f.crop(bb)
