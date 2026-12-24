@@ -20,6 +20,19 @@ class PMUpgHP : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPA
 class PMUpgMana : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
 class PMUpgArcana : Inventory { Default { Inventory.MaxAmount 3; +INVENTORY.UNDROPPABLE; } }
 class PMUpgFocus : Inventory { Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; } }
+// Balans: wrogowie zadają graczowi więcej obrażeń (zależnie od poziomu trudności).
+class PMToughFoes : Inventory
+{
+    Default { Inventory.MaxAmount 1; +INVENTORY.UNDROPPABLE; }
+    override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+    {
+        if (!passive || damage <= 0 || !source || source.player || source == owner) return;
+        let sk = CVar.FindCVar("skill");
+        int lv = sk ? sk.GetInt() : 1;
+        double mul = 1.5 + 0.3 * lv;
+        newdamage = max(1, int(damage * mul + 0.5));
+    }
+}
 class PMUpgDmg : Inventory
 {
     Default { Inventory.MaxAmount 5; +INVENTORY.UNDROPPABLE; }
@@ -1331,6 +1344,7 @@ class PMHandler : EventHandler
         let pl = PMPlayer(players[e.PlayerNumber].mo);
         if (pl)
         {
+            if (!pl.CountInv("PMToughFoes")) pl.GiveInventory("PMToughFoes", 1);
             let m = pl.FindInventory("PMMana");
             if (m) m.MaxAmount = pl.ManaMax() + 20 * pl.CountInv("PMUpgMana");
         }
