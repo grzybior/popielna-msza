@@ -119,6 +119,7 @@ def flat(name, im, artname):
     if a: hires('flat', name, a.resize((256, 256), Image.LANCZOS), 4)
     else: png(f'pk3/flats/{name}.png', im)
 
+texture('PMPERON', TEX_BRICK_FALLBACK if False else Image.new('RGB', (336, 144), (60, 40, 40)), 336, 144, 'tex_peron')
 texture('PMWOOD', wood(128, 128).crop((0, 40, 128, 128)), 128, 88, 'tex_drewno')
 win = wood(128, 128).crop((0, 40, 128, 128)); d = ImageDraw.Draw(win)
 d.rectangle((28, 12, 100, 54), fill=(16, 22, 38))
@@ -694,8 +695,8 @@ def booksprite(d):
 prop('BOOKA0', 28, 20, booksprite, 'przedmioty_rekwizyty', 1, 5, 20)
 def handicon(d):
     d.polygon([(20, 60), (14, 30), (22, 8), (30, 28), (34, 4), (42, 28), (48, 10), (52, 34), (60, 20), (50, 60)], fill=(214, 190, 150, 255), outline=(200, 150, 40, 255))
-prop('USEIA0', 24, 24, handicon, 'ikona_uzyj', 0, 2, 18, center=True)
-prop('USEIB0', 24, 24, handicon, 'ikona_uzyj', 1, 2, 22, center=True)
+prop('USEIA0', 24, 24, handicon, 'ikona_uzyj', 0, 2, 10, center=True)
+prop('USEIB0', 24, 24, handicon, 'ikona_uzyj', 1, 2, 12, center=True)
 def plate(name):
     def f(d):
         d.rectangle((2, 4, 125, 59), fill=(150, 118, 60, 255), outline=(60, 40, 14, 255), width=4)

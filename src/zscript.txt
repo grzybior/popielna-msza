@@ -114,17 +114,17 @@ class PMHermit : PMPlayer
 // ---------- amunicja i przedmioty ----------
 class PMRounds : Ammo
 {
-    Default { Inventory.Amount 10; Inventory.MaxAmount 72; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 144; Inventory.PickupMessage "Naboje rewolwerowe"; }
+    Default { Inventory.Amount 10; Inventory.MaxAmount 36; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 60; Inventory.PickupMessage "Naboje rewolwerowe"; }
     States { Spawn: PMAM A -1; Stop; }
 }
 class PMShells : Ammo
 {
-    Default { Inventory.Amount 6; Inventory.MaxAmount 48; Ammo.BackpackAmount 6; Ammo.BackpackMaxAmount 96; Inventory.PickupMessage "Ładunki śrutu"; }
+    Default { Inventory.Amount 6; Inventory.MaxAmount 24; Ammo.BackpackAmount 6; Ammo.BackpackMaxAmount 40; Inventory.PickupMessage "Ładunki śrutu"; }
     States { Spawn: PMSH A -1; Stop; }
 }
 class PMMana : Ammo
 {
-    Default { Inventory.Amount 10; Inventory.MaxAmount 150; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 300; }
+    Default { Inventory.Amount 10; Inventory.MaxAmount 100; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 200; }
     States { Spawn: TNT1 A -1; Stop; }
 }
 class PMMedkit : Health
@@ -149,7 +149,7 @@ class PMBrassKey : Key
 }
 class PMDynaAmmo : Ammo
 {
-    Default { Inventory.Amount 3; Inventory.MaxAmount 30; Ammo.BackpackAmount 3; Ammo.BackpackMaxAmount 60; Inventory.PickupMessage "Laski dynamitu"; }
+    Default { Inventory.Amount 3; Inventory.MaxAmount 10; Ammo.BackpackAmount 3; Ammo.BackpackMaxAmount 20; Inventory.PickupMessage "Laski dynamitu"; }
     States { Spawn: PDYP A -1; Stop; }
 }
 class PMFuryPower : PowerDamage { Default { Powerup.Duration -25; DamageFactor "Normal", 2.0; } }
@@ -366,7 +366,7 @@ class PMTommy : PMWeapon
 // ---------- bronie rozdziału II ----------
 class PMOil : Ammo
 {
-    Default { Inventory.Amount 20; Inventory.MaxAmount 200; Ammo.BackpackAmount 20; Ammo.BackpackMaxAmount 300; Inventory.PickupMessage "Olej do Kadzielnicy"; }
+    Default { Inventory.Amount 20; Inventory.MaxAmount 100; Ammo.BackpackAmount 20; Ammo.BackpackMaxAmount 160; Inventory.PickupMessage "Olej do Kadzielnicy"; }
     States { Spawn: POIL A -1; Stop; }
 }
 class PMStake : Actor
@@ -1220,11 +1220,20 @@ class PMHandler : EventHandler
     void TryUse(int pn)
     {
         let pl = players[pn].mo; if (!pl) return;
-        let it = BlockThingsIterator.Create(pl, 112);
-        while (it.Next())
+        // PMUsable ma NOBLOCKMAP, więc blockmap ich nie widzi: przeszukujemy wszystkie
+        let it = ThinkerIterator.Create("PMUsable");
+        PMUsable u;
+        PMUsable best = null; double bd = 999999;
+        while (u = PMUsable(it.Next()))
         {
-            let u = PMUsable(it.thing);
-            if (!u || abs(Actor.deltaangle(pl.angle, pl.AngleTo(u))) > 70) continue;
+            double d = pl.Distance2D(u);
+            if (d > 112 || abs(pl.pos.z - u.pos.z) > 120) continue;
+            if (d > 40 && abs(Actor.deltaangle(pl.angle, pl.AngleTo(u))) > 70) continue;
+            if (d < bd) { bd = d; best = u; }
+        }
+        u = best;
+        if (u)
+        {
             if (u is "PMLedger")
                 ShowText("Księga pogrzebów", "Anna Brzoza, zmarła 9 maja 1927. Marta Wilk, zmarła 14 marca 1919. Jan Kowal, zmarł 2 listopada 1924. Chłodnia pamięta kolejność, w jakiej ich żegnano: od najstarszego pogrzebu do najnowszego. Tabliczki stoją przy trumnach w kaplicy, prosektorium i warsztacie.");
             else if (u is "PMPlate1") PlatePressed(1);

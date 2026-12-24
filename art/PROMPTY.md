@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 129 z 133. Brakuje: przedmioty_bronie, przedmioty_amunicja, przedmioty_rekwizyty, ikona_uzyj
+> Stan prac: zrealizowane 133 z 134. Brakuje: tex_peron
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1191,7 +1191,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 130. przedmioty_bronie.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1201,7 +1201,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 131. przedmioty_amunicja.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1211,7 +1211,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 132. przedmioty_rekwizyty.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1221,9 +1221,19 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 133. ikona_uzyj.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 2 equal columns and 1 equal row, aspect ratio 2:1. A small floating interaction marker icon, each centred in its cell, same scale. Column 1: an open pale hand with the palm facing the viewer and a thin glowing gold outline. Column 2: the same hand, slightly larger and brighter, with a soft golden glow around it. Simple readable silhouette that is clear even at 24 pixels. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients. Keep every figure fully inside its own cell with empty space around it.
+```
+
+
+## 134. tex_peron.png
+
+**Status: BRAK**
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered look, strong atmosphere, muted browns, deep blues, soot black, dried-blood reds, warm gaslight glow. Crisp painterly detail, no blur, no text, no letters, no numbers, no watermark, no border, no frame. Original designs only, not from any existing game or film. A single wide mural painted on a railway station wall, aspect ratio 21:9 (landscape). The scene: a small empty provincial railway platform at night in thick fog, a black steam locomotive with a long row of old passenger carriages standing at the platform, lit windows glowing yellow but no people visible, a few gas lamps with halos, wet cobbled platform, empty wooden benches, iron columns, faint steam drifting. The mood is eerie and abandoned, as if the train had just arrived and everyone vanished. Painted as a station mural, flat frontal view, horizon around the middle of the image. Export as a normal opaque PNG, no transparency needed. Fill the whole image edge to edge.
 ```

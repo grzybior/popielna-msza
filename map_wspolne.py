@@ -12,8 +12,13 @@ ALL = (1, 2, 3, 4, 5)
 def put(code, x, y, sk=ALL, angle=180): m.add(FIXED[code], x, y, angle, sk)
 def foes(code, pts, sk=ALL):
     for x, y in pts: put(code, x, y, sk)
+_med = [0]
 def items(typ, pts, sk=ALL):
-    for x, y in pts: m.add(typ, x, y, 0, sk)
+    for x, y in pts:
+        if typ == MED:           # balans: co druga apteczka mniej (poza pierwszą w poziomie)
+            _med[0] += 1
+            if _med[0] % 2 == 0: continue
+        m.add(typ, x, y, 0, sk)
 def wave(n, trigger, spots, close=0, open_=0, sight=True):
     """Zasadzka: wejście w promień wyzwalacza przywołuje wrogów z listy (litera, x, y[, wysokość, poziomy])."""
     if trigger:
