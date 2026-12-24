@@ -171,7 +171,7 @@ class Map:
                 side = dict(sector=right, texturemiddle=tex, offsetx=off)
                 if special_tex:
                     side.update(texturemiddle=special_tex, offsetx=0)
-                    if special_tex == 'PMEXIT': L.update(special=243, playeruse=True, playerpush=True)
+                    if special_tex and special_tex.startswith('PMEXIT'): L.update(special=243, playeruse=True, playerpush=True)
                 if isdoor(right): L['dontpegbottom'] = True
                 sides.append(side); L.update(sidefront=len(sides)-1, blocking=True)
             else:
@@ -224,7 +224,7 @@ class Map:
                     n = max(1, (a1-a0)//176); slot = (a1-a0)/n
                     cuts = [(int(a0+slot*i+slot/2-40), 80, 'PMWIND') for i in range(n)]
                 if l_ is None and not horiz and fixed == self.exit_x and a1-a0 >= 64:
-                    cuts = [((a0+a1)//2-32, 64, 'PMEXIT')]
+                    eh = S[r_]['ceil'] - S[r_]['floor']; cuts = [((a0+a1)//2-32, 64, 'PMEXIT' if eh == 88 else f'PMEXIT{eh}')]
                 pieces = []; pos = a0
                 for c, width, tex in cuts:
                     if c > pos: pieces.append((pos, c, None))

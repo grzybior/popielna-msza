@@ -184,15 +184,23 @@ try:
 except Exception:
     d.rectangle((14, 7, 50, 12), fill=(120, 255, 130))
 ex_art = art('tex_wyjscie')
-if ex_art:      # brama z grafiki + podświetlany napis rysowany tutaj (generator obrazów kaleczy polskie litery)
-    from PIL import ImageFont, ImageFilter
-    big = ex_art.resize((256, 352), Image.LANCZOS).convert('RGBA'); pn = Image.new('RGBA', big.size, (0, 0, 0, 0)); pd = ImageDraw.Draw(pn)
-    pd.rectangle((10, 8, 245, 74), fill=(6, 22, 12, 255), outline=(150, 156, 148, 255), width=6)
-    f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 44)
-    gl = Image.new('RGBA', big.size, (0, 0, 0, 0)); ImageDraw.Draw(gl).text((128, 41), 'WYJŚCIE', font=f2, fill=(90, 255, 130, 255), anchor='mm')
-    pn = Image.alpha_composite(pn, gl.filter(ImageFilter.GaussianBlur(5))); pn = Image.alpha_composite(pn, gl)
-    big.alpha_composite(pn); hires('texture', 'PMEXIT', big, 4)
-else: png('pk3/textures/PMEXIT.png', sw)
+def make_exit(h, name):
+    ah = min(h, 112)      # wysokość samej bramy; wyższe ściany dostają ciemne tło nad nią
+    if ex_art:      # brama z grafiki + podświetlany napis rysowany tutaj (generator obrazów kaleczy polskie litery)
+        from PIL import ImageFont, ImageFilter
+        W4, H4 = 256, ah * 4
+        g = ex_art.resize((W4, H4), Image.LANCZOS).convert('RGBA'); pn = Image.new('RGBA', g.size, (0, 0, 0, 0)); pd = ImageDraw.Draw(pn)
+        s_ = H4 / 352
+        pd.rectangle((10, int(8*s_), 245, int(74*s_)), fill=(6, 22, 12, 255), outline=(150, 156, 148, 255), width=6)
+        f2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(44*min(1, s_*1.15)))
+        gl = Image.new('RGBA', g.size, (0, 0, 0, 0)); ImageDraw.Draw(gl).text((128, int(41*s_)), 'WYJŚCIE', font=f2, fill=(90, 255, 130, 255), anchor='mm')
+        pn = Image.alpha_composite(pn, gl.filter(ImageFilter.GaussianBlur(5))); pn = Image.alpha_composite(pn, gl)
+        g.alpha_composite(pn)
+        big = Image.new('RGBA', (256, h * 4), (34, 26, 22, 255)); big.alpha_composite(g, (0, h * 4 - H4))
+        hires('texture', name, big, 4)
+    else:
+        png(f'pk3/textures/{name}.png', sw if h == 88 else sw.resize((64, h)))
+for _h in (88, 104, 112, 240, 320): make_exit(_h, 'PMEXIT' if _h == 88 else f'PMEXIT{_h}')
 texture('PMBRICK', brick(128, 128), 128, 128, 'tex_cegla')
 seat = surf(64, 64, (100, 24, 24), 8, 6); d = ImageDraw.Draw(seat)
 for y in range(8, 64, 16):
