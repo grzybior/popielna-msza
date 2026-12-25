@@ -1357,6 +1357,8 @@ class PMHandler : EventHandler
 
     override bool InputProcess(InputEvent e)
     {
+        if (page <= 0 && e.Type == InputEvent.Type_KeyDown && players[consoleplayer].mo && players[consoleplayer].health <= 0
+            && (e.KeyScan == 38 || e.KeyScan == InputEvent.Key_Pad_Y)) { Menu.SetMenu("LoadGameMenu"); return true; }
         if (page <= 0 && e.Type == InputEvent.Type_KeyDown && e.KeyScan == InputEvent.Key_Pad_Y) { EventHandler.SendNetworkEvent("pm_cast"); return true; }
         if (page <= 0 || e.Type != InputEvent.Type_KeyDown) return false;
         if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola
@@ -1763,6 +1765,17 @@ class PMHandler : EventHandler
         let p = players[consoleplayer];
         if (!p.mo) return;
         if (page > 0) { if (showSum) { if (upgMode) Upgrades(); else Summary(); } else Story(); return; }
+        if (p.health <= 0)
+        {
+            Screen.Dim(0x600000, 0.55, 0, 0, Screen.GetWidth(), Screen.GetHeight());
+            String t1 = "ZGINĄŁEŚ";
+            Screen.DrawText(newsmallfont, Font.CR_RED, (214 - newsmallfont.StringWidth(t1)) / 2, 42, t1, DTA_VirtualWidth, 214, DTA_VirtualHeight, 134);
+            String t2 = "Spacja / E / A: zacznij poziom od nowa";
+            String t3 = "L / Y: wczytaj zapis    Esc: menu";
+            Screen.DrawText(newsmallfont, Font.CR_GOLD, (640 - newsmallfont.StringWidth(t2)) / 2, 200, t2, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+            Screen.DrawText(newsmallfont, Font.CR_GOLD, (640 - newsmallfont.StringWidth(t3)) / 2, 222, t3, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+            return;
+        }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         if (level.mapname ~== "MAP04")
         {
