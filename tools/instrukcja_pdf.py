@@ -46,8 +46,8 @@ def crop_cell(fname, cols, rows, c, r, h=None, pad=6):
     cell = im.crop((c * cw, r * ch, (c + 1) * cw, (r + 1) * ch))
     bb = cell.split()[3].point(lambda a: 255 if a > 40 else 0).getbbox()
     if bb: cell = cell.crop((max(0, bb[0] - pad), max(0, bb[1] - pad), min(cell.width, bb[2] + pad), min(cell.height, bb[3] + pad)))
-    cell.thumbnail((420, 420))
-    b = io.BytesIO(); cell.save(b, 'PNG'); b.seek(0)
+    cell.thumbnail((300, 300))
+    b = io.BytesIO(); cell.save(b, "PNG", optimize=True); b.seek(0)
     _cache[key] = (b.getvalue(), cell.width, cell.height); return _cache[key]
 
 def pic(spec, maxw, maxh):

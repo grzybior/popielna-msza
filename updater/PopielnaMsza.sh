@@ -34,10 +34,17 @@ update() {
     echo "Pobieram wersje $ver..."
     curl -fsSL --connect-timeout 5 --max-time 600 -o "$PK3.new" "$BASE/popielna_msza.pk3" &&
     [ "$(sha256sum "$PK3.new" | cut -d' ' -f1)" = "$sum" ] &&
-    mv "$PK3.new" "$PK3"
+    mv "$PK3.new" "$PK3" &&
+    echo "$ver" > "$DST/.wersja"
     rm -f "$PK3.new"
 }
 update
+# instrukcja PDF obok skryptu (best-effort, odswiezana przy nowej wersji)
+if [ ! -f "$SRC/Popielna_Msza_instrukcja.pdf" ] || [ "$(cat "$SRC/wersja_pdf.txt" 2>/dev/null)" != "$(tr -d '\r' < "$DST/.wersja" 2>/dev/null)" ]; then
+    curl -fsSL --connect-timeout 5 --max-time 120 -o "$SRC/instrukcja.tmp" "$BASE/Popielna_Msza_instrukcja.pdf" &&
+    mv "$SRC/instrukcja.tmp" "$SRC/Popielna_Msza_instrukcja.pdf" && cp "$DST/.wersja" "$SRC/wersja_pdf.txt" 2>/dev/null
+    rm -f "$SRC/instrukcja.tmp"
+fi
 
 [ -f "$PK3" ] || { echo "Brak gry: sprawdz internet i adres w serwer.txt"; exit 1; }
 exec flatpak run org.zdoom.UZDoom -iwad "$DST/freedoom2.wad" -file "$PK3" "$@"

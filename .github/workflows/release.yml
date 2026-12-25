@@ -13,9 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: pip install pillow numpy scipy
+      - run: pip install pillow numpy scipy reportlab
+      - run: sudo apt-get install -y fonts-dejavu-core
       - run: sh release.sh "$(cat VERSION)"
+      - run: python3 tools/instrukcja_pdf.py out/Popielna_Msza_instrukcja.pdf && cp out/Popielna_Msza_instrukcja.pdf updater/
       - run: cd updater && zip -r ../out/Popielna_Msza_instalator.zip .
-      - run: gh release create "v$(cat VERSION)" out/popielna_msza.pk3 out/version.txt out/Popielna_Msza_instalator.zip --title "v$(cat VERSION)" --latest
+      - run: gh release create "v$(cat VERSION)" out/popielna_msza.pk3 out/version.txt out/Popielna_Msza_instalator.zip out/Popielna_Msza_instrukcja.pdf --title "v$(cat VERSION)" --latest
         env:
           GH_TOKEN: ${{ github.token }}

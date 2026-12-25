@@ -39,6 +39,14 @@ try {
         if ((Get-FileHash "$pk3.new").Hash -eq $sum) { Move-Item "$pk3.new" $pk3 -Force }
     }
 } catch { Write-Host "Brak polaczenia z serwerem - uruchamiam zainstalowana wersje." }
+try {
+    if (-not (Test-Path 'Popielna_Msza_instrukcja.pdf') -or ($script:ver -and $script:ver -ne (Get-Content wersja_pdf.txt -ErrorAction SilentlyContinue))) {
+        Invoke-WebRequest "$base/Popielna_Msza_instrukcja.pdf" -OutFile instrukcja.tmp -UseBasicParsing -TimeoutSec 60
+        Move-Item instrukcja.tmp 'Popielna_Msza_instrukcja.pdf' -Force
+        if ($script:ver) { Set-Content wersja_pdf.txt $script:ver }
+    }
+} catch { }
+Remove-Item instrukcja.tmp -ErrorAction SilentlyContinue
 Remove-Item version.tmp, "$pk3.new" -ErrorAction SilentlyContinue
 if ((Test-Path uzdoom.exe) -and (Test-Path freedoom2.wad) -and (Test-Path $pk3)) {
     $args2 = @('-iwad','freedoom2.wad','-file','popielna_msza.pk3')
