@@ -200,7 +200,7 @@ def make_exit(h, name):
         hires('texture', name, big, 4)
     else:
         png(f'pk3/textures/{name}.png', sw if h == 88 else sw.resize((64, h)))
-for _h in (88, 104, 112, 240, 320): make_exit(_h, 'PMEXIT' if _h == 88 else f'PMEXIT{_h}')
+for _h in (88, 104, 112, 144, 200, 240, 320): make_exit(_h, 'PMEXIT' if _h == 88 else f'PMEXIT{_h}')
 texture('PMBRICK', brick(128, 128), 128, 128, 'tex_cegla')
 seat = surf(64, 64, (100, 24, 24), 8, 6); d = ImageDraw.Draw(seat)
 for y in range(8, 64, 16):
@@ -681,7 +681,7 @@ for i, (nm, up) in enumerate((('REKAA0', 44), ('REKAB0', 0))):
         d.ellipse((26, 46+up, 62, 74+up), fill=(130, 142, 110, 255))
         for x, y in ((18, 20), (36, 6), (54, 10), (72, 30)): d.line((44, 58+up, x, y+up), fill=(130, 142, 110, 255), width=9)
         d.ellipse((12, 110, 80, 127), fill=(54, 46, 36, 255))
-    prop(nm, 40, 64, arm, 'reka_z_grobu', i, 2, 72 if i == 0 else 88)
+    prop(nm, 40, 64, arm, 'reka_z_grobu', i, 2, 34 if i == 0 else 42)
 def stakespr(d):
     d.line((2, 4, 60, 4), fill=(210, 190, 140, 255), width=4); d.polygon([(60, 0), (72, 4), (60, 8)], fill=STEEL)
 prop('STAKA0', 36, 4, stakespr)

@@ -38,6 +38,8 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         katedra) EXTRA=(+set playerclass Weteran +map MAP10) ;;
         msza) EXTRA=(+set playerclass Weteran +map MAP11) ;;
         dom) EXTRA=(+set playerclass Pustelnik +map MAP05) ;;
+        stacja_w) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
+        cm_exit) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;
         stacja) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         cmentarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;
         grabarz) EXTRA=(+set playerclass Pustelnik +map MAP04) ;;

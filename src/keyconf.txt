@@ -8,3 +8,5 @@ defaultbind g pm_ability
 defaultbind enter +use
 defaultbind e +use
 defaultbind r pm_ability
+defaultbind F5 quicksave
+defaultbind F6 quickload

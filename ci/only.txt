@@ -1,0 +1,3 @@
+stacja_w
+cm_exit
+grabarz

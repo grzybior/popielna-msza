@@ -1101,7 +1101,7 @@ class PMStatusBar : BaseStatusBar
         if (state == HUD_None || !CPlayer.mo) return;
         BeginHUD();
         DrawString(big, String.Format("ZDROWIE %d", CPlayer.health), (10, -22), DI_TEXT_ALIGN_LEFT, Font.CR_RED, 1.0, -1, 4, (1.5, 1.5));
-        DrawString(big, String.Format("MANA %d", CPlayer.mo.CountInv("PMMana")), (100, -22), DI_TEXT_ALIGN_LEFT, Font.CR_CYAN, 1.0, -1, 4, (1.5, 1.5));
+        DrawString(big, String.Format("MANA %d", CPlayer.mo.CountInv("PMMana")), (10, -40), DI_TEXT_ALIGN_LEFT, Font.CR_CYAN, 1.0, -1, 4, (1.5, 1.5));
         let w = CPlayer.ReadyWeapon;
         if (w && w.Ammo1)
             DrawString(big, String.Format("AMUNICJA %d", w.Ammo1.Amount), (-10, -22), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD, 1.0, -1, 4, (1.5, 1.5));
@@ -1509,8 +1509,20 @@ class PMHandler : EventHandler
         return true;
     }
 
+    Actor bossAct;
     override void WorldTick()
     {
+        if (!(level.time % 8) && players[consoleplayer].mo)
+        {
+            if (bossAct && (bossAct.health <= 0 || bossAct.bCorpse)) bossAct = null;
+            if (!bossAct)
+            {
+                let it = ThinkerIterator.Create("Actor");
+                Actor a;
+                while (a = Actor(it.Next()))
+                    if (a.bBoss && a.health > 0 && !a.bCorpse && a.target && a.target.player && a.bIsMonster) { bossAct = a; break; }
+            }
+        }
         if (page > 0)
         {
             Freeze(true);
@@ -1769,6 +1781,15 @@ class PMHandler : EventHandler
             Screen.DrawText(newsmallfont, Font.CR_GOLD, (640 - newsmallfont.StringWidth(t2)) / 2, 200, t2, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
             Screen.DrawText(newsmallfont, Font.CR_GOLD, (640 - newsmallfont.StringWidth(t3)) / 2, 222, t3, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
             return;
+        }
+        if (bossAct && bossAct.health > 0)
+        {
+            int bw = 300, bx = (640 - bw) / 2;
+            double fr = clamp(double(bossAct.health) / max(1, bossAct.GetSpawnHealth()), 0.0, 1.0);
+            String bn = bossAct.GetTag();
+            Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth(bn)) / 2, 4, bn, DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
+            Screen.Dim(0x000000, 0.7, int(bx * Screen.GetWidth() / 640.0) - 2, int(24 * Screen.GetHeight() / 400.0) - 2, int((bw + 4) * Screen.GetWidth() / 640.0), int(10 * Screen.GetHeight() / 400.0));
+            Screen.Dim(0xB01010, 1.0, int(bx * Screen.GetWidth() / 640.0), int(24 * Screen.GetHeight() / 400.0), int(bw * fr * Screen.GetWidth() / 640.0), int(6 * Screen.GetHeight() / 400.0));
         }
         int wait = (abilityReady[consoleplayer] - level.time + 34) / 35;
         if (level.mapname ~== "MAP04")

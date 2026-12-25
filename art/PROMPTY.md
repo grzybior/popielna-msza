@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 133 z 134. Brakuje: tex_peron
+> Stan prac: zrealizowane 134 z 134. Brakuje: nic
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1231,7 +1231,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 134. tex_peron.png
 
-**Status: BRAK**
+**Status: ZREALIZOWANE**
 
 
 ```text

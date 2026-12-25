@@ -6,7 +6,7 @@ for bx, by, w, h, z, t in ((224, 96, 96, 64, 48, 'PMCRATE'), (256, 160, 48, 48, 
                            (1360, 0, 64, 224, 112, 'PMBRICK'), (416, 320, 40, 40, 112, 'PMBRICK')):
     m.block(bx, by, bx+w, by+h, z, t, on='plat', light=144)
 m.add(1, 64, 320, 0)
-m.block(1010, 0, 1346, 8, 144, 'PMPERON', on='plat', light=160)   # malowidło: peron z pociągiem, którym przyjechaliśmy
+m.block(0, 152, 8, 488, 144, 'PMPERON', on='plat', light=160)   # malowidło: peron z pociągiem, którym przyjechaliśmy
 for gx in (160, 520, 880, 1180, 1560): items(LANTERN, [(gx, 40), (gx, 600)])
 # peron
 foes('k', [(820, 180), (1160, 120), (1120, 560), (760, 560)]); foes('p', [(920, 580), (1140, 200)]); foes('k', [(860, 420)], HARD); foes('p', [(1120, 320)], NORMAL)

@@ -35,7 +35,7 @@ class Map:
     def block(self, x1, y1, x2, y2, height, tex, on='car', light=150):
         f, c, w, ff, cf = KINDS[on]
         self.sectors.append(dict(floor=height, ceil=c, light=light, kind=on, wall=w, ff='PMCRATET' if tex == 'PMCRATE' else 'PMFLOOR', cf=cf, side=tex,
-                                 tag=0, secret=False, lock=1))
+                                 tag=0, secret=False, lock=1, org=(x1, y1, x2, y2)))
         self.rects.append((x1, y1, x2, y2, len(self.sectors)-1))
     def _outside(self, a, b, fa, fb):
         # po której stronie 80-jednostkowego przejścia leży istniejące pomieszczenie (ściana, w której siedzą drzwi)
@@ -178,6 +178,10 @@ class Map:
                 a, b = S[right], S[left]
                 low = a if a['floor'] > b['floor'] else b
                 lower = low['side'] or low['wall']
+                if lower == 'PMPERON' and low.get('org'):    # malowidło: wzór zaczyna się na brzegu płyty, nie od współrzędnej świata
+                    hz = p1[1] == p2[1]; ax = 0 if hz else 1; o = low['org']
+                    inc = p2[ax] > p1[ax]; st = o[ax] if inc else o[ax+2]
+                    off = abs(p1[ax] - st)
                 top = a if a['ceil'] < b['ceil'] else b
                 other = b if top is a else a
                 upper = other['wall']
