@@ -127,7 +127,7 @@ class PMHermit : PMPlayer
 // ---------- amunicja i przedmioty ----------
 class PMRounds : Ammo
 {
-    Default { Inventory.Amount 10; Inventory.MaxAmount 36; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 60; Inventory.PickupMessage "Naboje rewolwerowe"; }
+    Default { Inventory.Amount 10; Inventory.MaxAmount 36; Ammo.BackpackAmount 10; Ammo.BackpackMaxAmount 60; Inventory.PickupMessage "Naboje do rewolweru"; }
     States { Spawn: PMAM A -1; Stop; }
 }
 class PMShells : Ammo
@@ -379,7 +379,7 @@ class PMTommy : PMWeapon
 // ---------- bronie rozdziału II ----------
 class PMOil : Ammo
 {
-    Default { Inventory.Amount 20; Inventory.MaxAmount 100; Ammo.BackpackAmount 20; Ammo.BackpackMaxAmount 160; Inventory.PickupMessage "Olej do Kadzielnicy"; }
+    Default { Inventory.Amount 20; Inventory.MaxAmount 100; Ammo.BackpackAmount 20; Ammo.BackpackMaxAmount 160; Inventory.PickupMessage "Olej do kadzielnicy"; }
     States { Spawn: POIL A -1; Stop; }
 }
 class PMStake : Actor
@@ -393,7 +393,7 @@ class PMKolkownica : PMWeapon
     {
         Weapon.SlotNumber 6; Weapon.SelectionOrder 450; Tag "Kołkownica";
         Weapon.AmmoType1 "PMRounds"; Weapon.AmmoUse1 2; Weapon.AmmoGive1 12;
-        Inventory.PickupMessage "Kołkownica! Kołki przebijają kilku wrogów naraz (klawisz 6)";
+        Inventory.PickupMessage "Kołkownica! Kołki przebijają kilku naraz (klawisz 6)";
     }
     States
     {
@@ -492,7 +492,7 @@ class PMCultist : Actor
         Monster; +FLOORCLIP;
         Health 50; GibHealth 20; Radius 18; Height 52; Speed 7; PainChance 170;
         SeeSound "pm/see"; PainSound "pm/pain"; DeathSound "pm/die";
-        Obituary "%o padł od kuli kultysty.";
+        Obituary "%o oberwał ołowiem kultysty.";
     }
     action void PM_Drop()
     {
@@ -517,7 +517,7 @@ class PMCultist : Actor
 }
 class PMPassenger : PMCultist
 {
-    Default { Health 40; Speed 9; Obituary "%o dostał walizką."; }
+    Default { Health 40; Speed 9; Obituary "%o dostał walizką w łeb."; }
     States
     {
     Spawn: PASA AB 10 A_Look; Loop;
@@ -535,7 +535,7 @@ class PMPassenger : PMCultist
 }
 class PMConductor : PMCultist
 {
-    Default { Health 450; GibHealth 1000; Scale 1.3; Speed 8; PainChance 40; Obituary "%o nie miał biletu."; +BOSS; }
+    Default { Health 450; GibHealth 1000; Scale 1.3; Speed 8; PainChance 40; Obituary "%o jechał bez biletu."; +BOSS; }
     States
     {
     Spawn: KOND AB 10 A_Look; Loop;
@@ -554,7 +554,7 @@ class PMConductor : PMCultist
 // Wisielec: spada z góry i chłoszcze sznurem.
 class PMHanged : PMCultist
 {
-    Default { Health 70; Speed 8; MeleeRange 104; PainChance 110; Obituary "%o zawisł obok wisielca."; }
+    Default { Health 70; Speed 8; MeleeRange 104; PainChance 110; Obituary "%o dołączył do wisielca."; }
     States
     {
     Spawn: WISI AB 10 A_Look; Loop;
@@ -569,7 +569,7 @@ class PMHanged : PMCultist
 // Pies bez skóry: szybki, skacze, poluje stadem.
 class PMDog : PMCultist
 {
-    Default { Health 35; Speed 15; Radius 16; Height 32; MeleeRange 56; MaxTargetRange 420; PainChance 130; Obituary "%o skończył w psiej misce."; }
+    Default { Health 35; Speed 15; Radius 16; Height 32; MeleeRange 56; MaxTargetRange 420; PainChance 130; Obituary "%o trafił do psiej miski."; }
     States
     {
     Spawn: PIES AB 10 A_Look; Loop;
@@ -594,7 +594,7 @@ class PMClod : Actor
 class PMGravedigger : PMCultist
 {
     bool called;
-    Default { Health 900; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 80; +BOSS; Tag "Grabarz"; Obituary "%o został pochowany za życia."; }
+    Default { Health 900; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 80; +BOSS; Tag "Grabarz"; Obituary "%o poszedł do piachu żywcem."; }
     States
     {
     Spawn: GRAB AB 10 A_Look; Loop;
@@ -618,7 +618,7 @@ class PMCleaver : Actor
 // Rzeźnik: minibos chłodni.
 class PMButcher : PMCultist
 {
-    Default { Health 800; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 88; +BOSS; Tag "Rzeźnik"; Obituary "%o trafił na hak."; }
+    Default { Health 800; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 88; +BOSS; Tag "Rzeźnik"; Obituary "%o zawisł na haku."; }
     States
     {
     Spawn: RZEZ AB 10 A_Look; Loop;
@@ -653,7 +653,7 @@ class PMDrowned : PMCultist
 class PMStationmaster : PMCultist
 {
     int whistles;
-    Default { Health 1400; GibHealth 9000; Radius 26; Height 90; Speed 8; PainChance 24; MeleeRange 90; +BOSS; Tag "Zawiadowca"; Obituary "%o spóźnił się na pociąg."; }
+    Default { Health 1400; GibHealth 9000; Radius 26; Height 90; Speed 8; PainChance 24; MeleeRange 90; +BOSS; Tag "Zawiadowca"; Obituary "%o spóźnił się na ostatni kurs."; }
     action void PM_Whistle()
     {
         invoker.whistles++;
@@ -694,7 +694,7 @@ class PMStationmaster : PMCultist
 // Płaczka: krzyk rzuca graczem i boli z daleka.
 class PMWailer : PMCultist
 {
-    Default { Health 60; Speed 6; Radius 18; Height 56; MaxTargetRange 520; PainChance 140; Obituary "%o ogłuchł na zawsze."; }
+    Default { Health 60; Speed 6; Radius 18; Height 56; MaxTargetRange 520; PainChance 140; Obituary "%o stracił słuch na wieki."; }
     action void PM_Scream()
     {
         A_StartSound("pm/see", CHAN_VOICE, CHANF_OVERLAP, 1.0, ATTN_NONE);
@@ -720,7 +720,7 @@ class PMWailer : PMCultist
 // Mimik: skrzynia, która gryzie.
 class PMMimic : PMCultist
 {
-    Default { Health 130; Speed 11; Radius 20; Height 36; MeleeRange 60; PainChance 100; +AMBUSH; Obituary "%o otworzył skrzynię."; }
+    Default { Health 130; Speed 11; Radius 20; Height 36; MeleeRange 60; PainChance 100; +AMBUSH; Obituary "%o zajrzał do skrzyni."; }
     States
     {
     Spawn: MIMI A 4 A_LookEx(LOF_NOSOUNDCHECK, 0, 140, 0, 360, "Wake"); Loop;
@@ -740,7 +740,7 @@ class PMMimic : PMCultist
 // Cień: znika i uderza od tyłu.
 class PMShade : PMCultist
 {
-    Default { Health 55; Speed 9; Radius 16; Height 56; PainChance 90; RenderStyle "Translucent"; Alpha 0.65; MaxTargetRange 600; Obituary "%o nie zauważył cienia za sobą."; }
+    Default { Health 55; Speed 9; Radius 16; Height 56; PainChance 90; RenderStyle "Translucent"; Alpha 0.65; MaxTargetRange 600; Obituary "%o przegapił cień za plecami."; }
     States
     {
     Spawn: SHAD AB 10 A_Look; Loop;
@@ -779,7 +779,7 @@ class PMHook : PMCleaver
 // Chirurg: skalpele, hak, piła.
 class PMSurgeon : PMCultist
 {
-    Default { Health 120; Speed 8; Radius 20; Height 60; MeleeRange 84; PainChance 90; Obituary "%o poszedł pod nóż."; }
+    Default { Health 120; Speed 8; Radius 20; Height 60; MeleeRange 84; PainChance 90; Obituary "%o skończył na stole operacyjnym."; }
     States
     {
     Spawn: SURG AB 10 A_Look; Loop;
@@ -827,7 +827,7 @@ class PMBoss2 : PMCultist
 // Dzwonnik: uderzenie w dzwon wysyła fale uderzeniowe dookoła.
 class PMBellman : PMBoss2
 {
-    Default { Health 1500; Height 100; Tag "Dzwonnik"; Obituary "%o ogłuchł od dzwonu."; }
+    Default { Health 1500; Height 100; Tag "Dzwonnik"; Obituary "%o pękły bębenki od dzwonu."; }
     action void PM_Slam()
     {
         A_StartSound("pm/amb_bell", CHAN_AUTO, CHANF_OVERLAP, 1.0, ATTN_NONE);
@@ -854,7 +854,7 @@ class PMBellman : PMBoss2
 // Burmistrz: strzela z dubeltówki i woła kultystów.
 class PMMayor : PMBoss2
 {
-    Default { Health 1100; Tag "Burmistrz"; Obituary "%o został wezwany do ratusza."; }
+    Default { Health 1100; Tag "Burmistrz"; Obituary "%o dostał wezwanie do ratusza."; }
     States
     {
     Spawn: MAYO AB 10 A_Look; Loop;
@@ -877,7 +877,7 @@ class PMMayor : PMBoss2
 // Doktor Łazarz: hak, skalpele i pomocnicy z sali operacyjnej.
 class PMDoctor : PMBoss2
 {
-    Default { Health 1300; Tag "Doktor Łazarz"; Obituary "%o nie przeżył zabiegu."; }
+    Default { Health 1300; Tag "Doktor Łazarz"; Obituary "%o nie przetrwał kuracji."; }
     States
     {
     Spawn: DOCT AB 10 A_Look; Loop;
@@ -907,7 +907,7 @@ class PMBoneShard : PMClod
 }
 class PMBoneling : PMCultist
 {
-    Default { Health 70; Speed 8; Radius 18; Height 56; MeleeRange 70; PainChance 120; Obituary "%o rozsypał się wśród kości."; }
+    Default { Health 70; Speed 8; Radius 18; Height 56; MeleeRange 70; PainChance 120; Obituary "%o rozsypał się między kośćmi."; }
     States
     {
     Spawn: BONE AB 10 A_Look; Loop;
@@ -922,7 +922,7 @@ class PMBoneling : PMCultist
 // Kościany Kolos: tarany z kości, salwa odłamków i fala uderzeniowa.
 class PMOssuary : PMBoss2
 {
-    Default { Health 1700; Height 104; Tag "Kościany Kolos"; Obituary "%o zasilił ossuarium."; }
+    Default { Health 1700; Height 104; Tag "Kościany Kolos"; Obituary "%o zasilił zbiory ossuarium."; }
     action void PM_Volley()
     {
         A_StartSound("pm/shot_blunder", CHAN_WEAPON);
@@ -1100,14 +1100,14 @@ class PMStatusBar : BaseStatusBar
         Super.Draw(state, TicFrac);
         if (state == HUD_None || !CPlayer.mo) return;
         BeginHUD();
-        DrawString(big, String.Format("HP %d", CPlayer.health), (10, -22), DI_TEXT_ALIGN_LEFT, Font.CR_RED, 1.0, -1, 4, (1.5, 1.5));
+        DrawString(big, String.Format("ZDROWIE %d", CPlayer.health), (10, -22), DI_TEXT_ALIGN_LEFT, Font.CR_RED, 1.0, -1, 4, (1.5, 1.5));
         DrawString(big, String.Format("MANA %d", CPlayer.mo.CountInv("PMMana")), (100, -22), DI_TEXT_ALIGN_LEFT, Font.CR_CYAN, 1.0, -1, 4, (1.5, 1.5));
         let w = CPlayer.ReadyWeapon;
         if (w && w.Ammo1)
             DrawString(big, String.Format("AMUNICJA %d", w.Ammo1.Amount), (-10, -22), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD, 1.0, -1, 4, (1.5, 1.5));
         int ky = 8;
         if (CPlayer.mo.FindInventory("PMKey")) { DrawString(big, "KLUCZ", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GREEN); ky += 14; }
-        if (CPlayer.mo.FindInventory("PMBoneKey")) { DrawString(big, "KLUCZ KOŚCIANY", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_WHITE); ky += 14; }
+        if (CPlayer.mo.FindInventory("PMBoneKey")) { DrawString(big, "KOŚCIANY KLUCZ", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_WHITE); ky += 14; }
         if (CPlayer.mo.FindInventory("PMBrassKey")) { DrawString(big, "KLUCZ DZWONNIKA", (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_GOLD); ky += 14; }
         let fury = Powerup(CPlayer.mo.FindInventory("PMFuryPower"));
         if (fury) DrawString(big, String.Format("FURIA %d s", (fury.EffectTics + 34) / 35), (-10, ky), DI_TEXT_ALIGN_RIGHT, Font.CR_RED);
@@ -1157,60 +1157,60 @@ class PMHandler : EventHandler
         String m = level.mapname;
         if (m ~== "MAP01")
         {
-            if (id == 1) ShowText("Kartka w przedziale", "Do wszystkich pasażerów: nie wysiadać na stacji bez nazwy. Konduktor nie ponosi odpowiedzialności za tych, którzy wysiądą.");
-            else if (id == 2) ShowText("Rachunek kuchenny", "Kolacja na zero zero, sto dwanaście osób. Nikt z obsługi nie pamięta, kto ją zamówił. Zapłacono z góry, w monetach, których nie ma w żadnym katalogu.");
-            else ShowText("Pocztówka", "Droga Heleno, pociąg stoi już trzecią godzinę i nikt nie pyta dlaczego. Wszyscy patrzą w okna. Jeśli to czytasz, nie czekaj na mnie. Karol.");
+            if (id == 1) ShowText("Notka z przedziału", "Baczność, pasażerowie: nie wysiadać na bezimiennym przystanku. Konduktor umywa ręce od losu śmiałków.");
+            else if (id == 2) ShowText("Rachunek z kuchni", "Wieczerza na północ dla stu dwunastu osób. Służba nie pomni, kto ją zamawiał. Zapłacono z góry monetami, jakich nie zna żaden katalog.");
+            else ShowText("Pocztówka", "Droga Heleno, stoimy już trzecią godzinę i nikt nie docieka czemu. Wszyscy wgapiają się w szyby. Jeśli to czytasz, nie wypatruj mnie. Karol.");
         }
         else if (m ~== "MAP02")
         {
-            if (id == 1) ShowText("Rozkład jazdy", "Wszystkie pociągi przyjeżdżają. Żaden nie odjeżdża. Ostatnia pozycja jest przekreślona czerwonym ołówkiem: Zawiadowca prosił, by więcej nie pytać.");
-            else ShowText("Dziennik lampiarza", "Lampy gasną same, jedna po drugiej, od strony cmentarza. Dziś zgasła ta nad moją głową. Zostawiam latarnię w szafie i idę do domu, o ile jeszcze jest dokąd.");
+            if (id == 1) ShowText("Rozkład jazdy", "Wszystkie składy wjeżdżają. Żaden nie odchodzi. Ostatnią pozycję skreślono czerwonym ołówkiem: Zawiadowca kazał przestać pytać.");
+            else ShowText("Zapiski lampiarza", "Latarnie gasną same, jedna po drugiej, idąc od cmentarza. Dziś zgasła ta nade mną. Zamykam lampę w szafie i wracam do domu, jeśli jeszcze stoi.");
         }
         else if (m ~== "MAP04")
         {
-            if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zwłoki nie odwiedzają. Prosimy nie podnosić kamieni.");
-            else ShowText("Dziennik grabarza", "Kopię groby coraz głębiej, a ziemia i tak oddaje. Wczoraj zapukało od spodu. Nie otworzyłem. Dziś pukają we wszystkich trzech kaplicach naraz.");
+            if (id == 1) ShowText("Tabliczka przy bramie", "Cmentarz zamknięty od zmierzchu do świtu. Zmarli nie przyjmują gości. Prosi się nie ruszać kamieni.");
+            else ShowText("Dziennik grabarza", "Kopię coraz głębiej, a ziemia wciąż wypluwa. Wczoraj zapukano od spodu. Nie otwierałem. Dziś pukają we wszystkich trzech kaplicach naraz.");
         }
         else if (m ~== "MAP11")
         {
-            if (id == 1) ShowText("Kartka na ołtarzu", "Pasterz nie zabija. Pasterz liczy. Brakuje jednej owcy, a on pamięta każdą, która kiedykolwiek wysiadła z pociągu.");
-            else ShowText("Ostatni wpis", "Msza zacznie się, gdy ostatni z przybyłych uklęknie. Nie klękajcie.");
+            if (id == 1) ShowText("Kartka na ołtarzu", "Pasterz nie morduje. Pasterz rachuje. Brakuje jednej owcy, a on pamięta każdą, co kiedykolwiek zeszła z peronu.");
+            else ShowText("Ostatni wpis", "Nabożeństwo ruszy, gdy ostatni przybysz zegnie kolano. Nie klękajcie.");
         }
         else if (m ~== "MAP10")
         {
-            if (id == 1) ShowText("Ogłoszenia parafialne", "W niedzielę msza o każdej godzinie. Kto nie może przyjść, zostanie przyniesiony. Dzwonnik prosi o niezabieranie świec sprzed ołtarza, bo ich nie wolno gasić.");
-            else if (id == 2) ShowText("Księga intencji", "Tysiące wpisów tą samą ręką: żeby pociąg odjechał. Ostatni wpis jest świeży i brzmi: żeby nikt już nie przyjechał.");
-            else ShowText("Kartka na drzwiach wieży", "Nie wchodzić na górę bez klucza kościanego. Dzwonnik nie jest zły. Dzwonnik jest głuchy, i dlatego uderza coraz mocniej.");
+            if (id == 1) ShowText("Ogłoszenia parafialne", "W niedzielę msza o każdej porze. Kto nie dotrze o własnych siłach, tego przyniosą. Dzwonnik napomina, by nie ruszać świec przy ołtarzu — gaszenie surowo wzbronione.");
+            else if (id == 2) ShowText("Księga intencji", "Tysiące wpisów tą samą ręką: by pociąg wreszcie ruszył. Ostatni wpis jeszcze wilgotny: by nikt więcej nie przyjeżdżał.");
+            else ShowText("Kartka na drzwiach wieży", "Nie wchodzić na górę bez kościanego klucza. Dzwonnik nie ma złej woli. Jest tylko głuchy, więc wali coraz mocniej.");
         }
         else if (m ~== "MAP09")
         {
-            if (id == 1) ShowText("Napis nad schodami", "Kto schodzi, ten liczy. Kto liczy, ten zostaje policzony. Kości są ułożone według roku przyjazdu, a niektóre z nich są jeszcze ciepłe.");
-            else if (id == 2) ShowText("Księga imion", "Na ostatniej stronie widnieją cztery imiona, a przy każdym jest data: dzisiejsza. Pod nimi dopisano ołówkiem: jeszcze nie.");
-            else ShowText("Dziennik grabarza", "Kolos powstał, bo nie było już miejsca na kości. Ułożyli go z tych, którzy nie chcieli leżeć w ziemi. Chodzi tylko wtedy, gdy ktoś liczy głośno.");
+            if (id == 1) ShowText("Napis nad schodami", "Kto schodzi, ten rachuje. Kto rachuje, sam zostanie policzony. Kości leżą wedle roku przyjazdu, a część wciąż jeszcze ciepła.");
+            else if (id == 2) ShowText("Księga imion", "Na końcu widnieją cztery imiona i przy każdym dzisiejsza data. Pod spodem dopisano ołówkiem: jeszcze nie.");
+            else ShowText("Dziennik grabarza", "Kolosa ulepiono, bo zabrakło miejsca w dołach. Złożony z tych, co nie chcieli spocząć w ziemi. Rusza się tylko, gdy ktoś liczy na głos.");
         }
         else if (m ~== "MAP08")
         {
-            if (id == 1) ShowText("Tablica przy recepcji", "Godziny odwiedzin: całą dobę. Godziny wypisów: brak. Prosimy nie odpowiadać na pytania pacjentów, którzy nie mają ust.");
-            else if (id == 2) ShowText("Karta pacjenta", "Pacjent 14 został pozszywany z pacjentem 15 w celu oszczędzenia łóżka. Obaj skarżą się teraz na te same bóle i mówią jednym głosem.");
-            else ShowText("Notatka doktora", "Śmierć jest tylko niedoborem szwów. Dziś udało mi się wskrzesić pana Wilka na dwie godziny. Płakał przez obie. Muszę poprawić technikę.");
+            if (id == 1) ShowText("Tablica w recepcji", "Odwiedziny całą dobę. Wypisów nie przewidziano. Uprzejmie prosimy nie odpowiadać chorym pozbawionym ust.");
+            else if (id == 2) ShowText("Karta pacjenta", "Pacjent 14 zszyty z pacjentem 15 celem oszczędności łóżka. Obaj narzekają na te same boleści i przemawiają jednym głosem.");
+            else ShowText("Notatka doktora", "Zgon to zaledwie deficyt szwów. Dziś przywróciłem pana Wilka na dwie godziny. Płakał przez obie. Trzeba dopracować ścieg.");
         }
         else if (m ~== "MAP07")
         {
-            if (id == 1) ShowText("Plakat przy bramie", "Obwieszczenie: od dnia mszy wszyscy mieszkańcy zobowiązani są do obecności. Nieobecność jest uznawana za śmierć. Burmistrz.");
-            else if (id == 2) ShowText("Recepta", "Dla pana Wilka: krople na sen, co noc, aż przestanie słyszeć dzwony. Jeśli dzwony nadal słychać, dawkę podwoić i zamknąć okiennice.");
-            else ShowText("Skrzynia z targu", "Nie otwierać skrzyń, które ruszają się po zmroku. Zdarza się, że sprzedawca zostaje w środku. Zamek nie służy do tego, żeby coś wpuścić.");
+            if (id == 1) ShowText("Obwieszczenie przy bramie", "Zarządzenie: w dzień mszy obecność wszystkich mieszkańców obowiązkowa. Nieobecność traktowana będzie jako zgon. Burmistrz.");
+            else if (id == 2) ShowText("Recepta", "Dla pana Wilka: krople na sen każdej nocy, póki nie ustaną dzwony. Gdyby wciąż brzmiały, dawkę podwoić i zaryglować okiennice.");
+            else ShowText("Skrzynia z targu", "Nie otwierać pakunków ruszających się po zmroku. Bywa, że kupiec utknie w środku. Ten zamek nie służy do wpuszczania.");
         }
         else if (m ~== "MAP06")
         {
-            if (id == 1) ShowText("Tablica przy brzegu", "Tory dalej toną. Kto widzi światło na wodzie, niech nie idzie za nim, bo to latarnia zwrotniczego, a zwrotniczy nikogo jeszcze nie wyprowadził.");
-            else if (id == 2) ShowText("Dziennik flisaka", "Utopione wracają o świcie i proszą o bilet. Mówię im, że bilety ma Zawiadowca. Wtedy idą w stronę semafora, jakby to było jedyne miejsce, gdzie ktoś na nich czeka.");
-            else ShowText("Rozkaz służbowy", "Zawiadowca nie opuszcza posterunku, dopóki ostatni pociąg nie odjedzie. Ostatni pociąg stoi na stacji od 1923. Zawiadowca tego nie zauważył i nie wolno mu mówić.");
+            if (id == 1) ShowText("Tablica nad brzegiem", "Szyny giną w bagnie. Kto ujrzy ognik na wodzie, niech nie idzie w ślad — to latarnia zwrotniczego, który jeszcze nikogo nie ocalił.");
+            else if (id == 2) ShowText("Dziennik flisaka", "Topielcy wracają o świcie i błagają o bilet. Odsyłam ich do Zawiadowcy. Wówczas człapią ku semaforowi, jakby ktoś tam na nich czekał.");
+            else ShowText("Rozkaz służbowy", "Zawiadowca trwa na posterunku, póki nie odjedzie ostatni skład. Ten stoi na stacji od 1923. Zawiadowca nie zauważył i nie wolno mu mówić.");
         }
         else if (m ~== "MAP05")
         {
-            if (id == 1) ShowText("Wizytówka", "Holloway i Syn. Pogrzeby w każdej godzinie. Gwarancja, że nikt nie wróci nieproszony. Gwarancja nie obejmuje własnych klientów.");
-            else if (id == 2) ShowText("Zlecenie", "Trzy ciała, trzy trumny, jedna księga. Kolejność ma znaczenie: chłodnia otworzy się tylko dla tego, kto pamięta, w jakiej kolejności je żegnano.");
-            else ShowText("Notatka z piwnicy", "Rzeźnik schodzi tu po godzinach. Mówi, że ćwiczy swoje rzemiosło na tym, czego nikt nie szuka. Nie pytam, skąd bierze hak.");
+            if (id == 1) ShowText("Wizytówka", "Holloway i Syn. Pochówki o każdej porze. Rękojmia, że nikt nie wróci bez zaproszenia. Nie obejmuje własnych klientów.");
+            else if (id == 2) ShowText("Zlecenie", "Trzy ciała, trzy trumny, jedna księga. Liczy się kolejność: chłodnia ustąpi tylko przed tym, kto pamięta porządek ostatniej drogi.");
+            else ShowText("Notatka z piwnicy", "Rzeźnik schodzi tu po fajrancie. Ponoć wprawia się w rzemiośle na tym, czego nikt nie poszukuje. Nie pytam, skąd ma hak.");
         }
     }
     void PlatePressed(int idx)
@@ -1249,7 +1249,7 @@ class PMHandler : EventHandler
         if (u)
         {
             if (u is "PMLedger")
-                ShowText("Księga pogrzebów", "Anna Brzoza, zmarła 9 maja 1927. Marta Wilk, zmarła 14 marca 1919. Jan Kowal, zmarł 2 listopada 1924. Chłodnia pamięta kolejność, w jakiej ich żegnano: od najstarszego pogrzebu do najnowszego. Tabliczki stoją przy trumnach w kaplicy, prosektorium i warsztacie.");
+                ShowText("Księga pogrzebów", "Anna Brzoza, zmarła 9 maja 1927. Marta Wilk, zmarła 14 marca 1919. Jan Kowal, zmarł 2 listopada 1924. Chłodnia pamięta porządek żegnania: od najstarszego pochówku do najnowszego. Tabliczki stoją przy trumnach w kaplicy, prosektorium i warsztacie.");
             else if (u is "PMPlate1") PlatePressed(1);
             else if (u is "PMPlate2") PlatePressed(2);
             else if (u is "PMPlate3") PlatePressed(3);
@@ -1504,7 +1504,7 @@ class PMHandler : EventHandler
             m.target = null;
             charmed = m;
             charmEnd = level.time + 35 * 15;
-            Console.MidPrint(newsmallfont, "Jest mój...");
+            Console.MidPrint(newsmallfont, "Jest mój…");
         }
         return true;
     }
@@ -1542,7 +1542,7 @@ class PMHandler : EventHandler
                 {
                     calledB = true;
                     FireWave(g is "PMConductor" ? 10 : 16, players[consoleplayer].mo);
-                    Console.MidPrint(newsmallfont, "Wróg woła pomoc!");
+                    Console.MidPrint(newsmallfont, "Wróg wzywa posiłki!");
                 }
             }
         if (charmed && level.time >= charmEnd)
@@ -1592,7 +1592,7 @@ class PMHandler : EventHandler
         statLine = String.Format("%s czas=%ds kills=%d/%d sekrety=%d/%d zgony=%d dmg_in=%d dmg_out=%d hp=%d mana=%d",
             StatHead(), level.time / 35, level.killed_monsters, level.total_monsters, level.found_secrets, level.total_secrets,
             deaths, stTaken, stDealt, pl ? pl.health : 0, pl ? pl.CountInv("PMMana") : 0);
-        AddLog("KONIEC " .. statLine);
+        AddLog("KONIEC" .. statLine);
         if (dc) dc.SetInt(0);
     }
 
@@ -1603,17 +1603,17 @@ class PMHandler : EventHandler
         if (e.Thing is "PMButcher")
         {
             level.ExecuteSpecial(11, null, null, false, 30, 16);
-            Console.MidPrint(newsmallfont, "Rzeźnik leży. Droga wolna.");
+            Console.MidPrint(newsmallfont, "Rzeźnik padł. Droga wolna.");
         }
         if (e.Thing is "PMStationmaster")
         {
             level.ExecuteSpecial(11, null, null, false, 30, 16);
-            Console.MidPrint(newsmallfont, "Zawiadowca zszedł z posterunku. Trzecia pieczęć jest wasza.");
+            Console.MidPrint(newsmallfont, "Zawiadowca zszedł ze służby. Trzecia pieczęć wasza.");
         }
         if (e.Thing is "PMBoss2")
         {
             level.ExecuteSpecial(11, null, null, false, 30, 16);
-            Console.MidPrint(newsmallfont, e.Thing.GetTag() .. " nie żyje. Droga wolna.");
+            Console.MidPrint(newsmallfont, e.Thing.GetTag() .. "nie żyje. Droga wolna.");
         }
         if (e.Thing.bBoss) EndBoss();
         if (e.Thing is "PMConductor")
@@ -1627,7 +1627,7 @@ class PMHandler : EventHandler
         {
             level.ExecuteSpecial(11, null, null, false, 23, 16);
             if (arenaTag) { level.ExecuteSpecial(11, null, null, false, arenaTag, 16); arenaTag = 0; }
-            Console.MidPrint(newsmallfont, "Grabarz leży. Pieczęć jest twoja.");
+            Console.MidPrint(newsmallfont, "Grabarz padł. Pieczęć jest twoja.");
         }
         let pl = PlayerPawn(e.Thing.target);
         if (!pl) return;
@@ -1663,8 +1663,8 @@ class PMHandler : EventHandler
         Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth("Ulepszenia") * 2) / 2, 60, "Ulepszenia",
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
         int pts = pl ? pl.CountInv("PMUpgPoint") : 0;
-        Text(newsmallfont, Font.CR_GOLD, 110, String.Format("Punkty do wydania: %d  (nagroda za poziom: +%d)", pts, upgGot));
-        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10% obrażeń", "Skupienie: zdolność ładuje się o 4 s krócej", "Arkana: potężniejsze zaklęcie (więcej pocisków)" };
+        Text(newsmallfont, Font.CR_GOLD, 110, String.Format("Punkty do rozdania: %d  (za poziom: +%d)", pts, upgGot));
+        static const String nm[] = { "Krzepa: +15 maks. zdrowia i leczenie", "Moc: +20 maks. many", "Siła ognia: +10% obrażeń", "Skupienie: zdolność gotowa o 4 s prędzej", "Arkana: potężniejsze zaklęcie (więcej pocisków)" };
         static const String cl[] = { "PMUpgHP", "PMUpgMana", "PMUpgDmg", "PMUpgFocus", "PMUpgArcana" };
         for (int i = 0; i < 5; i++)
         {
@@ -1677,14 +1677,14 @@ class PMHandler : EventHandler
     ui void Summary()
     {
         Screen.Dim(Color(0, 0, 0), 0.92, 0, 0, Screen.GetWidth(), Screen.GetHeight());
-        Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth("Poziom ukończony") * 2) / 2, 90, "Poziom ukończony",
+        Screen.DrawText(newsmallfont, Font.CR_RED, (640 - newsmallfont.StringWidth("Etap ukończony") * 2) / 2, 90, "Etap ukończony",
             DTA_VirtualWidth, 640, DTA_VirtualHeight, 400, DTA_ScaleX, 2.0, DTA_ScaleY, 2.0);
         int sec = summaryAt / 35;
         Text(newsmallfont, Font.CR_WHITE, 160, String.Format("Czas: %d min %02d s", sec / 60, sec % 60));
-        Text(newsmallfont, Font.CR_WHITE, 182, String.Format("Zabici wrogowie: %d z %d", level.killed_monsters, level.total_monsters));
-        Text(newsmallfont, Font.CR_GOLD, 204, String.Format("Znalezione sekrety: %d z %d", level.found_secrets, level.total_secrets));
-        Text(newsmallfont, Font.CR_WHITE, 226, String.Format("Zgony: %d    Otrzymane obrażenia: %d    Zadane: %d", stDeaths, stTaken, stDealt));
-        Text(newsmallfont, Font.CR_DARKGRAY, 300, "Dowolny przycisk: dalej");
+        Text(newsmallfont, Font.CR_WHITE, 182, String.Format("Ubici wrogowie: %d z %d", level.killed_monsters, level.total_monsters));
+        Text(newsmallfont, Font.CR_GOLD, 204, String.Format("Odkryte sekrety: %d z %d", level.found_secrets, level.total_secrets));
+        Text(newsmallfont, Font.CR_WHITE, 226, String.Format("Zgony: %d    Obrażenia odniesione: %d    Zadane: %d", stDeaths, stTaken, stDealt));
+        Text(newsmallfont, Font.CR_DARKGRAY, 300, "Dowolny klawisz: dalej");
     }
 
     ui void Story()
@@ -1695,35 +1695,35 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP03")
         {
             img = "graphics/intro3.png";
-            if (page == 1) { title = "Cisza po mszy"; body = "Szary Pasterz rozsypał się w popiół, a dzwon milknie po raz pierwszy od dziesięciu lat. W 1918 obiecał miastu, że jego zmarli wrócą z frontu, jeśli co noc dostanie jedną duszę z pociągu. Wasz przyjazd miał być ostatnią i jedyną potrzebną. Ławki w katedrze są puste: ludzie po prostu wstali i poszli do domów."; }
+            if (page == 1) { title = "Cisza po mszy"; body = "Szary Pasterz rozsypał się w proch, a dzwon milknie po raz pierwszy od dekady. W 1918 obiecał miastu powrót poległych z frontu w zamian za jedną duszę z pociągu każdej nocy. Wasz skład miał być ostatnim i jedynym potrzebnym. Ławki w katedrze opustoszały: ludzie po prostu wstali i rozeszli się do domów."; }
             else if (page == 2)
             {
                 title = "Epilog";
-                if (pl is "PMVeteran") body = "WETERAN. Wśród popiołu znajduje swój stary numer z plakietki, który Pasterz liczył od dziesięciu lat. Brakowało go w jego księdze. Teraz po raz pierwszy od wojny nie słyszy w głowie rozkazów. Siada przy oknie i patrzy, jak miasto znika we mgle."; 
-                else if (pl is "PMWitch") body = "WIEDŹMA. Pusty grób z jej imieniem na cmentarzu jest teraz zasypany. Babka, która uczyła ją igieł, odeszła spokojnie razem ze stadem. Wiedźma zabiera z katedry jedną świecę, która pali się zieloną flamą, i nie mówi nikomu, co z nią zrobi."; 
-                else if (pl is "PMPriest") body = "KSIĄDZ HERETYK. Pasterz był kiedyś jego biskupem i to on go wyklął za herezję. Teraz ksiądz klęka w pustej nawie i po raz pierwszy od lat odmawia modlitwę za zmarłych, nie za żywych. Nikt mu nie odpowiada, ale dzwon nie bije."; 
-                else body = "SZALONY PUSTELNIK. Żył na bagnach, bo tylko tam nie słyszał dzwonu. Teraz, gdy jest cicho, pierwszy raz od lat śmieje się głośno. Zabiera z ratusza zegar, którego tarcza idzie do tyłu, i wraca w trzciny. Mówi, że jeszcze się przyda.";
+                if (pl is "PMVeteran") body = "WETERAN. W popiele odnajduje własny numer z nieśmiertelnika, który Pasterz rachował od dziesięciu lat. Tylko jego brakowało w księdze. Pierwszy raz od wojny nie słyszy w głowie rozkazów. Siada przy oknie i patrzy, jak miasteczko tonie we mgle."; 
+                else if (pl is "PMWitch") body = "WIEDŹMA. Pustą mogiłę z jej imieniem na cmentarzu wreszcie zasypano. Babka, co uczyła ją igieł, odeszła cicho razem ze stadem. Wiedźma zabiera z katedry jedną świecę o zielonym płomieniu i nikomu nie zdradza, po co."; 
+                else if (pl is "PMPriest") body = "KSIĄDZ HERETYK. Pasterz był niegdyś jego biskupem — to on obłożył go klątwą za herezję. Dziś ksiądz klęka w pustej nawie i pierwszy raz od lat modli się za umarłych, nie za żywych. Nikt nie wtóruje, lecz dzwon milczy."; 
+                else body = "SZALONY PUSTELNIK. Krył się w moczarach, bo tylko tam nie sięgał dzwon. Gdy wreszcie zapanowała cisza, pierwszy raz od lat wybucha śmiechem. Zabiera z ratusza zegar idący wspak i wraca w sitowie. Powiada, że jeszcze się przyda.";
             }
-            else { title = "Koniec rozdziału drugiego"; body = "Na peronie stoi pociąg z zapalonymi światłami. W oknie ostatniego wagonu siedzi ktoś w mundurze konduktora, choć konduktora zabiliście pierwszej nocy. Unosi zegarek i uśmiecha się. Gdzieś daleko ktoś gwiżdże, ale to nie jest wasz pociąg. Naciśnij Esc, aby wrócić do menu."; }
+            else { title = "Koniec rozdziału drugiego"; body = "Na peronie czeka pociąg o rozświetlonych oknach. W ostatnim wagonie siedzi ktoś w mundurze konduktora, choć pierwszego ubiliście pierwszej nocy. Unosi zegarek i uśmiecha się krzywo. Gdzieś w oddali gwiżdże lokomotywa, lecz to nie wasz kurs. Naciśnij Esc, aby wrócić do menu."; }
         }
-        else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za wami, a razem z nimi cisza, w której można było udawać, że to sen. Peron jest pusty, ale zegar na ścianie idzie wstecz. Nastawnia jest zamknięta od środka, a klucz ma ktoś, kto bardzo nie chce was wypuścić."; }
-        else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za stacją zaczyna się cmentarz, na którym nie ma ani jednego świeżego grobu. Z kaplic dochodzi bicie dzwonów, choć nikt ich nie rusza. Pierwszą pieczęć pilnuje grabarz, który kopie od wieków."; }
-        else if (level.mapname ~== "MAP11") { img = "graphics/intro12.png"; title = "Popielna Msza"; body = "Za ołtarzem schody prowadzą w dół, do kaplicy, której nie ma na żadnym planie. Na środku stoi Szary Pasterz, a wokół niego stado, które przez dziesięć lat czekało na swoją mszę. Pasterz liczy owce, a wy jesteście ostatnimi, których mu brakowało. Trzy pieczęcie są złamane, więc tory są wolne, ale msza trwa, dopóki on stoi."; }
-        else if (level.mapname ~== "MAP10") { img = "graphics/intro11.png"; title = "Katedra Popielna"; body = "Schody z katakumb wychodzą wprost do nawy. Ławki są pełne ludzi, którzy czekają na mszę od dziesięciu lat. Pasterz był tu kiedyś proboszczem. Nad wszystkim wisi dzwon, a ten, kto go rozkołysze, rozpocznie Popielną Mszę."; }
-        else if (level.mapname ~== "MAP09") { img = "graphics/intro10.png"; title = "Katakumby pod katedrą"; body = "Pod szpitalem jest szyb windy, którego nie ma na żadnym planie. Zjeżdża głębiej, niż sięga fundament każdego domu. Tam, gdzie się kończy, są korytarze z kości, w których ktoś zapisuje imiona wszystkich, którzy tu przyjechali. Przy waszych stoi już data."; }
-        else if (level.mapname ~== "MAP08") { img = "graphics/intro9.png"; title = "Szpital Świętego Łazarza"; body = "Burmistrz miał rację w jednym: ci, którzy przeżyli pociąg, nie przeżyją długo, jeśli ktoś ich nie złata. W szpitalu za ratuszem pali się światło w każdym oknie. Doktor Łazarz przyjmuje wszystkich i nikogo nie wypisuje."; }
-        else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Tory drgnęły, a za mokradłami otworzyła się brama miasteczka. Latarnie palą się same, a w oknach stoją ludzie, którzy nie oddychają. Burmistrz czeka w ratuszu. W 1918 podpisał ugodę z Pasterzem: miasto dostanie swoich zmarłych z frontu, jeśli co noc przyjedzie ktoś z pociągu. Teraz tych ludzi nazywa gośćmi."; }
-        else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć zatonęła razem z posterunkiem zwrotniczego. Woda stoi tu od 1923, a utopieni nadal czekają na pociąg. Nad semaforem pali się czerwone światło. Zawiadowca jeszcze nie skończył służby."; }
-        else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Pieczęć grabarza ma wasze imię wyryte w metalu. Drugą trzyma właściciel zakładu pogrzebowego, który podobno nigdy nie pochował nikogo, kto nie chciał zostać. W oknach pali się światło."; }
-        else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg do granicy. Czworo obcych, którzy nie zamienili ze sobą ani słowa. Gdzieś po północy wszyscy zasypiacie w tej samej chwili."; }
-        else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Pociąg stoi w miasteczku, którego nie ma na żadnej mapie. Pozostali pasażerowie idą w procesji z pochodniami w stronę katedry. Niektórzy wrócili. Inni."; }
-        else if (page == 3) { img = "graphics/intro3.png"; title = "Popielna Msza"; body = "Kult Szarego Pasterza zamknął tory trzema pieczęciami, żeby żaden pociąg nie odjechał. Ten stanął dziś, bo jedziecie nim wy: czworo z biletami wystawionymi dziesięć lat temu, których nikt nigdy nie skasował. Przejdź przez wagony i dostań się do nastawni."; }
+        else if (level.mapname ~== "MAP02") { img = "graphics/intro4.png"; title = "Stacja bez nazwy"; body = "Wagony zostały za plecami, a z nimi cisza pozwalająca udawać, że to tylko majak. Peron pusty, lecz zegar na ścianie cofa czas. Nastawnia zaryglowana od wewnątrz, a klucz dzierży ktoś, kto ani myśli was wypuścić."; }
+        else if (level.mapname ~== "MAP04") { img = "graphics/intro5.png"; title = "Cmentarz przy torach"; body = "Za dworcem rozciąga się cmentarz bez jednej świeżej mogiły. Z kaplic bije dzwon, choć nikt nie ciągnie za sznur. Pierwszej pieczęci strzeże grabarz, co kopie od stuleci."; }
+        else if (level.mapname ~== "MAP11") { img = "graphics/intro12.png"; title = "Popielna Msza"; body = "Za ołtarzem stopnie schodzą ku kaplicy, której brak na każdym planie. Pośrodku trwa Szary Pasterz, otoczony stadem czekającym od dekady na swoją liturgię. Pasterz rachuje owce, a wy jesteście ostatnimi, jakich mu brakło. Trzy pieczęcie pękły i tory wolne, lecz msza potrwa, dopóki on stoi."; }
+        else if (level.mapname ~== "MAP10") { img = "graphics/intro11.png"; title = "Katedra Popielna"; body = "Schody z katakumb wiodą prosto do nawy. Ławki zapełniają ci, co od dziesięciu lat wyczekują mszy. Pasterz bywał tu proboszczem. Nad wszystkim wisi dzwon — ten, kto go rozkołysze, rozpocznie Popielną Mszę."; }
+        else if (level.mapname ~== "MAP09") { img = "graphics/intro10.png"; title = "Katakumby pod katedrą"; body = "Pod szpitalem ukryto szyb windy nieobecny na planach. Zstępuje głębiej niż fundamenty miasta. Na dnie ciągną się kościane korytarze, gdzie zapisują imiona wszystkich przybyłych. Przy waszych już widnieje data."; }
+        else if (level.mapname ~== "MAP08") { img = "graphics/intro9.png"; title = "Szpital Świętego Łazarza"; body = "Burmistrz miał rację w jednym: ocaleni z pociągu długo nie pociągną bez łatania. Za ratuszem płoną wszystkie okna lecznicy. Doktor Łazarz przyjmuje każdego i nie wypisuje nikogo."; }
+        else if (level.mapname ~== "MAP07") { img = "graphics/intro8.png"; title = "Rozdział II: Miasto Popiołów"; body = "Szyny zadrżały, a za bagnami rozwarła się brama miasta. Latarnie palą się same, w oknach tkwią ludzie bez tchu. Burmistrz oczekuje w ratuszu. W 1918 zawarł pakt z Pasterzem: miasto odzyska swoich z frontu, jeśli co noc wysiądzie ktoś z pociągu. Dziś zowie ich gośćmi."; }
+        else if (level.mapname ~== "MAP06") { img = "graphics/intro7.png"; title = "Mokradła"; body = "Trzecia pieczęć poszła pod wodę wraz z posterunkiem zwrotniczego. Bajoro stoi od 1923, a topielcy wciąż wypatrują składu. Nad semaforem jarzy się czerwień. Zawiadowca jeszcze nie skończył zmiany."; }
+        else if (level.mapname ~== "MAP05") { img = "graphics/intro6.png"; title = "Zakład Hollowaya"; body = "Na pieczęci grabarza wyryto wasze miano. Drugą chowa przedsiębiorca pogrzebowy, co podobno nigdy nie pogrzebał nikogo wbrew jego woli. W oknach płonie światło."; }
+        else if (page == 1) { img = "graphics/intro1.png"; title = "Rok 1928"; body = "Nocny pociąg ku granicy. Czworo obcych, co nie zamienili słowa. Tuż po północy wszyscy zapadacie w sen tej samej chwili."; }
+        else if (page == 2) { img = "graphics/intro2.png"; title = "Stacja, której nie ma"; body = "Budzi was cisza. Skład stoi w mieście nieznanym żadnej mapie. Reszta pasażerów idzie z pochodniami ku katedrze. Część wróciła. Reszta nie."; }
+        else if (page == 3) { img = "graphics/intro3.png"; title = "Popielna Msza"; body = "Kult Szarego Pasterza opieczętował tory trzema pieczęciami, by nic stąd nie uszło. Ten skład stanął dziś dla was: czworga z biletami sprzed dziesięciu lat, nigdy nie skasowanymi. Przebijcie się przez wagony aż do nastawni."; }
         else
         {
             title = "Twoja postać";
-            if (pl is "PMVeteran") { img = "graphics/card1.png"; body = "WETERAN. Bagnet i obrzyn. Zdolność: Okopowy szał (mniejsze obrażenia i szybszy ostrzał)."; }
-            else if (pl is "PMWitch") { img = "graphics/card2.png"; body = "WIEDŹMA. Sierp i silna magia. Zdolność: Przejęcie umysłu (wyceluj we wroga)."; }
-            else if (pl is "PMPriest") { img = "graphics/card3.png"; body = "KSIĄDZ HERETYK. Żelazny krzyż i święty ogień. Zdolność: Krąg ognia, który leczy za zabitych."; }
+            if (pl is "PMVeteran") { img = "graphics/card1.png"; body = "WETERAN. Bagnet i obrzyn. Zdolność: Okopowy szał (twardsza skóra, szybszy ogień)."; }
+            else if (pl is "PMWitch") { img = "graphics/card2.png"; body = "WIEDŹMA. Sierp i sroga magia. Zdolność: Przejęcie umysłu (wyceluj we wroga)."; }
+            else if (pl is "PMPriest") { img = "graphics/card3.png"; body = "KSIĄDZ HERETYK. Żelazny krzyż i święty ogień. Zdolność: Krąg ognia, co leczy za ubitych."; }
             else { img = "graphics/card4.png"; body = "SZALONY PUSTELNIK. Widły i samopał. Zdolność: Obłęd (podwójne obrażenia)."; }
         }
         if (noteBody != "") { img = "graphics/intro3.png"; title = noteTitle; body = noteBody; }
@@ -1736,9 +1736,9 @@ class PMHandler : EventHandler
         BrokenLines lines = newsmallfont.BreakLines(body, 440);
         for (int i = 0; i < lines.Count(); i++) Text(newsmallfont, Font.CR_WHITE, 248 + i * 15, lines.StringAt(i));
         if (page == pages && level.mapname ~== "MAP01" && noteBody == "")
-            Text(newsmallfont, Font.CR_GOLD, 340, "F: magia    G: zdolność    PPM: atak alternatywny    Drzwi: podejdź do nich");
+            Text(newsmallfont, Font.CR_GOLD, 340, "F: magia    G: zdolność    PPM: cios alt.    Drzwi: podejdź");
         if (!(level.mapname ~== "MAP03" && page == pages))
-            Text(newsmallfont, Font.CR_DARKGRAY, 376, "Dowolny przycisk: dalej");
+            Text(newsmallfont, Font.CR_DARKGRAY, 376, "Dowolny klawisz: dalej");
     }
 
     // Dłoń rysowana pod paskiem stanu, żeby nie zasłaniała liczb.
@@ -1774,7 +1774,7 @@ class PMHandler : EventHandler
         if (level.mapname ~== "MAP04")
         {
             String goal = String.Format("Dzwony w kaplicach: %d / 3", bells);
-            if (bells >= 3) goal = "Krypta otwarta: aleja, na wschód";
+            if (bells >= 3) goal = "Krypta otwarta: aleja, wschód";
             if (arenaTag) goal = "Pokonaj Grabarza";
             Screen.DrawText(newsmallfont, Font.CR_WHITE, (640 - newsmallfont.StringWidth(goal)) / 2, 24, goal,
                 DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);

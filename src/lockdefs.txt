@@ -2,15 +2,15 @@ CLEARLOCKS
 LOCK 1
 {
     PMKey
-    Message "Zamknięte. Potrzebny żelazny klucz."
+    Message "Zamknięte. Trzeba żelaznego klucza."
 }
 LOCK 2
 {
     PMBoneKey
-    Message "Zamknięte. Zamek w kształcie czaszki: potrzebny kościany klucz."
+    Message "Zamknięte. Zamek jak czaszka: trzeba kościanego klucza."
 }
 LOCK 3
 {
     PMBrassKey
-    Message "Zamknięte. Potrzebny klucz dzwonnika."
+    Message "Zamknięte. Trzeba klucza dzwonnika."
 }
