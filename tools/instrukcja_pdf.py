@@ -227,7 +227,7 @@ for t in ['Zacznij od zwiadu: większość poziomów ma 2–3 sekrety w niszach,
           'Stuknij „Użyj” przy każdej kartce. To często jedyna wskazówka do zagadki.',
           'Gra aktualizuje się sama przy uruchomieniu, jeśli masz internet.']:
     story.append(Paragraph('• ' + t, sty('li2', leftIndent=10, firstLineIndent=-8, spaceAfter=4)))
-story += [Spacer(1, 10 * mm), Paragraph('Powodzenia. Miasto czeka.', CEN), Spacer(1, 4 * mm), Paragraph('Stworzył: Grzesiek Ścibior Testy: Tymon Chrobak.', CEN)]
+story += [Spacer(1, 10 * mm), Paragraph('Powodzenia. Miasto czeka.', CEN), Spacer(1, 4 * mm), Paragraph('Stworzył: Grzesiek Ścibior. Testy: Tymon Chrobak.', CEN)]
 
 doc = BaseDocTemplate(OUT, pagesize=A4, title='Popielna Msza: instrukcja', author='Popielna Msza')
 fr = Frame(20 * mm, 20 * mm, W - 40 * mm, H - 40 * mm, id='f', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
