@@ -9,7 +9,7 @@ ListMenu "MainMenu"
     TextItem "Zapisz grę", "z", "SaveGameMenu"
     TextItem "Opcje", "o", "OptionsMenu"
     TextItem "Wyjście", "q", "QuitMenu"
-    StaticTextCentered 160, 184, "Stworzył Grzesik Ścibior  |  Testy: Tymon Chrobak", "Gold"
+    StaticTextCentered 160, 184, "Stworzył: Grzesiek Ścibior  |  Testy: Tymon Chrobak", "Gold"
 }
 
 ListMenu "PlayerclassMenu"
