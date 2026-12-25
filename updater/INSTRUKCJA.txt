@@ -255,3 +255,5 @@ czy bossowie sa za latwi albo za trudni, czy cos sie zacina albo wyglada
 dziwnie. Najlepiej napisz, na ktorym poziomie i w ktorym miejscu.
 
 Pelna instrukcja z grafikami (PDF): plik Popielna_Msza_instrukcja.pdf w tym folderze. Pobiera sie i odswieza sam przy starcie gry.
+
+Ikona gry: PopielnaMsza.ico (Windows, skrot na pulpicie tworzy sie sam przy pierwszym starcie) i PopielnaMsza_ikona.png (Steam / Bazzite: Wlasciwosci gry -> ustaw ikone).

@@ -30,6 +30,19 @@ try {
 } catch { Write-Host "Blad pobierania: $_" }
 Remove-Item pobrane.zip, rozpakowane -Recurse -Force -ErrorAction SilentlyContinue
 
+# skrót na pulpicie z ikoną gry (raz)
+try {
+    $lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Popielna Msza.lnk'
+    if ((Test-Path 'PopielnaMsza.ico') -and -not (Test-Path $lnk)) {
+        $ws = New-Object -ComObject WScript.Shell
+        $sc = $ws.CreateShortcut($lnk)
+        $sc.TargetPath = Join-Path $dir 'PopielnaMsza_Windows.bat'
+        $sc.WorkingDirectory = $dir
+        $sc.IconLocation = (Join-Path $dir 'PopielnaMsza.ico')
+        $sc.WindowStyle = 7
+        $sc.Save()
+    }
+} catch { }
 try {
     Invoke-WebRequest "$base/version.txt" -OutFile version.tmp -UseBasicParsing -TimeoutSec 20
     $ver, $sum = (Get-Content version.tmp -Raw).Trim() -split '\s+'
