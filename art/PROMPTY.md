@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 134 z 136. Brakuje: kołkownica (nr 122, do poprawy), tex_kafle (135), tex_podloga_szpital (136)
+> Stan prac: zrealizowane 135 z 136. Brakuje: tex_kafle (135)
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1114,7 +1114,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 ## 122. bron_kolkownica.png
 
-**Status: BRAK** (do ponownego wygenerowania: poprzednia wersja była z góry i zajmowała pół ekranu)
+**Status: ZREALIZOWANE**
 
 
 ```text
@@ -1249,7 +1249,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 136. tex_podloga_szpital.png
 
-**Status: BRAK** (zapisz jako JPEG lub PNG, nazwa dokładnie tex_podloga_szpital)
+**Status: ZREALIZOWANE**
 
 
 ```text
