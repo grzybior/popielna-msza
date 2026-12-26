@@ -1430,6 +1430,27 @@ class PMHandler : EventHandler
             while (a = Actor(it.Next())) if (a.bBoss && a.health > 0) { Console.Printf("PMKILL %s", a.GetClassName()); a.DamageMobj(players[e.Player].mo, players[e.Player].mo, a.health + 10000, "Normal", DMG_FORCED); }
             return;
         }
+        if (e.Name == "pm_dev")      // tryb deweloperski: klawisz Home lub konsola `netevent pm_dev`
+        {
+            let pm = players[e.Player].mo; if (!pm) return;
+            bool on = !(players[e.Player].cheats & CF_GODMODE);
+            if (on)
+            {
+                players[e.Player].cheats |= CF_GODMODE;
+                foreach (cls : AllClasses)
+                {
+                    String nm = cls.GetClassName();
+                    if (nm.Left(2) != "PM") continue;
+                    if (cls is "Weapon" && nm != "PMWeapon") pm.GiveInventory(cls.GetClassName(), 1);
+                    else if (cls is "Ammo") { let am = GetDefaultByType((class<Ammo>)(cls)); if (am) pm.GiveInventory(cls.GetClassName(), am.MaxAmount); }
+                }
+                pm.GiveInventory("PMKey", 1); pm.GiveInventory("PMBoneKey", 1); pm.GiveInventory("PMBrassKey", 1);
+                pm.A_SetHealth(pm.GetMaxHealth(true));
+                Console.Printf("\cdTRYB DEWELOPERSKI: nieśmiertelność, wszystkie bronie, amunicja i klucze (Home wyłącza nieśmiertelność)");
+            }
+            else { players[e.Player].cheats &= ~CF_GODMODE; Console.Printf("\cgTRYB DEWELOPERSKI: nieśmiertelność wyłączona"); }
+            return;
+        }
         if (e.Name == "pm_dbg_god") { players[e.Player].cheats |= CF_GODMODE | CF_NOTARGET; return; }
         if (e.Name == "pm_dbg_stat")
         {

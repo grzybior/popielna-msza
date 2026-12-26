@@ -22,6 +22,7 @@ for s in "$ROOT"/ci/scen/*.cfg; do
         katedra_drzwi) EXTRA=(+set playerclass Weteran +map MAP10) ;;
         qsave) EXTRA=(+set playerclass Weteran +map MAP02) ;;
         dyn2) EXTRA=(+set playerclass Weteran +map MAP02) ;;
+        dev) EXTRA=(+set playerclass Pustelnik +map MAP02) ;;
         gate) EXTRA=(+set playerclass Weteran +map MAP04) ;;
         dyn) EXTRA=(+set playerclass Weteran +map MAP01) ;;
         drzwi2) EXTRA=(+set playerclass Weteran +map MAP02) ;;
