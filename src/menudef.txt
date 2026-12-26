@@ -10,7 +10,8 @@ ListMenu "MainMenu"
     TextItem "Opcje", "o", "OptionsMenu"
     TextItem "Wyjście", "q", "QuitMenu"
     Font "SmallFont", "Gold"
-    StaticTextCentered 160, 186, "Testy: Tymek Chrobak, Miłosz Pawlak, Zosia Ścibior, Emilka Pawlak", "Gold"
+    StaticTextCentered 160, 179, "Testy: Tymek Chrobak, Miłosz Pawlak,", "Gold"
+    StaticTextCentered 160, 188, "Zosia Ścibior, Emilka Pawlak", "Gold"
 }
 
 ListMenu "PlayerclassMenu"

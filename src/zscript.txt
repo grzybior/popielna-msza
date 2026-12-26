@@ -1440,10 +1440,10 @@ class PMHandler : EventHandler
                 foreach (cls : AllClasses)
                 {
                     String nm = cls.GetClassName();
-                    if (nm.Left(2) != "PM") continue;
-                    if (cls is "Weapon" && nm != "PMWeapon" && nm != "PMMelee") pm.GiveInventory(cls.GetClassName(), 1);
-                    else if (cls is "Ammo") { let am = GetDefaultByType((class<Ammo>)(cls)); if (am) pm.GiveInventory(cls.GetClassName(), am.MaxAmount); }
+                    if (nm.Left(2) == "PM" && cls is "Weapon" && nm != "PMWeapon" && nm != "PMMelee") pm.GiveInventory(nm, 1);
                 }
+                pm.GiveInventory("PMRounds", 36); pm.GiveInventory("PMShells", 24); pm.GiveInventory("PMOil", 100);
+                pm.GiveInventory("PMDynaAmmo", 10); pm.GiveInventory("PMMana", 100);
                 pm.GiveInventory("PMKey", 1); pm.GiveInventory("PMBoneKey", 1); pm.GiveInventory("PMBrassKey", 1);
                 pm.A_SetHealth(pm.GetMaxHealth(true));
                 Console.Printf("\cdTRYB DEWELOPERSKI: nieśmiertelność, wszystkie bronie, amunicja i klucze (Home wyłącza nieśmiertelność)");
