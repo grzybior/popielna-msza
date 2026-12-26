@@ -1,3 +1,4 @@
-stacja_w
-cm_exit
-grabarz
+sekrety_Weteran
+sekrety_Wiedzma
+sekrety_Ksiadz
+sekrety_Pustelnik

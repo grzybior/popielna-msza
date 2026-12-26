@@ -138,10 +138,30 @@ class Map:
     def write(self, name):
         S, R = self.sectors, self.rects
         import json, os
+        for d in list(R):      # skrzynia / ławka tuż przed drzwiami zastawia wejście: takie bloki usuwamy
+            if S[d[4]]['kind'] not in DOORS or S[d[4]]['side'] is not None: continue
+            hz = (d[2] - d[0]) > (d[3] - d[1])       # drzwi w poziomie (ściana wzdłuż x), przejście wzdłuż y
+            for b in list(R):
+                sb = S[b[4]]
+                if not (sb['side'] and sb['floor'] > 24): continue
+                lat = (b[0] < d[2] + 48 and b[2] > d[0] - 48) if hz else (b[1] < d[3] + 48 and b[3] > d[1] - 48)
+                fr = (b[1] < d[3] + 80 and b[3] > d[1] - 80) if hz else (b[0] < d[2] + 80 and b[2] > d[0] - 80)
+                if lat and fr:
+                    print('blok przy drzwiach usuniety', name, d[:4], b[:4], sb['side']); R.remove(b)
+        sd = []
+        for d in R:      # tajne drzwi: punkt stania po stronie jawnej i kierunek patrzenia (do testow CI)
+            if S[d[4]]['kind'] != 'secret' or S[d[4]]['side'] is not None: continue
+            hz = (d[2] - d[0]) > (d[3] - d[1]); cx, cy = (d[0] + d[2]) // 2, (d[1] + d[3]) // 2
+            for sgn in (-1, 1):
+                px, py = (cx, cy + sgn * 40) if hz else (cx + sgn * 40, cy)
+                sec = self.sector_at(px, py)
+                if sec and sec['kind'] not in DOORS and not sec['secret']:
+                    ang = (90 if sgn < 0 else 270) if hz else (0 if sgn < 0 else 180)
+                    sd.append([px, py, ang]); break
         ex = [r for r in R if self.exit_x is not None and r[2] == self.exit_x]
         try: D = json.load(open('tmp_mapdata.json'))
         except Exception: D = {}
-        D[name] = dict(things=[list(t[:5]) + [list(t[5])] for t in self.things], exit=[self.exit_x - 48, (ex[0][1] + ex[0][3]) // 2] if ex else None)
+        D[name] = dict(things=[list(t[:5]) + [list(t[5])] for t in self.things], sdoors=sd, nsec=sum(1 for q in S if q['secret']), exit=[self.exit_x - 48, (ex[0][1] + ex[0][3]) // 2] if ex else None)
         json.dump(D, open('tmp_mapdata.json', 'w'))
         xs = sorted({v for r in R for v in (r[0], r[2])}); ys = sorted({v for r in R for v in (r[1], r[3])})
         def cell(i, j):

@@ -73,16 +73,16 @@ Single shot of a crude homemade smoothbore gun: dull wide boom, wooden rattle, h
 ```
 ### 4. strzal_tommy
 
-**Status: ZREALIZOWANE**
+**Status: BRAK** (do ponownego wygenerowania: poprzedni był za cichy i bez basu)
 
 
 - **Co to jest:** Pojedynczy strzał tommy guna (będzie odtwarzany w serii)
 - **Długość:** 0,25-0,4 s
 - **Format pliku:** `strzal_tommy.wav` (lub .ogg / .mp3)
-- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 80% (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Sprawdź, czy w pliku jest tylko jeden strzał; jeśli są dwa, utnij po pierwszym. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
+- **Narzędzie i ustawienia:** **ElevenLabs, zakładka Sound Effects.** Duration: 0,5 s (ustaw ręcznie, nie zostawiaj Auto). Prompt influence: 80%; po wygenerowaniu podbij głośność (normalizacja do -1 dB) i dodaj +6 dB basu w equalizerze, jeśli nadal jest cichy (wysoko, bo to ma być dokładnie ten dźwięk). Loop: wyłączony. Wygeneruj 3-4 warianty, wybierz najlepszy. Sprawdź, czy w pliku jest tylko jeden strzał; jeśli są dwa, utnij po pierwszym. Zapis: WAV, jeśli plan na to pozwala, inaczej MP3.
 
 ```text
-Single round of a Thompson submachine gun: tight sharp crack with a short metallic clack of the bolt. Dry, no tail, so it can repeat rapidly. Starts instantly at full volume, no silence before it, about 0.3 seconds, one shot only, no echo, no voice, no music.
+Single round of a Thompson submachine gun, loud and punchy: deep heavy low-frequency thump with a strong sub-bass body, then a sharp loud crack and a short metallic bolt clack. Big, fat, powerful, close-up, mastered loud and compressed. Dry, short tail, so it can repeat rapidly. Starts instantly at full volume, about 0.3 seconds, one shot only, no voice, no music.
 ```
 ### 5. strzal_wrog
 

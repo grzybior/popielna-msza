@@ -1404,6 +1404,12 @@ class PMHandler : EventHandler
             }
             return;
         }
+        if (e.Name == "pm_dbg_god") { players[e.Player].cheats |= CF_GODMODE | CF_NOTARGET; return; }
+        if (e.Name == "pm_dbg_stat")
+        {
+            Console.Printf("PMSTAT %s secrets %d/%d kills %d/%d items %d/%d", level.mapname, level.found_secrets, level.total_secrets, level.killed_monsters, level.total_monsters, level.found_items, level.total_items);
+            return;
+        }
         if (e.Name == "pm_dbg_east") { let dp = players[e.Player].mo; if (dp) dp.A_SetAngle(0); return; }
         if (e.Name == "pm_dbg_ang") { let dp = players[e.Player].mo; if (dp) dp.A_SetAngle(e.Args[0]); return; }
         if (e.Name == "pm_dbg_upg")
@@ -1797,7 +1803,7 @@ class PMHandler : EventHandler
             String goal = String.Format("Dzwony w kaplicach: %d / 3", bells);
             if (bells >= 3) goal = "Krypta otwarta: aleja, wschód";
             if (arenaTag) goal = "Pokonaj Grabarza";
-            Screen.DrawText(newsmallfont, Font.CR_WHITE, (640 - newsmallfont.StringWidth(goal)) / 2, 24, goal,
+            Screen.DrawText(newsmallfont, Font.CR_WHITE, (640 - newsmallfont.StringWidth(goal)) / 2, 40, goal,
                 DTA_VirtualWidth, 640, DTA_VirtualHeight, 400);
         }
         String s = wait > 0 ? String.Format("Zdolność za %d s", wait) : "G: zdolność gotowa";
