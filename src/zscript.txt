@@ -1411,6 +1411,12 @@ class PMHandler : EventHandler
             }
             return;
         }
+        if (e.Name == "pm_dbg_killboss")
+        {
+            let it = ThinkerIterator.Create("Actor"); Actor a;
+            while (a = Actor(it.Next())) if (a.bBoss && a.health > 0) { Console.Printf("PMKILL %s", a.GetClassName()); a.DamageMobj(players[e.Player].mo, players[e.Player].mo, a.health + 10000, "Normal", DMG_FORCED); }
+            return;
+        }
         if (e.Name == "pm_dbg_god") { players[e.Player].cheats |= CF_GODMODE | CF_NOTARGET; return; }
         if (e.Name == "pm_dbg_stat")
         {
