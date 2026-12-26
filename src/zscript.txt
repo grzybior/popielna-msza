@@ -1441,7 +1441,7 @@ class PMHandler : EventHandler
                 {
                     String nm = cls.GetClassName();
                     if (nm.Left(2) != "PM") continue;
-                    if (cls is "Weapon" && nm != "PMWeapon") pm.GiveInventory(cls.GetClassName(), 1);
+                    if (cls is "Weapon" && nm != "PMWeapon" && nm != "PMMelee") pm.GiveInventory(cls.GetClassName(), 1);
                     else if (cls is "Ammo") { let am = GetDefaultByType((class<Ammo>)(cls)); if (am) pm.GiveInventory(cls.GetClassName(), am.MaxAmount); }
                 }
                 pm.GiveInventory("PMKey", 1); pm.GiveInventory("PMBoneKey", 1); pm.GiveInventory("PMBrassKey", 1);
