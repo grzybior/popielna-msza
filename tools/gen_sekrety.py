@@ -8,6 +8,6 @@ for cls in ('Weteran', 'Wiedzma', 'Ksiadz', 'Pustelnik'):
         c = ['wait 350'] + ['netevent pm_next', 'wait 6'] * 5 + ['wait 20', 'netevent pm_dbg_god', 'wait 5', 'netevent pm_dbg_stat']
         for x, y, a in D[mp]['sdoors']:
             c += [f'warp {x} {y}', f'netevent pm_dbg_ang {a}', 'wait 10', '+use', 'wait 4', '-use', 'wait 50', '+forward', 'wait 55', '-forward', 'wait 8']
-        c += ['netevent pm_dbg_stat', 'quit']
+        c += ['wait 5', 'netevent pm_dbg_stat', 'wait 10', 'quit']
         open(f'ci/scen/sekrety_{cls}_{mp}.cfg', 'w').write('; '.join(c) + '\n')
 print(maps, {m: (len(D[m]['sdoors']), D[m]['nsec']) for m in maps})
