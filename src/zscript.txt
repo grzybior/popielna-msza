@@ -535,7 +535,7 @@ class PMPassenger : PMCultist
 }
 class PMConductor : PMCultist
 {
-    Default { Health 450; GibHealth 1000; Scale 1.3; Speed 8; PainChance 40; Obituary "%o jechał bez biletu."; +BOSS; }
+    Default { Health 450; GibHealth 1000; Scale 1.3; Speed 8; PainChance 40; Tag "Konduktor"; Obituary "%o jechał bez biletu."; +BOSS; }
     States
     {
     Spawn: KOND AB 10 A_Look; Loop;
@@ -1407,6 +1407,7 @@ class PMHandler : EventHandler
         if (e.Name == "pm_dbg_god") { players[e.Player].cheats |= CF_GODMODE | CF_NOTARGET; return; }
         if (e.Name == "pm_dbg_stat")
         {
+            Console.Printf("PMDYN weapon=%d ammo=%d", players[e.Player].mo.CountInv("PMDynamite"), players[e.Player].mo.CountInv("PMDynaAmmo"));
             Console.Printf("PMSTAT %s secrets %d/%d kills %d/%d items %d/%d", level.mapname, level.found_secrets, level.total_secrets, level.killed_monsters, level.total_monsters, level.found_items, level.total_items);
             return;
         }
