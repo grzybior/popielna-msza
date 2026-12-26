@@ -162,6 +162,18 @@ class PMBrassKey : Key
 }
 class PMDynaAmmo : Ammo
 {
+    override bool TryPickup(in out Actor toucher)
+    {
+        bool r = Super.TryPickup(toucher);
+        if (r && toucher.player && toucher.CountInv("PMDynamite") == 0)    // laski bez broni: dajemy też wyrzutnię i bierzemy ją do ręki
+        {
+            int n = toucher.CountInv("PMDynaAmmo");
+            toucher.GiveInventory("PMDynamite", 1);
+            toucher.TakeInventory("PMDynaAmmo", toucher.CountInv("PMDynaAmmo") - n);
+            let w = Weapon(toucher.FindInventory("PMDynamite")); if (w) toucher.player.PendingWeapon = w;
+        }
+        return r;
+    }
     Default { Inventory.Amount 3; Inventory.MaxAmount 10; Ammo.BackpackAmount 3; Ammo.BackpackMaxAmount 20; Inventory.PickupMessage "Laski dynamitu"; }
     States { Spawn: PDYP A -1; Stop; }
 }
@@ -961,7 +973,7 @@ class PMOssuary : PMBoss2
 // Szary Pasterz: finałowy boss. Wachlarz kości, fala uderzeniowa, teleport za plecy gracza i przywoływanie sług.
 class PMShepherd : PMBoss2
 {
-    Default { Health 3200; Height 112; Tag "Szary Pasterz"; Obituary "%o dołączył do stada."; }
+    Default { Health 5500; Height 112; Tag "Szary Pasterz"; Obituary "%o dołączył do stada."; }
     action void PM_Fan()
     {
         A_StartSound("pm/shot_blunder", CHAN_WEAPON);
