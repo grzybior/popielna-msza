@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 135 z 136. Brakuje: tex_kafle (135)
+> Stan prac: zrealizowane 136 z 136. Brakuje: nic
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1240,7 +1240,7 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ## 135. tex_kafle.png
 
-**Status: BRAK** (zapisz jako JPEG lub PNG, nazwa dokładnie tex_kafle)
+**Status: ZREALIZOWANE**
 
 
 ```text
