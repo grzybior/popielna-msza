@@ -1,7 +1,7 @@
 # Zestawienie: ile zdrowia mają wrogowie na mapie vs ile amunicji i apteczek jest do zebrania (poziom trudności = numer 2,3,4).
 import json
 D = json.load(open('tmp_mapdata.json'))
-FOE = {15000: ('kultysta', 50), 15004: ('pasażer', 40), 15005: ('konduktor', 450), 15009: ('wisielec', 70), 15010: ('pies', 35), 15011: ('grabarz', 900), 15028: ('rzeźnik', 800),
+FOE = {15000: ('kultysta', 50), 15004: ('pasażer', 40), 15005: ('konduktor', 450), 15009: ('wisielec', 70), 15010: ('pies', 35), 15011: ('grabarz', 1800), 15028: ('rzeźnik', 800),
        15035: ('topielec', 110), 15036: ('zawiadowca', 1400), 15037: ('płaczka', 60), 15038: ('mimik', 130), 15039: ('cień', 55), 15040: ('chirurg', 120), 15041: ('dzwonnik', 1500),
        15042: ('burmistrz', 1100), 15043: ('doktor', 1300), 15044: ('kościotrup', 70), 15045: ('kolos', 1700), 15046: ('pasterz', 3200)}
 SPOTS = [15000, 15004, 15005, 15009, 15010, 15011, 15028, 15035, 15036, 15037, 15038, 15039, 15040, 15041, 15042, 15043, 15044, 15045, 15046]

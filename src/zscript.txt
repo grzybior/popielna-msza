@@ -601,7 +601,7 @@ class PMClod : Actor
 class PMGravedigger : PMCultist
 {
     bool called;
-    Default { Health 900; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 80; +BOSS; Tag "Grabarz"; Obituary "%o poszedł do piachu żywcem."; }
+    Default { Health 1800; GibHealth 5000; Radius 24; Height 80; Speed 8; PainChance 30; MeleeRange 80; +BOSS; Tag "Grabarz"; Obituary "%o poszedł do piachu żywcem."; }
     States
     {
     Spawn: GRAB AB 10 A_Look; Loop;

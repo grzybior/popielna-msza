@@ -73,7 +73,7 @@ Single shot of a crude homemade smoothbore gun: dull wide boom, wooden rattle, h
 ```
 ### 4. strzal_tommy
 
-**Status: BRAK** (do ponownego wygenerowania: poprzedni był za cichy i bez basu)
+**Status: ZREALIZOWANE** (do ponownego wygenerowania: poprzedni był za cichy i bez basu)
 
 
 - **Co to jest:** Pojedynczy strzał tommy guna (będzie odtwarzany w serii)

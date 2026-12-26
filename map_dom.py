@@ -48,8 +48,8 @@ items(CANDLES, [(1590, 190), (2030, 190), (2030, 450)]); items(MED, [(1600, 300)
 foes('k', [(1700, 330), (1980, 220)]); foes('p', [(1860, 420)]); foes('k', [(1640, 440)], NORMAL)
 wave(4, (1760, 340, 140), [('k', 1600, 200), ('p', 2020, 440), ('p', 1600, 440), ('k', 2020, 200, 0, HARD)], sight=False)
 m.door_x(2048, 288, 352, kind='secret', wall='PMWOOD')                      # sekret 3: sejf
-m.area(2128, 224, 2368, 416, 'room', 150, secret=True)
-items(FURY, [(2330, 320)]); items(MED, [(2170, 260), (2170, 380)]); items(DYNA, [(2250, 260), (2250, 380)]); items(ROUNDS, [(2330, 250), (2330, 390)])
+m.area(2128, 224, 2336, 416, 'room', 150, secret=True)
+items(FURY, [(2300, 320)]); items(MED, [(2170, 260), (2170, 380)]); items(DYNA, [(2250, 260), (2250, 380)]); items(ROUNDS, [(2300, 250), (2300, 390)])
 
 # ---- prosektorium ----
 m.door_y(480, 1760, 1824, wall='PMWOOD')

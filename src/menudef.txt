@@ -9,7 +9,8 @@ ListMenu "MainMenu"
     TextItem "Zapisz grę", "z", "SaveGameMenu"
     TextItem "Opcje", "o", "OptionsMenu"
     TextItem "Wyjście", "q", "QuitMenu"
-    StaticTextCentered 160, 184, "Testy: Tymek Chrobak, Miłosz Pawlak", "Gold"
+    Font "SmallFont", "Gold"
+    StaticTextCentered 160, 186, "Testy: Tymek Chrobak, Miłosz Pawlak, Zosia Ścibior, Emilka Pawlak", "Gold"
 }
 
 ListMenu "PlayerclassMenu"
@@ -29,4 +30,12 @@ ListMenu "SkillMenu"
     Font "NewSmallFont"
     Selector "M_SKULL1", -32, -5
     StaticTextCentered 160, 52, "Jak bardzo pragniesz przeżyć?"
+}
+
+OptionMenu "PMQuickLoad"
+{
+    Title "Wczytać szybki zapis (F5)?"
+    StaticText ""
+    SafeCommand "Tak, wczytaj szybki zapis", "load quick"
+    StaticText "Esc: wróć do gry"
 }
