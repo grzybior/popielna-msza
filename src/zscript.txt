@@ -1421,7 +1421,7 @@ class PMHandler : EventHandler
         if (e.Name == "pm_dbg_god") { players[e.Player].cheats |= CF_GODMODE | CF_NOTARGET; return; }
         if (e.Name == "pm_dbg_stat")
         {
-            Console.Printf("PMDYN weapon=%d ammo=%d", players[e.Player].mo.CountInv("PMDynamite"), players[e.Player].mo.CountInv("PMDynaAmmo"));
+            Console.Printf("PMDYN weapon=%d ammo=%d ready=%s", players[e.Player].mo.CountInv("PMDynamite"), players[e.Player].mo.CountInv("PMDynaAmmo"), players[e.Player].ReadyWeapon ? players[e.Player].ReadyWeapon.GetClassName() : "none");
             Console.Printf("PMSTAT %s secrets %d/%d kills %d/%d items %d/%d", level.mapname, level.found_secrets, level.total_secrets, level.killed_monsters, level.total_monsters, level.found_items, level.total_items);
             return;
         }
