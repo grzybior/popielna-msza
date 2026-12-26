@@ -1366,6 +1366,7 @@ class PMHandler : EventHandler
     {
         if (page <= 0 && e.Type == InputEvent.Type_KeyDown && players[consoleplayer].mo && players[consoleplayer].health <= 0
             && (e.KeyScan == 38 || e.KeyScan == InputEvent.Key_Pad_Y)) { Menu.SetMenu("LoadGameMenu"); return true; }
+        if (e.Type == InputEvent.Type_KeyDown && e.KeyScan == 64 && !(menuactive == Menu.OnNoPause || menuactive == Menu.On)) { Menu.SetMenu("PMQuickLoad"); return true; }   // F6: wczytanie z pytaniem
         if (page <= 0 && e.Type == InputEvent.Type_KeyDown && e.KeyScan == InputEvent.Key_Pad_Y) { EventHandler.SendNetworkEvent("pm_cast"); return true; }
         if (page <= 0 || e.Type != InputEvent.Type_KeyDown) return false;
         if (e.KeyScan == 1 || e.KeyScan == 41) return false; // Esc i konsola

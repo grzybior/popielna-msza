@@ -9,4 +9,3 @@ defaultbind enter +use
 defaultbind e +use
 defaultbind r pm_ability
 defaultbind F5 "save quick SZYBKI_ZAPIS_F5"
-defaultbind F6 "openmenu PMQuickLoad"
