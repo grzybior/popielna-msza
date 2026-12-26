@@ -119,7 +119,7 @@ def flat(name, im, artname):
     if a: hires('flat', name, a.resize((256, 256), Image.LANCZOS), 4)
     else: png(f'pk3/flats/{name}.png', im)
 
-texture('PMPERON', TEX_BRICK_FALLBACK if False else Image.new('RGB', (336, 144), (60, 40, 40)), 336, 144, 'tex_peron')
+texture('PMPERON', TEX_BRICK_FALLBACK if False else Image.new('RGB', (640, 200), (60, 40, 40)), 640, 200, 'tex_peron')
 texture('PMWOOD', wood(128, 128).crop((0, 40, 128, 128)), 128, 88, 'tex_drewno')
 win = wood(128, 128).crop((0, 40, 128, 128)); d = ImageDraw.Draw(win)
 d.rectangle((28, 12, 100, 54), fill=(16, 22, 38))
