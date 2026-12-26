@@ -1,3 +1,10 @@
-sekrety_Weteran_MAP09
 sekrety_Weteran_MAP01
+sekrety_Weteran_MAP02
+sekrety_Weteran_MAP04
+sekrety_Weteran_MAP05
+sekrety_Weteran_MAP06
+sekrety_Weteran_MAP07
 sekrety_Weteran_MAP08
+sekrety_Weteran_MAP09
+sekrety_Weteran_MAP10
+sekrety_Weteran_MAP11

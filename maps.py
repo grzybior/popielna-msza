@@ -161,7 +161,7 @@ class Map:
         ex = [r for r in R if self.exit_x is not None and r[2] == self.exit_x]
         try: D = json.load(open('tmp_mapdata.json'))
         except Exception: D = {}
-        D[name] = dict(things=[list(t[:5]) + [list(t[5])] for t in self.things], sdoors=sd, nsec=sum(1 for q in S if q['secret']), exit=[self.exit_x - 48, (ex[0][1] + ex[0][3]) // 2] if ex else None)
+        D[name] = dict(things=[list(t[:5]) + [list(t[5])] for t in self.things], sdoors=sd, ssec=[[(r[0]+r[2])//2, (r[1]+r[3])//2] for r in R if S[r[4]]['secret']], nsec=sum(1 for q in S if q['secret']), exit=[self.exit_x - 48, (ex[0][1] + ex[0][3]) // 2] if ex else None)
         json.dump(D, open('tmp_mapdata.json', 'w'))
         xs = sorted({v for r in R for v in (r[0], r[2])}); ys = sorted({v for r in R for v in (r[1], r[3])})
         def cell(i, j):
