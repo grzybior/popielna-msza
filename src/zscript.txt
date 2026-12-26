@@ -339,6 +339,13 @@ class PMDynamite : PMWeapon
         Weapon.AmmoType2 "PMDynaAmmo"; Weapon.AmmoUse2 1;
         Inventory.PickupMessage "Dynamit! (klawisz 5)"; +WEAPON.NOAUTOFIRE; +WEAPON.EXPLOSIVE;
     }
+    override bool TryPickup(in out Actor toucher)
+    {
+        bool had = toucher.CountInv("PMDynamite") > 0;
+        bool r = Super.TryPickup(toucher);
+        if (r && !had && toucher.player) { let w = Weapon(toucher.FindInventory("PMDynamite")); if (w) toucher.player.PendingWeapon = w; }
+        return r;
+    }
     States
     {
     Ready: PDYN A 1 A_WeaponReady; Loop;

@@ -1,1 +1,2 @@
 dyn
+stacja_w

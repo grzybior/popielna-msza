@@ -1,6 +1,6 @@
 # Prompty do grafik: ponad 100 plików
 
-> Stan prac: zrealizowane 134 z 134. Brakuje: nic
+> Stan prac: zrealizowane 134 z 136. Brakuje: kołkownica (nr 122, do poprawy), tex_kafle (135), tex_podloga_szpital (136)
 
 
 Kopiuj cały blok pod nazwą pliku (ikona kopiowania w rogu bloku), wklej do Nano Banana, zapisz wynik jako PNG pod dokładnie tą nazwą.
@@ -1118,7 +1118,7 @@ Full-screen 16:9 illustration for a retro horror video game story screen, painte
 
 
 ```text
-Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Strict first-person view at eye level, exactly like a classic 1990s shooter weapon sprite: the camera looks straight ahead, NOT from above and NOT a top-down view. We see the back of the stock and the player's two hands from behind and slightly from the side, the crossbow pointing away from the camera into the distance (foreshortened, so the limbs appear as a short wide arc), an original 1920s occult crossbow called the Stake Caster: a short heavy wooden crossbow with riveted iron limbs, a brass-fitted stock, a sharpened wooden stake loaded in the groove and a cranked winding mechanism. Keep it compact: the weapon and hands occupy only the lower right third of each cell (about 35 percent of the cell width and 45 percent of its height), anchored to the bottom edge of the cell, with a lot of empty transparent space above and to the left. The whole weapon and hands must be fully visible inside their own cell, nothing cut off. Columns from left to right: 1 idle with a stake loaded, 2 firing with the stake just leaving the groove and the string snapped forward, 3 recoil with the weapon lowered and the empty groove visible, 4 reloading with a fresh stake being slid in. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients.
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Sprite sheet: exactly 4 equal columns and 1 equal row, aspect ratio 16:9. Strict first-person view, exactly like the crossbow weapon sprite in Heretic or Hexen: the camera is behind the weapon at eye level and the weapon points HORIZONTALLY FORWARD, straight away from the camera into the screen, along the viewing direction. The crossbow is NOT tilted, NOT raised and NOT pointing up: its barrel is level and parallel to the floor, the sharpened stake tip points at the center of the screen, and because of the perspective the weapon looks foreshortened (short, with the wide iron bow limbs forming a flat horizontal arc across the top of the barrel). We see the back of the wooden stock and the player's two hands from behind: the right hand at the grip, the left hand under the stock. An original 1920s occult crossbow called the Stake Caster: heavy wooden stock, riveted iron limbs, brass fittings, a sharpened wooden stake loaded in the groove, a winding crank. The weapon sits low in the lower middle-right of each cell and is compact (about 40 percent of the cell width and 45 percent of its height), anchored to the bottom edge, with empty transparent space above and to the left. The whole weapon and hands must be fully visible inside their own cell, nothing cut off. Columns from left to right: 1 idle with a stake loaded, 2 firing with the stake just leaving the groove and the string snapped forward, 3 recoil with the weapon lowered and the empty groove visible, 4 reloading with a fresh stake being slid in. Export as a PNG file with a real transparent background (alpha channel), never JPEG. If you cannot make the background transparent, use one flat solid #FF00FF magenta background instead. No shadows, floor or gradients.
 ```
 
 ## 123. bron_kadzielnica.png
@@ -1236,4 +1236,22 @@ Game art asset for an original 1990s retro first-person shooter. Occult horror, 
 
 ```text
 Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered look, strong atmosphere, muted browns, deep blues, soot black, dried-blood reds, warm gaslight glow. Crisp painterly detail, no blur, no text, no letters, no numbers, no watermark, no border, no frame. Original designs only, not from any existing game or film. A single wide mural painted on a railway station wall, aspect ratio 21:9 (landscape). The scene: a small empty provincial railway platform at night in thick fog, a black steam locomotive with a long row of old passenger carriages standing at the platform, lit windows glowing yellow but no people visible, a few gas lamps with halos, wet cobbled platform, empty wooden benches, iron columns, faint steam drifting. The mood is eerie and abandoned, as if the train had just arrived and everyone vanished. Painted as a station mural, flat frontal view, horizon around the middle of the image. Export as a normal opaque PNG, no transparency needed. Fill the whole image edge to edge.
+```
+
+## 135. tex_kafle.png
+
+**Status: BRAK** (zapisz jako JPEG lub PNG, nazwa dokładnie tex_kafle)
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Old hospital wall covered in glazed pale green-grey ceramic tiles, seen straight on. Square 1:1. Exactly 4 by 4 large square tiles with beveled edges and dark grout lines, chipped corners, hairline cracks, yellowed stains, a few streaks of dried blood running down, a dark teal painted band along the lower quarter of the image. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
+```
+
+## 136. tex_podloga_szpital.png
+
+**Status: BRAK** (zapisz jako JPEG lub PNG, nazwa dokładnie tex_podloga_szpital)
+
+
+```text
+Game art asset for an original 1990s retro first-person shooter. Occult horror, year 1928, a night train and a cursed town. Hand-painted pre-rendered sprite look, chunky readable shapes, strong rim light from the upper left, muted browns, dried-blood reds, soot black, brass accents. Crisp edges, no blur, no text, no numbers, no watermark, no border, no grid lines. Original designs only, not from any existing game or film. Old hospital floor of worn grey-green square linoleum and ceramic tiles seen from directly above, scuffed, cracked, with dark stains and a few dried blood smears and faint wheel marks. Square 1:1. Seamless tileable texture, flat straight-on view, even lighting, fills the whole image edge to edge, no perspective, no background colour.
 ```
