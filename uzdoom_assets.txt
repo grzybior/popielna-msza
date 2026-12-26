@@ -1,0 +1,9 @@
+5.0.4
+Linux-UZDoom-Release-x86_64.AppImage
+Linux-UZDoom-Release-x86_64.AppImage.zsync
+MacOS-UZDoom-Release-ARM64.dmg
+source.tar.lz
+Windows-UZDoom-Release-x86_64.pdb.zip
+Windows-UZDoom-Release-x86_64.zip
+_release.json
+_release.json.asc
