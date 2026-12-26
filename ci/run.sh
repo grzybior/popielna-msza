@@ -11,11 +11,11 @@ WAD="$(find "$PWD/fd" -name freedoom2.wad | head -1)"
 for s in "$ROOT"/ci/scen/*.cfg; do
     n="$(basename "$s" .cfg)"
     if [ -f "$ROOT/ci/only.txt" ] && ! grep -qx "$n" "$ROOT/ci/only.txt"; then continue; fi
-    T=300; case "$n" in kampania_*) T=480 ;; sekrety_[A-Z]*) T=900 ;; esac
+    T=300; case "$n" in kampania_*) T=480 ;; sekrety_[A-Z]*_MAP*) T=200 ;; esac
     mkdir -p "$ROOT/shots/$n" "home_$n"
     EXTRA=()
     case "$n" in
-        sekrety_[A-Z]*) EXTRA=(+set playerclass "${n#sekrety_}" +map MAP01) ;;
+        sekrety_[A-Z]*_MAP*) c_="${n#sekrety_}"; EXTRA=(+set playerclass "${c_%_MAP*}" +map "${n##*_}") ;;
         kampania_*) EXTRA=(+set playerclass "${n#kampania_}" +map MAP01) ;;
         gra_*) EXTRA=(+set playerclass "${n#gra_}" +map MAP01) ;;
         nowe_ik) EXTRA=(+set playerclass Pustelnik +map MAP01) ;;

@@ -26,3 +26,24 @@ for k in ORDER:
             med += typ == 15001; r += typ == 15002; s += typ == 15003; o += typ == 15049; d += typ == 15020
         bud = r * 10 * PER['rounds'] + s * 6 * PER['shells'] + o * 20 * PER['oil'] + d * 3 * PER['dyna']
         print(f'{k}  {sk}  {n:5d}  {hp:6d}  {bh:5d} | {med:3d} (+{med*25:4d}) | {r:3d} {s:3d} {o:3d} {d:3d} | {int(bud):6d} | {hp/max(bud,1):.2f}')
+
+# ---- podsumowanie kampanii: zasoby vs potrzeby, per poziom trudności ----
+# zalozenia: obrazenia gracza wg danych z gry: 46 zabic -> 128 obrazen przy mnozniku 1.0 => 2.78/zabicie, teraz mnoznik 1.5/1.8/2.1 (latwy/normalny/trudny)
+# boss: dodatkowo ~120 obrazen * mnoznik. Apteczka = 25 HP. Amunicja: PER (realna celnosc), tylko bron palna (walka wręcz i mana to zapas ponad to).
+print('\n=== KAMPANIA (suma MAP01-MAP11, bez dodatkowych sekretów) ===')
+print('trud   wrogów  HP_wr  HP_boss | budżet_obr  zapas(x)  | apteczki HP | spodz. obrażenia  zapas HP(x)')
+for sk, mult, nm in ((2, 1.5, 'latwy'), (3, 1.8, 'normalny'), (4, 2.1, 'trudny')):
+    N = HP = BH = MED = 0; BUD = 0.0; NB = 0
+    for k in ORDER:
+        for t in D[k]['things']:
+            if sk not in t[4]: continue
+            typ = t[2]
+            if typ == 15012: typ = IDX[MOB[t[5][1]]]
+            if typ in FOE:
+                N += 1; h = FOE[typ][1]
+                if h >= 800: BH += h; NB += 1
+                else: HP += h
+            MED += typ == 15001
+            BUD += (typ == 15002) * 10 * PER['rounds'] + (typ == 15003) * 6 * PER['shells'] + (typ == 15049) * 20 * PER['oil'] + (typ == 15020) * 3 * PER['dyna']
+    dmg = (N - NB) * 2.78 * mult + NB * 120 * mult
+    print(f'{nm:9s} {N:5d} {HP:6d} {BH:6d} | {int(BUD):8d}  {BUD/(HP+BH):5.2f}   | {MED:3d} ({MED*25:5d}) | {int(dmg):8d}      {MED*25/dmg:5.2f}')

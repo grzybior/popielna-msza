@@ -200,7 +200,8 @@ def make_exit(h, name):
         hires('texture', name, big, 4)
     else:
         png(f'pk3/textures/{name}.png', sw if h == 88 else sw.resize((64, h)))
-for _h in (88, 104, 112, 144, 200, 240, 320): make_exit(_h, 'PMEXIT' if _h == 88 else f'PMEXIT{_h}')
+EXIT_DONE = set()
+for _h in (88, 104, 112, 120, 144, 200, 240, 320): make_exit(_h, 'PMEXIT' if _h == 88 else f'PMEXIT{_h}'); EXIT_DONE.add(_h)
 texture('PMBRICK', brick(128, 128), 128, 128, 'tex_cegla')
 seat = surf(64, 64, (100, 24, 24), 8, 6); d = ImageDraw.Draw(seat)
 for y in range(8, 64, 16):
@@ -894,10 +895,9 @@ snd('pmshot', .45, 90, .8, 11); snd('pmstab', .2, 200, .7, 18); snd('pmcast', .3
 snd('pmbell', 2.2, 196, .02, 1.6); snd('pmsee', .5, 140, .25, 5); snd('pmpain', .25, 220, .3, 10); snd('pmdie', .7, 110, .35, 4); snd('pmgib', .5, 60, .85, 8)
 open('pk3/sndinfo.txt', 'w').write(''.join(f'pm/{n} sounds/pm{n}.wav\n' for n in 'shot stab cast see pain die gib bell'.split()))
 exec(open('audio.py', encoding='utf-8').read())
-open('pk3/textures.txt', 'w').write(''.join(textures_lump))
-
 # ---------- mapy ----------
 exec(open('maps.py', encoding='utf-8').read())
+open('pk3/textures.txt', 'w').write(''.join(textures_lump))
 
 shutil.rmtree('out', ignore_errors=True); os.makedirs('out')
 with zipfile.ZipFile('out/popielna_msza.pk3', 'w', zipfile.ZIP_DEFLATED) as z:
