@@ -148,6 +148,21 @@ class Map:
                 fr = (b[1] < d[3] + 80 and b[3] > d[1] - 80) if hz else (b[0] < d[2] + 80 and b[2] > d[0] - 80)
                 if lat and fr:
                     print('blok przy drzwiach usuniety', name, d[:4], b[:4], sb['side']); R.remove(b)
+        BIG = {2, 5, 6, 8, 13, 14, 15, 17, 18}
+        blocks = [b for b in R if S[b[4]]['side'] and S[b[4]]['floor'] > 24]
+        def free(x, y, rad):
+            if any(b[0] - rad < x < b[2] + rad and b[1] - rad < y < b[3] + rad for b in blocks): return False
+            return all(self.sector_at(x + dx, y + dy) is not None for dx in (-rad, rad) for dy in (-rad, rad))
+        for i, t in enumerate(self.things):      # punkty zasadzek: wróg musi się zmieścić (inaczej FireWave go pomija)
+            if t[2] != 15012: continue
+            rad = (32 if t[5][1] in BIG else 22)
+            if free(t[0], t[1], rad): continue
+            for d in range(8, 161, 8):
+                c = [(t[0] + dx, t[1] + dy) for dx in (-d, 0, d) for dy in (-d, 0, d) if dx or dy]
+                ok = [q for q in c if free(q[0], q[1], rad)]
+                if ok:
+                    print('punkt zasadzki przesuniety', name, (t[0], t[1]), '->', ok[0]); self.things[i] = (ok[0][0], ok[0][1]) + tuple(t[2:]); break
+            else: print('UWAGA punkt zasadzki nie miesci sie', name, t[:2])
         sd = []
         for d in R:      # tajne drzwi: punkt stania po stronie jawnej i kierunek patrzenia (do testow CI)
             if S[d[4]]['kind'] != 'secret' or S[d[4]]['side'] is not None: continue
