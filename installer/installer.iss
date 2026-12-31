@@ -55,5 +55,11 @@ Name: "{autoprograms}\Odinstaluj {#MyName}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyName}"; Filename: "{app}\{#MyExe}"; WorkingDir: "{app}"; IconFilename: "{app}\PopielnaMsza.ico"; Tasks: desktopicon
 
 [Run]
-; bez skipifsilent: po cichej aktualizacji (z launchera) gra startuje sama
-Filename: "{app}\{#MyExe}"; Parameters: "--no-update"; WorkingDir: "{app}"; Description: "Uruchom {#MyName}"; Flags: nowait postinstall
+; po cichej aktualizacji z launchera (/LAUNCH=1) gra startuje sama; zwykla cicha instalacja (/VERYSILENT bez /LAUNCH) nic nie uruchamia
+Filename: "{app}\{#MyExe}"; Parameters: "--no-update"; WorkingDir: "{app}"; Description: "Uruchom {#MyName}"; Flags: nowait postinstall; Check: ShouldLaunch
+
+[Code]
+function ShouldLaunch: Boolean;
+begin
+  Result := (not WizardSilent) or (ExpandConstant('{param:LAUNCH|0}') = '1');
+end;

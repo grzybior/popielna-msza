@@ -81,7 +81,7 @@ static class Launcher
         string setup = Path.Combine(Path.GetTempPath(), SetupName);
         if (!Download(url.Groups[1].Value, setup, tag.Groups[1].Value)) return false;
 
-        ProcessStartInfo psi = new ProcessStartInfo(setup, "/SILENT /CLOSEAPPLICATIONS /SUPPRESSMSGBOXES /NORESTART /DIR=\"" + dir.TrimEnd('\\') + "\"");
+        ProcessStartInfo psi = new ProcessStartInfo(setup, "/SILENT /CLOSEAPPLICATIONS /SUPPRESSMSGBOXES /NORESTART /LAUNCH=1 /DIR=\"" + dir.TrimEnd('\\') + "\"");
         psi.UseShellExecute = true;
         Process.Start(psi);
         return true;
