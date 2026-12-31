@@ -86,4 +86,6 @@ jobs:
         if: github.ref == 'refs/heads/main'
         shell: pwsh
         run: |
+          gh release view "v$env:VER" *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Host "Wydanie v$env:VER już istnieje - podnieś VERSION, żeby opublikować nowe."; exit 0 }
           gh release create "v$env:VER" out/PopielnaMsza-Setup.exe dist/popielna_msza.pk3 dist/version.txt dist/Popielna_Msza_Linux.zip dist/Popielna_Msza_instrukcja.pdf --title "v$env:VER" --latest
