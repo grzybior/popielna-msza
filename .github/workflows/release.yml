@@ -1,23 +1,89 @@
-# Zmiana pliku VERSION na main publikuje nowe wydanie
+# Zmiana pliku VERSION na main publikuje nowe wydanie (tag vX.Y.Z tworzy gh release).
+# Job 1 (ubuntu): buduje pk3 i PDF.  Job 2 (windows): pakuje UZDoom+Freedoom+gre, buduje PopielnaMsza-Setup.exe (Inno Setup), publikuje wydanie.
+# Gałąź instalator-test: tylko buduje i testuje instalator (bez publikacji).
 name: release
 on:
   push:
-    branches: [main]
-    paths: [VERSION]
+    branches: [main, instalator-test]
+    paths: [VERSION, installer/**, .github/workflows/release.yml]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - run: pip install pillow numpy scipy reportlab
-      - run: sudo apt-get install -y fonts-dejavu-core
       - run: sh release.sh "$(cat VERSION)"
       - run: python3 tools/instrukcja_pdf.py out/Popielna_Msza_instrukcja.pdf && cp out/Popielna_Msza_instrukcja.pdf updater/
-      - run: cd updater && zip -r ../out/Popielna_Msza_instalator.zip .
-      - run: gh release create "v$(cat VERSION)" out/popielna_msza.pk3 out/version.txt out/Popielna_Msza_instalator.zip out/Popielna_Msza_instrukcja.pdf --title "v$(cat VERSION)" --latest
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # paczka dla Linux/Bazzite (skrypt .sh); Windows ma teraz zwykły instalator .exe
+      - run: cd updater && zip -r ../out/Popielna_Msza_Linux.zip . -x '*.bat' '*.ps1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            out/popielna_msza.pk3
+            out/version.txt
+            out/Popielna_Msza_instrukcja.pdf
+            out/Popielna_Msza_Linux.zip
+          retention-days: 7
+
+  windows:
+    needs: build
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Wersja
+        shell: pwsh
+        run: |
+          $v = (Get-Content VERSION -Raw).Trim()
+          "VER=$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+      - name: Przygotuj pliki (UZDoom, Freedoom, gra, launcher)
+        shell: pwsh
+        run: ./installer/stage.ps1 -Version $env:VER -Dist dist
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          choco upgrade innosetup -y --no-progress | Out-Null
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { $iscc = "$env:ProgramFiles\Inno Setup 6\ISCC.exe" }
+          New-Item out -ItemType Directory -Force | Out-Null
+          & $iscc "/DMyVersion=$env:VER" installer\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC nie powiodl sie' }
+          Get-Item out\PopielnaMsza-Setup.exe | Format-List Name, Length
+      - name: Test - cicha instalacja i deinstalacja
+        shell: pwsh
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP 'pm_test'
+          Start-Process out\PopielnaMsza-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NOICONS /DIR=`"$d`" /LOG=`"$env:RUNNER_TEMP\setup.log`"" -Wait
+          foreach ($f in 'uzdoom.exe','freedoom2.wad','popielna_msza.pk3','PopielnaMsza.exe','PopielnaMsza.ico','wersja.txt','Popielna_Msza_instrukcja.pdf','unins000.exe') {
+            if (-not (Test-Path "$d\$f")) { Get-Content "$env:RUNNER_TEMP\setup.log" | Select-Object -Last 30; throw "Po instalacji brak $f" }
+          }
+          if ((Get-Content "$d\wersja.txt" -Raw).Trim() -ne $env:VER) { throw 'Zla wersja w wersja.txt' }
+          # wpis w "Dodaj lub usun programy" (HKCU, bo instalacja per-user)
+          $u = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Where-Object { $_.PSChildName -like '9EDDF522-*' }
+          if (-not $u) { throw 'Brak wpisu deinstalacji w rejestrze' }
+          # aktualizacja "na wierzch" (jak z launchera) musi przejsc cicho
+          Start-Process out\PopielnaMsza-Setup.exe -ArgumentList "/SILENT /CLOSEAPPLICATIONS /SUPPRESSMSGBOXES /NORESTART /NOICONS /DIR=`"$d`"" -Wait
+          Start-Process "$d\unins000.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES' -Wait
+          Start-Sleep 3
+          if (Test-Path "$d\uzdoom.exe") { throw 'Deinstalacja nie usunela plikow' }
+          Write-Host 'Instalator OK'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PopielnaMsza-Setup
+          path: out/PopielnaMsza-Setup.exe
+          retention-days: 7
+      - name: Publikacja wydania
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          gh release create "v$env:VER" out/PopielnaMsza-Setup.exe dist/popielna_msza.pk3 dist/version.txt dist/Popielna_Msza_Linux.zip dist/Popielna_Msza_instrukcja.pdf --title "v$env:VER" --latest

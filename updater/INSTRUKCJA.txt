@@ -5,16 +5,23 @@
 
 1. URUCHOMIENIE I AKTUALIZACJE
 --------------------------------------------------------------
-Pierwsze uruchomienie wymaga internetu: UZDoom i Freedoom pobiora sie same.
-Potem gra przy kazdym starcie sama sprawdza, czy jest nowa wersja, i ja pobiera.
-Instalujesz raz, nie kopiujesz juz nowych plikow recznie.
+Windows: pobierz PopielnaMsza-Setup.exe ze strony wydan i uruchom (nie wymaga
+uprawnien administratora). Instalator zawiera UZDoom, Freedoom i gre, tworzy
+skrot na pulpicie i w Menu Start oraz wpis w "Dodaj lub usun programy".
+Przy kazdym starcie gra sama sprawdza, czy jest nowa wersja; jesli tak, pobiera
+instalator i aktualizuje sie po cichu (gra sama sie potem uruchomi).
+
+Linux / Bazzite: pierwsze uruchomienie wymaga internetu (UZDoom i Freedoom
+pobiora sie same), potem gra aktualizuje sie przy starcie.
 
 ROG Ally / Bazzite (tryb pulpitu)
   Rozpakuj folder, w terminalu:  chmod +x PopielnaMsza.sh && ./PopielnaMsza.sh
   Zeby grac z trybu konsoli: Steam > Dodaj gre spoza Steam > PopielnaMsza.sh
 
 Windows
-  Rozpakuj folder i uruchom PopielnaMsza_Windows.bat
+  Zainstaluj PopielnaMsza-Setup.exe, uruchamiaj skrotem "Popielna Msza".
+  Parametry do skrotu (np. skok do poziomu): PopielnaMsza.exe +map MAP06
+  Wylaczenie sprawdzania aktualizacji: PopielnaMsza.exe --no-update
 
 STEROWANIE PADEM BEZ STEAM INPUT (natywne)
 --------------------------------------------------------------
@@ -35,7 +42,7 @@ ROG ALLY: INSTALACJA I STEROWANIE KROK PO KROKU
 Instalacja (raz):
  1. Przelacz Ally na tryb pulpitu: przycisk Steam > Zasilanie > "Przelacz na pulpit".
  2. W przegladarce otworz https://github.com/grzybior/popielna-msza/releases/latest
-    i pobierz Popielna_Msza_instalator.zip.
+    i pobierz Popielna_Msza_Linux.zip.
  3. W menedzerze plikow (Dolphin) kliknij zip prawym przyciskiem > "Wypakuj tutaj",
     a potem przenies folder np. do Dokumentow. Nie usuwaj go po instalacji.
  4. Kliknij prawym przyciskiem PopielnaMsza.sh > Wlasciwosci > Uprawnienia i
@@ -256,4 +263,4 @@ dziwnie. Najlepiej napisz, na ktorym poziomie i w ktorym miejscu.
 
 Pelna instrukcja z grafikami (PDF): plik Popielna_Msza_instrukcja.pdf w tym folderze. Pobiera sie i odswieza sam przy starcie gry.
 
-Ikona gry: PopielnaMsza.ico (Windows, skrot na pulpicie tworzy sie sam przy pierwszym starcie) i PopielnaMsza_ikona.png (Steam / Bazzite: Wlasciwosci gry -> ustaw ikone).
+Ikona gry: PopielnaMsza.ico (Windows, instalator tworzy skroty) i PopielnaMsza_ikona.png (Steam / Bazzite: Wlasciwosci gry -> ustaw ikone).
