@@ -69,7 +69,7 @@ jobs:
           }
           if ((Get-Content "$d\wersja.txt" -Raw).Trim() -ne $env:VER) { throw 'Zla wersja w wersja.txt' }
           # wpis w "Dodaj lub usun programy" (HKCU, bo instalacja per-user)
-          $u = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Where-Object { $_.PSChildName -like '9EDDF522-*' }
+          $u = Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' | Where-Object { $_.PSChildName -like '*9EDDF522-*' }
           if (-not $u) { throw 'Brak wpisu deinstalacji w rejestrze' }
           # aktualizacja "na wierzch" (jak z launchera) musi przejsc cicho
           Start-Process out\PopielnaMsza-Setup.exe -ArgumentList "/SILENT /CLOSEAPPLICATIONS /SUPPRESSMSGBOXES /NORESTART /NOICONS /DIR=`"$d`"" -Wait
